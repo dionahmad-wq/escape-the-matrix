@@ -76,16 +76,16 @@
   }
 
   /** chans: [Float32Array L, Float32Array R] je Länge CHUNK -> Float32Array(4*DIM_F*DIM_T) */
-  function stft(chans) {
-    const out = new Float32Array(4 * DIM_F * DIM_T);
+  function stft(chans, dimF = DIM_F) {
+    const out = new Float32Array(4 * dimF * DIM_T);
     for (let c = 0; c < 2; c++) {
       const x = chans[c];
-      const reBase = (2 * c) * DIM_F * DIM_T, imBase = (2 * c + 1) * DIM_F * DIM_T;
+      const reBase = (2 * c) * dimF * DIM_T, imBase = (2 * c + 1) * dimF * DIM_T;
       for (let t = 0; t < DIM_T; t++) {
         const start = t * HOP - PAD;
         for (let i = 0; i < N_FFT; i++) { bufR[i] = x[reflectIndex(start + i, CHUNK)] * WIN[i]; bufI[i] = 0; }
         fft6144(bufR, bufI, resR, resI);
-        for (let f = 0; f < DIM_F; f++) { out[reBase + f * DIM_T + t] = resR[f]; out[imBase + f * DIM_T + t] = resI[f]; }
+        for (let f = 0; f < dimF; f++) { out[reBase + f * DIM_T + t] = resR[f]; out[imBase + f * DIM_T + t] = resI[f]; }
       }
     }
     return out;
@@ -95,17 +95,17 @@
   const NORM = new Float64Array(OLA_LEN);
   for (let t = 0; t < DIM_T; t++) for (let i = 0; i < N_FFT; i++) NORM[t * HOP + i] += WIN[i] * WIN[i];
 
-  /** spec: Float32Array(4*DIM_F*DIM_T) -> [Float32Array L, R] je Länge CHUNK */
-  function istft(spec) {
+  /** spec: Float32Array(4*dimF*DIM_T) -> [Float32Array L, R] je Länge CHUNK */
+  function istft(spec, dimF = DIM_F) {
     const result = [];
     const ola = new Float64Array(OLA_LEN);
     for (let c = 0; c < 2; c++) {
       ola.fill(0);
-      const reBase = (2 * c) * DIM_F * DIM_T, imBase = (2 * c + 1) * DIM_F * DIM_T;
+      const reBase = (2 * c) * dimF * DIM_T, imBase = (2 * c + 1) * dimF * DIM_T;
       for (let t = 0; t < DIM_T; t++) {
         // volles hermitesches Spektrum aufbauen, konjugiert (für inverse FFT)
         bufR.fill(0); bufI.fill(0);
-        for (let f = 0; f < DIM_F; f++) {
+        for (let f = 0; f < dimF; f++) {
           const r = spec[reBase + f * DIM_T + t], i = spec[imBase + f * DIM_T + t];
           bufR[f] = r; bufI[f] = -i;
           if (f > 0) { bufR[N_FFT - f] = r; bufI[N_FFT - f] = i; }

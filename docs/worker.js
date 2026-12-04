@@ -1,26 +1,25 @@
 // Rechen-Worker: lädt das KI-Modell und trennt Gesang / Instrumental.
-importScripts("ort/ort.webgpu.min.js", "dsp.js?v=2");
+// Bleibt zwischen mehreren Songs am Leben, damit das Modell nicht neu geladen werden muss.
+importScripts("ort/ort.webgpu.min.js", "dsp.js?v=6");
 
-// fp16 = halbe Genauigkeit, halber Speicher (für den Grafikchip), klingt praktisch gleich
-const MODELS = {
-  fp32: { url: "model/UVR-MDX-NET-Inst_HQ_3.onnx", size: 66759214 },
-  fp16: { url: "model/UVR-MDX-NET-Inst_HQ_3.fp16.onnx", size: 33398584 },
-};
 ort.env.wasm.wasmPaths = new URL("ort/", self.location.href).href;
 
-let session = null;
-let backend = "";
+// primary: welche Spur das Modell direkt ausgibt; die andere = Mix minus diese.
+const MODELS = {
+  hq3:     { url: "model/UVR-MDX-NET-Inst_HQ_3.onnx",      size: 66759214, dimF: 3072, primary: "inst", comp: 1.022 },
+  hq3fp16: { url: "model/UVR-MDX-NET-Inst_HQ_3.fp16.onnx", size: 33398584, dimF: 3072, primary: "inst", comp: 1.022 },
+  turbo:   { url: "model/UVR_MDXNET_1_9703.onnx",          size: 29704436, dimF: 2048, primary: "voc",  comp: 1.035 },
+};
 
-const post = (type, data) => self.postMessage({ type, ...data });
+let session = null, sessionKey = "", backend = "", model = null;
+
+const post = (type, data, transfer) => self.postMessage({ type, ...data }, transfer || []);
 const progress = (p, msg) => post("progress", { p, msg });
 
-async function downloadModel(variant) {
-  const { url: MODEL_URL, size: MODEL_SIZE } = MODELS[variant];
-  const res = await fetch(MODEL_URL);
+async function downloadModel(m) {
+  const res = await fetch(m.url);
   if (!res.ok) throw new Error("KI-Modell konnte nicht geladen werden (" + res.status + ").");
-  // Content-Length ist unzuverlässig (Server können komprimiert senden),
-  // daher die bekannte Modellgröße nur für die Fortschrittsanzeige nutzen.
-  const total = MODEL_SIZE;
+  // Content-Length ist unzuverlässig (Server senden komprimiert) -> bekannte Größe nutzen
   const reader = res.body.getReader();
   const parts = [];
   let done = 0;
@@ -29,31 +28,37 @@ async function downloadModel(variant) {
     if (end) break;
     parts.push(value);
     done += value.length;
-    const pct = Math.min(100, Math.round(done / total * 100));
+    const pct = Math.min(100, Math.round(done / m.size * 100));
     progress(0.08 * pct / 100, `Lade KI-Modell … ${pct} % (nur beim ersten Mal)`);
   }
+  if (done !== m.size) throw new Error(`KI-Modell unvollständig geladen (${done} von ${m.size} Bytes). Bitte Seite neu laden.`);
   const buf = new Uint8Array(done);
   let off = 0;
   for (const p of parts) { buf.set(p, off); off += p.length; }
-  if (done !== MODEL_SIZE) throw new Error(`KI-Modell unvollständig geladen (${done} von ${MODEL_SIZE} Bytes). Bitte Seite neu laden.`);
   return buf;
 }
 
-async function loadSession(gpu, variant) {
-  const model = await downloadModel(variant);
+async function loadSession(gpu, key) {
+  const k = `${gpu}-${key}`;
+  if (session && sessionKey === k) return;
+  if (session) { try { await session.release(); } catch {} session = null; }
+  model = MODELS[key];
+  const bytes = await downloadModel(model);
   progress(0.08, "Starte KI …");
   if (gpu) {
     if (!self.navigator.gpu) throw new Error("WebGPU nicht vorhanden");
-    session = await ort.InferenceSession.create(model, { executionProviders: ["webgpu"] });
-    backend = `Grafikchip (WebGPU, ${variant})`;
+    session = await ort.InferenceSession.create(bytes, { executionProviders: ["webgpu"] });
+    backend = "Grafikchip";
   } else {
-    session = await ort.InferenceSession.create(model, { executionProviders: ["wasm"] });
-    backend = `Prozessor (${ort.env.wasm.numThreads} ${ort.env.wasm.numThreads === 1 ? "Kern" : "Kerne"})`;
+    session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+    const n = ort.env.wasm.numThreads;
+    backend = `Prozessor, ${n} ${n === 1 ? "Kern" : "Kerne"}`;
   }
+  sessionKey = k;
 }
 
 async function predict(spec) {
-  const out = await session.run({ input: new ort.Tensor("float32", spec, [1, 4, DSP.DIM_F, DSP.DIM_T]) });
+  const out = await session.run({ input: new ort.Tensor("float32", spec, [1, 4, model.dimF, DSP.DIM_T]) });
   return out.output.getData ? await out.output.getData() : out.output.data;
 }
 
@@ -62,34 +67,36 @@ function fmtTime(sec) {
   return sec >= 60 ? `${Math.floor(sec / 60)} Min. ${sec % 60} Sek.` : `${sec} Sek.`;
 }
 
+let threadsSet = false;
+
 self.onmessage = async (e) => {
   try {
-    const { left, right, hq, threads } = e.data;
-    // ältere Seitenversionen senden noch "noGpu" statt gpu/variant
-    const gpu = e.data.gpu ?? !e.data.noGpu;
-    const variant = e.data.variant || "fp32";
-    ort.env.wasm.numThreads = self.crossOriginIsolated ? threads : 1;
-    await loadSession(gpu, variant);
-    const { CHUNK, TRIM, GEN, COMPENSATE } = DSP;
+    const { left, right, gpu, quality, threads } = e.data;
+    // Thread-Anzahl lässt sich nur vor dem ersten Start der KI festlegen
+    if (!threadsSet) { ort.env.wasm.numThreads = self.crossOriginIsolated ? threads : 1; threadsSet = true; }
+    const key = quality === "turbo" ? "turbo" : gpu ? "hq3fp16" : "hq3";
+    const hq = quality === "hoch";
+    await loadSession(gpu, key);
+    const { CHUNK, TRIM, GEN } = DSP;
+    const { dimF, primary, comp } = model;
     const n = left.length;
     const pad = GEN - (n % GEN);
     const steps = (n + pad) / GEN;
-    const instL = new Float32Array(n), instR = new Float32Array(n);
+    const pL = new Float32Array(n), pR = new Float32Array(n);
     const cL = new Float32Array(CHUNK), cR = new Float32Array(CHUNK);
     const t0 = performance.now();
 
     for (let k = 0; k < steps; k++) {
-      // Abschnitt aus dem (gedanklich) aufgefüllten Signal holen: TRIM Nullen vorne
-      const start = k * GEN - TRIM;
+      const start = k * GEN - TRIM;   // TRIM Nullen vor dem Song
       for (let i = 0; i < CHUNK; i++) {
         const j = start + i;
         const inside = j >= 0 && j < n;
         cL[i] = inside ? left[j] : 0;
         cR[i] = inside ? right[j] : 0;
       }
-      const spec = DSP.stft([cL, cR]);
+      const spec = DSP.stft([cL, cR], dimF);
       let pred = await predict(spec);
-      if (hq) {
+      if (hq) {  // zusätzlich mit invertierter Phase rechnen und mitteln -> weniger Rauschen
         const neg = new Float32Array(spec.length);
         for (let i = 0; i < spec.length; i++) neg[i] = -spec[i];
         const predNeg = await predict(neg);
@@ -97,24 +104,26 @@ self.onmessage = async (e) => {
         for (let i = 0; i < pred.length; i++) avg[i] = 0.5 * pred[i] - 0.5 * predNeg[i];
         pred = avg;
       }
-      const [wL, wR] = DSP.istft(pred);
+      const [wL, wR] = DSP.istft(pred, dimF);
       const outStart = k * GEN;
       for (let i = 0; i < GEN; i++) {
         const j = outStart + i;
         if (j >= n) break;
-        instL[j] = wL[TRIM + i] * COMPENSATE;
-        instR[j] = wR[TRIM + i] * COMPENSATE;
+        pL[j] = wL[TRIM + i] * comp;
+        pR[j] = wR[TRIM + i] * comp;
       }
       const elapsed = (performance.now() - t0) / 1000;
-      const left_s = elapsed / (k + 1) * (steps - k - 1);
-      progress(0.1 + 0.88 * (k + 1) / steps,
-        `Trenne … Abschnitt ${k + 1}/${steps} · noch ca. ${fmtTime(left_s)} · ${backend}`);
+      const rest = elapsed / (k + 1) * (steps - k - 1);
+      progress(0.1 + 0.88 * (k + 1) / steps, `Trenne … ${Math.round((k + 1) / steps * 100)} % · noch ca. ${fmtTime(rest)}`);
     }
 
-    const vocL = new Float32Array(n), vocR = new Float32Array(n);
-    for (let i = 0; i < n; i++) { vocL[i] = left[i] - instL[i]; vocR[i] = right[i] - instR[i]; }
-    post("done", { instL, instR, vocL, vocR, seconds: (performance.now() - t0) / 1000, backend });
+    // die vom Modell nicht direkt berechnete Spur = Mix minus berechnete Spur
+    const oL = new Float32Array(n), oR = new Float32Array(n);
+    for (let i = 0; i < n; i++) { oL[i] = left[i] - pL[i]; oR[i] = right[i] - pR[i]; }
+    const [instL, instR, vocL, vocR] = primary === "inst" ? [pL, pR, oL, oR] : [oL, oR, pL, pR];
+    post("done", { instL, instR, vocL, vocR, seconds: (performance.now() - t0) / 1000, backend },
+      [instL.buffer, instR.buffer, vocL.buffer, vocR.buffer]);
   } catch (err) {
-    post("error", { msg: (err && err.message) || String(err), stage: session ? "run" : "init" });
+    post("error", { msg: (err && err.message) || String(err) });
   }
 };

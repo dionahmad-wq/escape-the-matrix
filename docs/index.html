@@ -42,63 +42,84 @@
                                 color:var(--ok); font-size:.95rem; text-decoration:none; cursor:pointer; font-family:inherit; }
   audio { width:100%; }
   .hidden { display:none !important; }
+  .job { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:14px; }
+  .job .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+  .job .name { font-weight:600; word-break:break-word; }
+  .job .x { background:none; border:0; color:var(--muted); font-size:1.2rem; cursor:pointer; padding:0 4px; }
+  .job .status { color:var(--muted); font-size:.9rem; line-height:1.4; white-space:pre-wrap; word-break:break-word; }
+  .job .status.err { color:var(--err); }
+  .job .status.ok { color:var(--ok); }
+  .job .bar { margin:10px 0 8px; }
+  .job .stems { margin-top:12px; }
+  #listHead { display:flex; justify-content:space-between; align-items:center; margin:4px 2px 12px; color:var(--muted); font-size:.9rem; }
+  #shareAll { padding:9px 14px; border-radius:10px; border:1px solid var(--line); background:#11141a; color:var(--ok); font-size:.9rem; cursor:pointer; font-family:inherit; }
   footer { color:var(--muted); font-size:.8rem; text-align:center; margin-top:26px; line-height:1.5; }
 </style>
 </head>
 <body>
 <main>
   <h1>🎤 Stimmtrenner</h1>
-  <p class="sub">Trennt einen Song mit KI in <b>Gesang</b> und <b>Instrumental</b>.
-    Alles passiert direkt auf deinem Gerät, dein Song wird nirgendwo hochgeladen.</p>
+  <p class="sub">Trennt Songs mit KI in <b>Gesang</b> und <b>Instrumental</b>.
+    Alles passiert direkt auf deinem Gerät, deine Songs werden nirgendwo hochgeladen.</p>
 
   <div class="card">
-    <label id="drop" for="file">
-      <strong id="dropTitle">🎵 Song auswählen</strong>
-      <span>Aus der Dateien-App · MP3, M4A, WAV, AAC, FLAC …</span>
-    </label>
-    <input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg,.mp4" hidden>
-    <label class="opt">Qualität
+    <label class="opt" style="margin-top:0">Qualität
       <select id="quality">
-        <option value="schnell">Schnell (empfohlen fürs iPad)</option>
-        <option value="hoch">Hoch (dauert doppelt so lange, etwas sauberer)</option>
+        <option value="turbo">Turbo – ca. 3× schneller (empfohlen)</option>
+        <option value="normal">Normal – beste KI, dauert länger</option>
+        <option value="hoch">Hoch – beste KI, doppelter Durchlauf, am langsamsten</option>
       </select>
     </label>
-    <button class="main" id="go" disabled>Trennen</button>
+    <label id="drop" for="file" style="margin-top:18px">
+      <strong>🎵 Songs hinzufügen</strong>
+      <span>Einen oder mehrere aus der Dateien-App · MP3, M4A, WAV, AAC, FLAC …<br>Sie werden automatisch nacheinander getrennt.</span>
+    </label>
+    <input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg,.mp4" multiple hidden>
+    <div class="hint hidden" id="keepOpen">⏳ Bitte lass diese Seite geöffnet und den Bildschirm an, bis alle Songs fertig sind.</div>
   </div>
 
-  <div class="card hidden" id="progressCard">
-    <div class="bar"><div id="bar"></div></div>
-    <div id="msg">Bereite vor …</div>
-    <div class="hint" id="keepOpen">Bitte lass diese Seite geöffnet und den Bildschirm an, bis es fertig ist.</div>
-  </div>
+  <div id="listHead" class="hidden"><span id="summary"></span><button id="shareAll" class="hidden">Alle teilen …</button></div>
+  <div id="jobs"></div>
 
-  <div class="card hidden" id="results">
-    <div class="stem">
-      <h3>🎸 Instrumental</h3>
-      <audio id="aInst" controls></audio>
-      <div class="actions"><a id="dlInst">⬇ Speichern</a><button id="shInst" class="hidden">Teilen …</button></div>
-    </div>
-    <div class="stem">
-      <h3>🎤 Gesang</h3>
-      <audio id="aVoc" controls></audio>
-      <div class="actions"><a id="dlVoc">⬇ Speichern</a><button id="shVoc" class="hidden">Teilen …</button></div>
-    </div>
-  </div>
-
-  <footer><span id="diag"></span><br>Modell: UVR MDX-Net Inst HQ 3 · KI läuft im Browser (ONNX Runtime Web)<br>
+  <footer><span id="diag"></span><br>
+    Modelle: UVR MDX-Net 9703 (Turbo) und Inst HQ 3 · KI läuft im Browser (ONNX Runtime Web)<br>
     Tipp: In Safari auf <b>Teilen → Zum Home-Bildschirm</b> tippen, dann hast du ein App-Symbol.</footer>
 </main>
+
+<template id="jobTpl">
+  <div class="job">
+    <div class="top"><div class="name"></div><button class="x" title="Entfernen">✕</button></div>
+    <div class="bar"><div></div></div>
+    <div class="status">Wartet …</div>
+    <div class="stems hidden">
+      <div class="stem">
+        <h3>🎸 Instrumental</h3>
+        <audio controls preload="metadata"></audio>
+        <div class="actions"><a class="dl">⬇ Speichern</a><button class="sh hidden">Teilen …</button></div>
+      </div>
+      <div class="stem">
+        <h3>🎤 Gesang</h3>
+        <audio controls preload="metadata"></audio>
+        <div class="actions"><a class="dl">⬇ Speichern</a><button class="sh hidden">Teilen …</button></div>
+      </div>
+    </div>
+  </div>
+</template>
 
 <script>
 const $ = (id) => document.getElementById(id);
 const SR = 44100;
-let chosen = null, worker = null, wakeLock = null, urls = [];
+const QUALITY_NAMES = { turbo: "Turbo", normal: "Normal", hoch: "Hoch" };
+const jobs = [];
+let busy = false, wakeLock = null;
 
-// Service Worker: mehrere Prozessorkerne + Modell im Speicher behalten
+$("diag").textContent = `Diagnose: Mehrkern ${window.crossOriginIsolated ? "an" : "aus"} · WebGPU ${"gpu" in navigator ? "vorhanden" : "nicht vorhanden"} · ${navigator.hardwareConcurrency || "?"} Kerne`;
+
+// Service Worker: mehrere Prozessorkerne + Modelle im Speicher behalten
 (async () => {
   if (!("serviceWorker" in navigator)) return;
   try {
-    await navigator.serviceWorker.register("sw.js?v=5");
+    await navigator.serviceWorker.register("sw.js?v=6");
     if (!window.crossOriginIsolated && !sessionStorage.getItem("coiReload")) {
       await navigator.serviceWorker.ready;
       sessionStorage.setItem("coiReload", "1");
@@ -107,25 +128,54 @@ let chosen = null, worker = null, wakeLock = null, urls = [];
   } catch (e) { console.warn("Service Worker:", e); }
 })();
 
-$("diag").textContent = `Diagnose: Mehrkern ${window.crossOriginIsolated ? "an" : "aus"} · WebGPU ${"gpu" in navigator ? "vorhanden" : "nicht vorhanden"} · ${navigator.hardwareConcurrency || "?"} Kerne`;
-
-function pick(f) {
-  if (!f) return;
-  chosen = f;
-  $("dropTitle").textContent = "🎵 " + f.name;
-  $("go").disabled = false;
+// ---------- Songs hinzufügen ----------
+function addFiles(files) {
+  for (const f of files) {
+    const el = $("jobTpl").content.firstElementChild.cloneNode(true);
+    const job = { file: f, quality: $("quality").value, el, state: "wait", urls: [], files: [] };
+    el.querySelector(".name").textContent = f.name;
+    el.querySelector(".x").onclick = () => removeJob(job);
+    $("jobs").appendChild(el);
+    jobs.push(job);
+  }
+  updateSummary();
+  processQueue();
 }
-$("file").onchange = (e) => pick(e.target.files[0]);
+$("file").onchange = (e) => { addFiles([...e.target.files]); e.target.value = ""; };
 ["dragenter", "dragover"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.add("over"); }));
 ["dragleave", "drop"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.remove("over"); }));
-$("drop").addEventListener("drop", (e) => pick(e.dataTransfer.files[0]));
+$("drop").addEventListener("drop", (e) => addFiles([...e.dataTransfer.files]));
 
-function setProgress(p, msg, err) {
-  $("bar").style.width = Math.round(p * 100) + "%";
-  $("msg").textContent = msg;
-  $("msg").className = err ? "err" : "";
+function removeJob(job) {
+  if (job.state === "run") return;   // laufenden Song nicht abbrechen
+  job.urls.forEach((u) => URL.revokeObjectURL(u));
+  job.el.remove();
+  jobs.splice(jobs.indexOf(job), 1);
+  updateSummary();
 }
 
+function setJob(job, p, msg, cls) {
+  if (p != null) job.el.querySelector(".bar div").style.width = Math.round(p * 100) + "%";
+  const st = job.el.querySelector(".status");
+  st.textContent = msg;
+  st.className = "status" + (cls ? " " + cls : "");
+}
+
+function updateSummary() {
+  const done = jobs.filter((j) => j.state === "done").length;
+  const open = jobs.filter((j) => j.state === "wait" || j.state === "run").length;
+  $("listHead").classList.toggle("hidden", jobs.length === 0);
+  $("summary").textContent = `${done} fertig` + (open ? ` · ${open} in Arbeit/wartend` : "");
+  const all = jobs.flatMap((j) => j.files);
+  const canShare = all.length > 0 && navigator.canShare && navigator.canShare({ files: all });
+  $("shareAll").classList.toggle("hidden", !canShare);
+}
+$("shareAll").onclick = () => {
+  const all = jobs.flatMap((j) => j.files);
+  navigator.share({ files: all }).catch(() => {});
+};
+
+// ---------- Audio ----------
 async function decode(file) {
   const data = await file.arrayBuffer();
   const ctx = new OfflineAudioContext(2, 1, SR);
@@ -151,16 +201,19 @@ function wav(L, R) {
   return new Blob([out], { type: "audio/wav" });
 }
 
-function showStem(blob, name, audioId, dlId, shareId) {
+function showStem(job, idx, blob, name) {
+  const stem = job.el.querySelectorAll(".stem")[idx];
   const url = URL.createObjectURL(blob);
-  urls.push(url);
-  $(audioId).src = url;
-  $(dlId).href = url;
-  $(dlId).download = name;
+  job.urls.push(url);
+  stem.querySelector("audio").src = url;
+  const a = stem.querySelector(".dl");
+  a.href = url; a.download = name;
   const file = new File([blob], name, { type: "audio/wav" });
+  job.files.push(file);
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    $(shareId).classList.remove("hidden");
-    $(shareId).onclick = () => navigator.share({ files: [file], title: name }).catch(() => {});
+    const b = stem.querySelector(".sh");
+    b.classList.remove("hidden");
+    b.onclick = () => navigator.share({ files: [file], title: name }).catch(() => {});
   }
 }
 
@@ -170,87 +223,93 @@ async function keepAwake(on) {
     else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
   } catch {}
 }
+document.addEventListener("visibilitychange", () => { if (busy && document.visibilityState === "visible") keepAwake(true); });
 
-// Einstellungen, die nacheinander probiert werden, falls ein Gerät (z. B. Safari
-// auf dem iPad) mit Grafikchip oder mehreren Kernen nicht zurechtkommt.
-const res0 = (a) => a && typeof a.gpu === "boolean" && (a.variant === "fp16" || a.variant === "fp32") && a.threads >= 1;
-
+// ---------- Rechen-Engine mit Ersatz-Einstellungen ----------
+// Falls ein Gerät (z. B. Safari auf dem iPad) mit Grafikchip oder vielen Kernen nicht
+// zurechtkommt, wird die KI ganz frisch mit einfacheren Einstellungen gestartet.
+const key = (a) => `${a.gpu}-${a.threads}`;
 function attempts() {
-  const cores = window.crossOriginIsolated ? Math.max(1, Math.min(navigator.hardwareConcurrency || 4, 4)) : 1;
-  // Grafikchip zuerst mit dem sparsamen fp16-Modell, dann Prozessor als sicherer Weg
-  const list = [
-    { gpu: true, variant: "fp16", threads: 1 },
-    { gpu: true, variant: "fp32", threads: 1 },
-    { gpu: false, variant: "fp32", threads: cores },
-    { gpu: false, variant: "fp32", threads: 1 },
-  ];
-  const key = (a) => `${a.gpu}-${a.variant}-${a.threads}`;
-  let saved = JSON.parse(localStorage.getItem("setup2") || "null");
-  if (saved && !res0(saved)) saved = null;
-  let res = list.filter((a, i) => list.findIndex((b) => key(b) === key(a)) === i);
-  if (!("gpu" in navigator)) res = res.filter((a) => !a.gpu);
-  if (saved) res = [saved, ...res.filter((a) => key(a) !== key(saved))];
-  return res;
+  const cores = window.crossOriginIsolated ? Math.max(1, Math.min(navigator.hardwareConcurrency || 4, 8)) : 1;
+  let list = [{ gpu: true, threads: 1 }, { gpu: false, threads: cores }, { gpu: false, threads: Math.min(cores, 4) }, { gpu: false, threads: 1 }];
+  if (!("gpu" in navigator)) list = list.filter((a) => !a.gpu);
+  list = list.filter((a, i) => list.findIndex((b) => key(b) === key(a)) === i);
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("setup3") || "null"); } catch {}
+  // ältere Version hat schon herausgefunden, dass der Grafikchip nicht geht
+  try { const old = JSON.parse(localStorage.getItem("setup2") || "null"); if (!saved && old && old.gpu === false) list = list.filter((a) => !a.gpu); } catch {}
+  if (saved && typeof saved.gpu === "boolean" && saved.threads >= 1) {
+    const i = list.findIndex((a) => key(a) === key(saved));
+    if (i > 0) list = list.slice(i);   // was vorher schon versagt hat, nicht erneut probieren
+  }
+  return list;
 }
 
-function runAttempt(left, right, hq, cfg) {
+let engine = null;   // { worker, cfg }
+let ladder = null, step = 0;
+
+function runOnEngine(job, left, right) {
+  if (!ladder) { ladder = attempts(); step = 0; }
+  if (!engine) engine = { worker: new Worker("worker.js?v=6"), cfg: ladder[step] };
+  const { worker, cfg } = engine;
   return new Promise((resolve, reject) => {
-    const w = new Worker("worker.js?v=5");
-    worker = w;
-    w.onmessage = (e) => {
+    const fail = (msg) => { worker.terminate(); engine = null; reject(new Error(msg)); };
+    worker.onmessage = (e) => {
       const m = e.data;
-      if (m.type === "progress") setProgress(m.p, m.msg);
-      else if (m.type === "error") { w.terminate(); reject(new Error(m.msg)); }
-      else if (m.type === "done") { w.terminate(); resolve(m); }
+      if (m.type === "progress") setJob(job, m.p, m.msg);
+      else if (m.type === "error") fail(m.msg);
+      else if (m.type === "done") { localStorage.setItem("setup3", JSON.stringify(cfg)); resolve(m); }
     };
-    w.onerror = (e) => { e.preventDefault(); w.terminate(); reject(new Error(e.message || "Rechenfehler im Worker")); };
+    worker.onerror = (e) => { e.preventDefault(); fail(e.message || "Rechenfehler"); };
     // Kopien senden, damit ein weiterer Versuch die Originaldaten noch hat
-    w.postMessage({ left: left.slice(), right: right.slice(), hq, gpu: cfg.gpu, variant: cfg.variant, threads: cfg.threads });
+    worker.postMessage({ left: left.slice(), right: right.slice(), quality: job.quality, gpu: cfg.gpu, threads: cfg.threads });
   });
 }
 
-$("go").onclick = async () => {
-  if (!chosen) return;
-  $("go").disabled = true;
-  $("results").classList.add("hidden");
-  $("progressCard").classList.remove("hidden");
-  $("keepOpen").classList.remove("hidden");
-  urls.forEach((u) => URL.revokeObjectURL(u)); urls = [];
-  keepAwake(true);
-  try {
-    setProgress(0, "Lese Song …");
-    const { left, right } = await decode(chosen);
-    const base = chosen.name.replace(/\.[^.]+$/, "");
-    const hq = $("quality").value === "hoch";
-    const list = attempts();
-    const errors = [];
-    let m = null;
-    for (let i = 0; i < list.length && !m; i++) {
-      const cfg = { ...list[i] };
-      if (i > 0) setProgress(0, `Neuer Versuch ${i + 1}/${list.length} mit einfacheren Einstellungen …`);
-      try {
-        m = await runAttempt(left, right, hq, cfg);
-        localStorage.setItem("setup2", JSON.stringify(cfg));
-      } catch (err) {
-        console.warn("Versuch fehlgeschlagen", cfg, err);
-        errors.push(`[${cfg.gpu ? "GPU " + cfg.variant : "CPU"}, ${cfg.threads} Kern(e)] ${err.message}`);
-      }
+async function separate(job, left, right) {
+  const errors = [];
+  for (;;) {
+    try { return await runOnEngine(job, left, right); }
+    catch (err) {
+      const cfg = ladder[step];
+      errors.push(`[${cfg.gpu ? "Grafikchip" : "Prozessor " + cfg.threads + " Kern(e)"}] ${err.message}`);
+      console.warn("Versuch fehlgeschlagen", cfg, err);
+      if (step + 1 >= ladder.length) { ladder = null; throw new Error("Alle Versuche fehlgeschlagen:\n" + errors.join("\n")); }
+      step++;
+      setJob(job, 0, "Neuer Versuch mit einfacheren Einstellungen …");
     }
-    if (!m) throw new Error("Alle Versuche fehlgeschlagen:\n" + errors.join("\n"));
-    setProgress(0.99, "Speichere …");
-    showStem(wav(m.instL, m.instR), base + " (Instrumental).wav", "aInst", "dlInst", "shInst");
-    showStem(wav(m.vocL, m.vocR), base + " (Gesang).wav", "aVoc", "dlVoc", "shVoc");
-    const s = Math.round(m.seconds);
-    setProgress(1, `Fertig! (${s >= 60 ? Math.floor(s / 60) + " Min. " : ""}${s % 60} Sek. · ${m.backend})`);
-    $("results").classList.remove("hidden");
-  } catch (err) {
-    setProgress(0, "Fehler: " + err.message, true);
   }
-  finish();
-};
+}
 
-function finish() {
-  $("go").disabled = false;
+// ---------- Warteschlange ----------
+async function processQueue() {
+  if (busy) return;
+  busy = true;
+  $("keepOpen").classList.remove("hidden");
+  keepAwake(true);
+  let job;
+  while ((job = jobs.find((j) => j.state === "wait"))) {
+    job.state = "run";
+    updateSummary();
+    try {
+      setJob(job, 0, "Lese Song …");
+      const { left, right } = await decode(job.file);
+      const m = await separate(job, left, right);
+      setJob(job, 0.99, "Speichere …");
+      const base = job.file.name.replace(/\.[^.]+$/, "");
+      showStem(job, 0, wav(m.instL, m.instR), base + " (Instrumental).wav");
+      showStem(job, 1, wav(m.vocL, m.vocR), base + " (Gesang).wav");
+      const s = Math.round(m.seconds);
+      setJob(job, 1, `✓ Fertig in ${s >= 60 ? Math.floor(s / 60) + " Min. " : ""}${s % 60} Sek. · ${QUALITY_NAMES[job.quality]} · ${m.backend}`, "ok");
+      job.el.querySelector(".stems").classList.remove("hidden");
+      job.state = "done";
+    } catch (err) {
+      setJob(job, 0, "Fehler: " + err.message, "err");
+      job.state = "error";
+    }
+    updateSummary();
+  }
+  busy = false;
   $("keepOpen").classList.add("hidden");
   keepAwake(false);
 }
