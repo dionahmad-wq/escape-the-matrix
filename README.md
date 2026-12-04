@@ -16,6 +16,13 @@ Einfach im Safari öffnen: **https://dionahmad-wq.github.io/escape-the-matrix/**
 - Tipp: **Teilen → Zum Home-Bildschirm** – dann hast du ein App-Symbol.
 - Die Seite liegt im Ordner `docs/`.
 
+### ☁️ Cloud-Modus (schnell, beste Qualität, ein paar Cent pro Song)
+
+In der App „Wo soll gerechnet werden? → Cloud“ wählen. Die Trennung läuft dann auf einer
+Grafikkarte bei Replicate (Modell BS-RoFormer), über einen kleinen Cloudflare Worker
+als Zwischenserver (`cloud/worker.js`).
+Einrichtung Schritt für Schritt: **[cloud/ANLEITUNG.md](cloud/ANLEITUNG.md)**
+
 ## Installation (Computer)
 
 Voraussetzungen: **Python 3.9+** und **ffmpeg**

@@ -27,6 +27,8 @@
   #drop span { color:var(--muted); font-size:.92rem; }
   label.opt { color:var(--muted); font-size:.88rem; display:flex; flex-direction:column; gap:7px; margin-top:18px; }
   select { appearance:none; -webkit-appearance:none; background:#11141a; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:1rem; }
+  input[type=url], input[type=password] { background:#11141a; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:1rem; width:100%; }
+  button.small { margin-top:14px; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:#11141a; color:var(--ok); font-size:.95rem; cursor:pointer; font-family:inherit; }
   button.main { margin-top:20px; width:100%; padding:15px; border:0; border-radius:12px; background:var(--accent); color:#fff; font-size:1.08rem; font-weight:600; cursor:pointer; }
   button:disabled { opacity:.45; }
   .bar { height:10px; background:#11141a; border-radius:99px; overflow:hidden; margin:4px 0 12px; }
@@ -59,11 +61,27 @@
 <body>
 <main>
   <h1>🎤 Stimmtrenner</h1>
-  <p class="sub">Trennt Songs mit KI in <b>Gesang</b> und <b>Instrumental</b>.
-    Alles passiert direkt auf deinem Gerät, deine Songs werden nirgendwo hochgeladen.</p>
+  <p class="sub">Trennt Songs mit KI in <b>Gesang</b> und <b>Instrumental</b> –
+    kostenlos direkt auf dem iPad oder schnell und in bester Qualität in der Cloud.</p>
 
   <div class="card">
-    <label class="opt" style="margin-top:0">Qualität
+    <label class="opt" style="margin-top:0">Wo soll gerechnet werden?
+      <select id="where">
+        <option value="local">Auf dem iPad – kostenlos, privat, dauert länger</option>
+        <option value="cloud">Cloud – schnell, beste Qualität, ein paar Cent pro Song</option>
+      </select>
+    </label>
+    <div id="cloudBox" class="hidden">
+      <label class="opt">Server-Adresse (dein Cloudflare Worker)
+        <input id="cloudUrl" type="url" placeholder="https://stimmtrenner.dein-name.workers.dev" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </label>
+      <label class="opt">Passwort (APP_PASSWORD)
+        <input id="cloudPw" type="password" autocapitalize="off" autocorrect="off">
+      </label>
+      <button class="small" id="cloudTest">Verbindung testen</button>
+      <div class="hint" id="cloudMsg">Einrichtung: siehe Anleitung im Projekt (cloud/ANLEITUNG.md).</div>
+    </div>
+    <label class="opt" id="qualityBox">Qualität
       <select id="quality">
         <option value="turbo">Turbo – ca. 3× schneller (empfohlen)</option>
         <option value="normal">Normal – beste KI, dauert länger</option>
@@ -72,7 +90,7 @@
     </label>
     <label id="drop" for="file" style="margin-top:18px">
       <strong>🎵 Songs hinzufügen</strong>
-      <span>Einen oder mehrere aus der Dateien-App · MP3, M4A, WAV, AAC, FLAC …<br>Sie werden automatisch nacheinander getrennt.</span>
+      <span>Einen oder mehrere aus der Dateien-App · MP3, M4A, WAV, AAC, FLAC …<br>Sie werden automatisch der Reihe nach getrennt.</span>
     </label>
     <input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg,.mp4" multiple hidden>
     <div class="hint hidden" id="keepOpen">⏳ Bitte lass diese Seite geöffnet und den Bildschirm an, bis alle Songs fertig sind.</div>
@@ -82,7 +100,7 @@
   <div id="jobs"></div>
 
   <footer><span id="diag"></span><br>
-    Modelle: UVR MDX-Net 9703 (Turbo) und Inst HQ 3 · KI läuft im Browser (ONNX Runtime Web)<br>
+    iPad: UVR MDX-Net 9703 (Turbo) und Inst HQ 3 im Browser · Cloud: BS-RoFormer über Replicate<br>
     Tipp: In Safari auf <b>Teilen → Zum Home-Bildschirm</b> tippen, dann hast du ein App-Symbol.</footer>
 </main>
 
@@ -91,18 +109,14 @@
     <div class="top"><div class="name"></div><button class="x" title="Entfernen">✕</button></div>
     <div class="bar"><div></div></div>
     <div class="status">Wartet …</div>
-    <div class="stems hidden">
-      <div class="stem">
-        <h3>🎸 Instrumental</h3>
-        <audio controls preload="metadata"></audio>
-        <div class="actions"><a class="dl">⬇ Speichern</a><button class="sh hidden">Teilen …</button></div>
-      </div>
-      <div class="stem">
-        <h3>🎤 Gesang</h3>
-        <audio controls preload="metadata"></audio>
-        <div class="actions"><a class="dl">⬇ Speichern</a><button class="sh hidden">Teilen …</button></div>
-      </div>
-    </div>
+    <div class="stems hidden"></div>
+  </div>
+</template>
+<template id="stemTpl">
+  <div class="stem">
+    <h3></h3>
+    <audio controls preload="metadata"></audio>
+    <div class="actions"><a class="dl">⬇ Speichern</a><button class="sh hidden">Teilen …</button></div>
   </div>
 </template>
 
@@ -124,7 +138,7 @@ $("diag").textContent = `Diagnose: Mehrkern ${window.crossOriginIsolated ? "an" 
 (async () => {
   if (!("serviceWorker" in navigator)) return;
   try {
-    await navigator.serviceWorker.register("sw.js?v=6");
+    await navigator.serviceWorker.register("sw.js?v=7");
     if (!window.crossOriginIsolated && !sessionStorage.getItem("coiReload")) {
       await navigator.serviceWorker.ready;
       sessionStorage.setItem("coiReload", "1");
@@ -137,7 +151,7 @@ $("diag").textContent = `Diagnose: Mehrkern ${window.crossOriginIsolated ? "an" 
 function addFiles(files) {
   for (const f of files) {
     const el = $("jobTpl").content.firstElementChild.cloneNode(true);
-    const job = { file: f, quality: $("quality").value, el, state: "wait", urls: [], files: [] };
+    const job = { file: f, quality: $("quality").value, where: $("where").value, el, state: "wait", urls: [], files: [] };
     el.querySelector(".name").textContent = f.name;
     el.querySelector(".x").onclick = () => removeJob(job);
     $("jobs").appendChild(el);
@@ -145,6 +159,7 @@ function addFiles(files) {
   }
   updateSummary();
   processQueue();
+  processCloud();
 }
 $("file").onchange = (e) => { addFiles([...e.target.files]); e.target.value = ""; };
 ["dragenter", "dragover"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.add("over"); }));
@@ -153,6 +168,7 @@ $("drop").addEventListener("drop", (e) => addFiles([...e.dataTransfer.files]));
 
 function removeJob(job) {
   if (job.state === "run") return;   // laufenden Song nicht abbrechen
+  job.removed = true;
   job.urls.forEach((u) => URL.revokeObjectURL(u));
   job.el.remove();
   jobs.splice(jobs.indexOf(job), 1);
@@ -206,14 +222,16 @@ function wav(L, R) {
   return new Blob([out], { type: "audio/wav" });
 }
 
-function showStem(job, idx, blob, name) {
-  const stem = job.el.querySelectorAll(".stem")[idx];
+function showStem(job, label, blob, name) {
+  const stem = $("stemTpl").content.firstElementChild.cloneNode(true);
+  stem.querySelector("h3").textContent = label;
+  job.el.querySelector(".stems").appendChild(stem);
   const url = URL.createObjectURL(blob);
   job.urls.push(url);
   stem.querySelector("audio").src = url;
   const a = stem.querySelector(".dl");
   a.href = url; a.download = name;
-  const file = new File([blob], name, { type: "audio/wav" });
+  const file = new File([blob], name, { type: blob.type || "audio/wav" });
   job.files.push(file);
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     const b = stem.querySelector(".sh");
@@ -255,7 +273,7 @@ let ladder = null, step = 0;
 
 function runOnEngine(job, left, right) {
   if (!ladder) { ladder = attempts(); step = 0; }
-  if (!engine) engine = { worker: new Worker("worker.js?v=6"), cfg: ladder[step] };
+  if (!engine) engine = { worker: new Worker("worker.js?v=7"), cfg: ladder[step] };
   const { worker, cfg } = engine;
   return new Promise((resolve, reject) => {
     const fail = (msg) => { worker.terminate(); engine = null; reject(new Error(msg)); };
@@ -286,14 +304,137 @@ async function separate(job, left, right) {
   }
 }
 
+// ---------- Cloud (Replicate über deinen Cloudflare Worker) ----------
+const CLOUD_PARALLEL = 3;   // so viele Songs gleichzeitig in der Cloud
+
+const savedWhere = localStorage.getItem("where");
+if (savedWhere === "cloud" || savedWhere === "local") $("where").value = savedWhere;
+$("cloudUrl").value = localStorage.getItem("cloudUrl") || "";
+$("cloudPw").value = localStorage.getItem("cloudPw") || "";
+function updateWhere() {
+  const cloud = $("where").value === "cloud";
+  $("cloudBox").classList.toggle("hidden", !cloud);
+  $("qualityBox").classList.toggle("hidden", cloud);
+  localStorage.setItem("where", $("where").value);
+}
+$("where").onchange = updateWhere;
+updateWhere();
+$("cloudUrl").onchange = () => localStorage.setItem("cloudUrl", $("cloudUrl").value.trim());
+$("cloudPw").onchange = () => localStorage.setItem("cloudPw", $("cloudPw").value);
+
+function cloudBase() {
+  let u = ($("cloudUrl").value || "").trim().replace(/\/+$/, "");
+  if (u && !/^https?:\/\//.test(u)) u = "https://" + u;
+  if (!u) throw new Error("Bitte zuerst die Server-Adresse eintragen (bei „Wo soll gerechnet werden?“ → Cloud).");
+  return u;
+}
+
+async function cloudFetch(path, init = {}) {
+  const res = await fetch(cloudBase() + path, { ...init, headers: { "X-App-Password": $("cloudPw").value, ...(init.headers || {}) } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Server antwortet mit Fehler ${res.status}`);
+  return data;
+}
+
+$("cloudTest").onclick = async () => {
+  $("cloudMsg").textContent = "Teste …";
+  try {
+    const r = await cloudFetch("/ping");
+    $("cloudMsg").textContent = `✓ Verbindung klappt (Modell: ${r.model})`;
+  } catch (e) {
+    $("cloudMsg").textContent = "✗ " + (e.message === "Failed to fetch" || e.message === "Load failed" ? "Server nicht erreichbar – stimmt die Adresse?" : e.message);
+  }
+};
+
+function uploadSong(job) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", cloudBase() + "/separate");
+    xhr.setRequestHeader("X-App-Password", $("cloudPw").value);
+    xhr.setRequestHeader("X-Filename", encodeURIComponent(job.file.name));
+    xhr.setRequestHeader("Content-Type", job.file.type || "application/octet-stream");
+    xhr.upload.onprogress = (e) => e.lengthComputable &&
+      setJob(job, 0.3 * e.loaded / e.total, `Lade hoch … ${Math.round(e.loaded / e.total * 100)} %`);
+    xhr.onload = () => {
+      let d = {};
+      try { d = JSON.parse(xhr.responseText); } catch {}
+      xhr.status === 200 && d.id ? resolve(d.id) : reject(new Error(d.error || `Upload fehlgeschlagen (${xhr.status})`));
+    };
+    xhr.onerror = () => reject(new Error("Server nicht erreichbar – Internetverbindung und Server-Adresse prüfen."));
+    xhr.send(job.file);
+  });
+}
+
+// Spuren benennen und sortieren: Instrumental, Gesang, dann alles andere
+function stemInfo(name) {
+  const n = name.toLowerCase();
+  if (/instrument|no_?vocal|accompan|karaoke|other|minus/.test(n)) return { label: "🎸 Instrumental", file: "Instrumental", order: 0 };
+  if (/vocal|voice|gesang|sing/.test(n)) return { label: "🎤 Gesang", file: "Gesang", order: 1 };
+  if (/drum/.test(n)) return { label: "🥁 Schlagzeug", file: "Schlagzeug", order: 2 };
+  if (/bass/.test(n)) return { label: "🎸 Bass", file: "Bass", order: 3 };
+  if (/piano/.test(n)) return { label: "🎹 Klavier", file: "Klavier", order: 4 };
+  if (/guitar/.test(n)) return { label: "🎸 Gitarre", file: "Gitarre", order: 5 };
+  return { label: "🎵 " + name, file: name.replace(/\.[^.]+$/, ""), order: 9 };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const fmt = (s) => (s >= 60 ? Math.floor(s / 60) + " Min. " : "") + Math.round(s % 60) + " Sek.";
+
+async function runCloudJob(job) {
+  const t0 = Date.now();
+  setJob(job, 0, "Lade hoch …");
+  const id = await uploadSong(job);
+  let st;
+  for (;;) {
+    await sleep(2500);
+    st = await cloudFetch("/status/" + id);
+    const waited = (Date.now() - t0) / 1000;
+    if (st.status === "succeeded") break;
+    if (st.status === "failed" || st.status === "canceled") throw new Error("Cloud: " + (st.error || st.status));
+    const msg = st.status === "starting"
+      ? `Cloud-Server startet … (${fmt(waited)}; beim ersten Song kann das 1–3 Min. dauern)`
+      : `Trenne in der Cloud … (${fmt(waited)})`;
+    setJob(job, Math.min(0.9, 0.3 + waited / 200), msg);
+  }
+  if (!st.outputs.length) throw new Error("Cloud hat keine Spuren zurückgegeben.");
+  setJob(job, 0.95, "Lade Ergebnis …");
+  const base = job.file.name.replace(/\.[^.]+$/, "");
+  const stems = st.outputs.map((o) => ({ ...o, info: stemInfo(o.name) })).sort((a, b) => a.info.order - b.info.order);
+  for (const o of stems) {
+    const res = await fetch(cloudBase() + "/file?url=" + encodeURIComponent(o.url), { headers: { "X-App-Password": $("cloudPw").value } });
+    if (!res.ok) throw new Error("Ergebnis konnte nicht geladen werden (" + res.status + ")");
+    const blob = await res.blob();
+    const ext = (o.url.split("?")[0].match(/\.(\w+)$/) || [, "wav"])[1];
+    showStem(job, o.info.label, blob, `${base} (${o.info.file}).${ext}`);
+  }
+  const total = (Date.now() - t0) / 1000;
+  setJob(job, 1, `✓ Fertig in ${fmt(total)} · Cloud (BS-RoFormer)`, "ok");
+  job.el.querySelector(".stems").classList.remove("hidden");
+}
+
+let cloudRunning = 0;
+function processCloud() {
+  while (cloudRunning < CLOUD_PARALLEL) {
+    const job = jobs.find((j) => j.state === "wait" && j.where === "cloud");
+    if (!job) break;
+    job.state = "run";
+    cloudRunning++;
+    updateSummary();
+    runCloudJob(job)
+      .then(() => { job.state = "done"; })
+      .catch((err) => { setJob(job, 0, "Fehler: " + err.message, "err"); job.state = "error"; })
+      .finally(() => { cloudRunning--; updateSummary(); processCloud(); });
+  }
+}
+
 // ---------- Warteschlange ----------
 async function processQueue() {
-  if (busy) return;
+  if (busy || !jobs.some((j) => j.state === "wait" && j.where === "local")) return;
   busy = true;
   $("keepOpen").classList.remove("hidden");
   keepAwake(true);
   let job;
-  while ((job = jobs.find((j) => j.state === "wait"))) {
+  while ((job = jobs.find((j) => j.state === "wait" && j.where === "local"))) {
     job.state = "run";
     updateSummary();
     try {
@@ -302,8 +443,8 @@ async function processQueue() {
       const m = await separate(job, left, right);
       setJob(job, 0.99, "Speichere …");
       const base = job.file.name.replace(/\.[^.]+$/, "");
-      showStem(job, 0, wav(m.instL, m.instR), base + " (Instrumental).wav");
-      showStem(job, 1, wav(m.vocL, m.vocR), base + " (Gesang).wav");
+      showStem(job, "🎸 Instrumental", wav(m.instL, m.instR), base + " (Instrumental).wav");
+      showStem(job, "🎤 Gesang", wav(m.vocL, m.vocR), base + " (Gesang).wav");
       const s = Math.round(m.seconds);
       setJob(job, 1, `✓ Fertig in ${s >= 60 ? Math.floor(s / 60) + " Min. " : ""}${s % 60} Sek. · ${QUALITY_NAMES[job.quality]} · ${m.backend}`, "ok");
       job.el.querySelector(".stems").classList.remove("hidden");
