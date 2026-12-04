@@ -36,27 +36,51 @@ async function downloadModel() {
   return buf;
 }
 
-async function loadSession() {
-  if (session) return;
-  const model = await downloadModel();
+let modelBytes = null;
+let usingGpu = false;
+
+async function createCpuSession() {
+  session = await ort.InferenceSession.create(modelBytes, { executionProviders: ["wasm"] });
+  usingGpu = false;
+  backend = `Prozessor (${ort.env.wasm.numThreads} ${ort.env.wasm.numThreads === 1 ? "Kern" : "Kerne"})`;
+}
+
+async function loadSession(noGpu) {
+  if (session && !(noGpu && usingGpu)) return;
+  if (!modelBytes) modelBytes = await downloadModel();
   progress(0.08, "Starte KI …");
-  if (self.navigator.gpu) {
+  session = null;
+  if (self.navigator.gpu && !noGpu) {
     try {
-      session = await ort.InferenceSession.create(model, { executionProviders: ["webgpu"] });
+      session = await ort.InferenceSession.create(modelBytes, { executionProviders: ["webgpu"] });
+      usingGpu = true;
       backend = "Grafikchip (WebGPU)";
     } catch (e) {
       console.warn("WebGPU nicht nutzbar, nehme Prozessor:", e);
     }
   }
-  if (!session) {
-    session = await ort.InferenceSession.create(model, { executionProviders: ["wasm"] });
-    backend = `Prozessor (${ort.env.wasm.numThreads} ${ort.env.wasm.numThreads === 1 ? "Kern" : "Kerne"})`;
-  }
+  if (!session) await createCpuSession();
 }
 
-async function predict(spec) {
+async function runModel(spec) {
   const out = await session.run({ input: new ort.Tensor("float32", spec, [1, 4, DSP.DIM_F, DSP.DIM_T]) });
   return out.output.getData ? await out.output.getData() : out.output.data;
+}
+
+// Fällt der Grafikchip mitten im Rechnen aus (z. B. Safari-WebGPU), automatisch
+// auf den Prozessor wechseln und den Abschnitt wiederholen.
+async function predict(spec) {
+  try {
+    return await runModel(spec);
+  } catch (e) {
+    if (!usingGpu) throw e;
+    console.warn("WebGPU-Fehler, wechsle auf Prozessor:", e);
+    post("gpuFailed", {});
+    progress(0.08, "Grafikchip hat versagt – rechne auf dem Prozessor weiter …");
+    try { await session.release(); } catch {}
+    await createCpuSession();
+    return await runModel(spec);
+  }
 }
 
 function fmtTime(sec) {
@@ -66,8 +90,8 @@ function fmtTime(sec) {
 
 self.onmessage = async (e) => {
   try {
-    const { left, right, hq } = e.data;
-    await loadSession();
+    const { left, right, hq, noGpu } = e.data;
+    await loadSession(noGpu);
     const { CHUNK, TRIM, GEN, COMPENSATE } = DSP;
     const n = left.length;
     const pad = GEN - (n % GEN);
