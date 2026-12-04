@@ -111,6 +111,11 @@ const $ = (id) => document.getElementById(id);
 const SR = 44100;
 const QUALITY_NAMES = { turbo: "Turbo", normal: "Normal", hoch: "Hoch" };
 const jobs = [];
+
+// gewählte Qualitätsstufe merken
+const savedQ = localStorage.getItem("quality");
+if (savedQ && QUALITY_NAMES[savedQ]) $("quality").value = savedQ;
+$("quality").onchange = () => localStorage.setItem("quality", $("quality").value);
 let busy = false, wakeLock = null;
 
 $("diag").textContent = `Diagnose: Mehrkern ${window.crossOriginIsolated ? "an" : "aus"} · WebGPU ${"gpu" in navigator ? "vorhanden" : "nicht vorhanden"} · ${navigator.hardwareConcurrency || "?"} Kerne`;
