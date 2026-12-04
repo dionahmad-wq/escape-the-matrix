@@ -1,0 +1,6 @@
+// Einstellungen für Cloudflare (Plan B: Worker direkt aus GitHub bauen lassen)
+{
+  "name": "stimmtrenner",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01"
+}
