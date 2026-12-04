@@ -1,8 +1,11 @@
 // Rechen-Worker: lädt das KI-Modell und trennt Gesang / Instrumental.
 importScripts("ort/ort.webgpu.min.js", "dsp.js?v=2");
 
-const MODEL_URL = "model/UVR-MDX-NET-Inst_HQ_3.onnx";
-const MODEL_SIZE = 66759214;
+// fp16 = halbe Genauigkeit, halber Speicher (für den Grafikchip), klingt praktisch gleich
+const MODELS = {
+  fp32: { url: "model/UVR-MDX-NET-Inst_HQ_3.onnx", size: 66759214 },
+  fp16: { url: "model/UVR-MDX-NET-Inst_HQ_3.fp16.onnx", size: 33398584 },
+};
 ort.env.wasm.wasmPaths = new URL("ort/", self.location.href).href;
 
 let session = null;
@@ -11,7 +14,8 @@ let backend = "";
 const post = (type, data) => self.postMessage({ type, ...data });
 const progress = (p, msg) => post("progress", { p, msg });
 
-async function downloadModel() {
+async function downloadModel(variant) {
+  const { url: MODEL_URL, size: MODEL_SIZE } = MODELS[variant];
   const res = await fetch(MODEL_URL);
   if (!res.ok) throw new Error("KI-Modell konnte nicht geladen werden (" + res.status + ").");
   // Content-Length ist unzuverlässig (Server können komprimiert senden),
@@ -35,51 +39,22 @@ async function downloadModel() {
   return buf;
 }
 
-let modelBytes = null;
-let usingGpu = false;
-
-async function createCpuSession() {
-  session = await ort.InferenceSession.create(modelBytes, { executionProviders: ["wasm"] });
-  usingGpu = false;
-  backend = `Prozessor (${ort.env.wasm.numThreads} ${ort.env.wasm.numThreads === 1 ? "Kern" : "Kerne"})`;
-}
-
-async function loadSession(noGpu) {
-  if (session && !(noGpu && usingGpu)) return;
-  if (!modelBytes) modelBytes = await downloadModel();
+async function loadSession(gpu, variant) {
+  const model = await downloadModel(variant);
   progress(0.08, "Starte KI …");
-  session = null;
-  if (self.navigator.gpu && !noGpu) {
-    try {
-      session = await ort.InferenceSession.create(modelBytes, { executionProviders: ["webgpu"] });
-      usingGpu = true;
-      backend = "Grafikchip (WebGPU)";
-    } catch (e) {
-      console.warn("WebGPU nicht nutzbar, nehme Prozessor:", e);
-    }
+  if (gpu) {
+    if (!self.navigator.gpu) throw new Error("WebGPU nicht vorhanden");
+    session = await ort.InferenceSession.create(model, { executionProviders: ["webgpu"] });
+    backend = `Grafikchip (WebGPU, ${variant})`;
+  } else {
+    session = await ort.InferenceSession.create(model, { executionProviders: ["wasm"] });
+    backend = `Prozessor (${ort.env.wasm.numThreads} ${ort.env.wasm.numThreads === 1 ? "Kern" : "Kerne"})`;
   }
-  if (!session) await createCpuSession();
 }
 
-async function runModel(spec) {
+async function predict(spec) {
   const out = await session.run({ input: new ort.Tensor("float32", spec, [1, 4, DSP.DIM_F, DSP.DIM_T]) });
   return out.output.getData ? await out.output.getData() : out.output.data;
-}
-
-// Fällt der Grafikchip mitten im Rechnen aus (z. B. Safari-WebGPU), automatisch
-// auf den Prozessor wechseln und den Abschnitt wiederholen.
-async function predict(spec) {
-  try {
-    return await runModel(spec);
-  } catch (e) {
-    if (!usingGpu) throw e;
-    console.warn("WebGPU-Fehler, wechsle auf Prozessor:", e);
-    post("gpuFailed", {});
-    progress(0.08, "Grafikchip hat versagt – rechne auf dem Prozessor weiter …");
-    try { await session.release(); } catch {}
-    await createCpuSession();
-    return await runModel(spec);
-  }
 }
 
 function fmtTime(sec) {
@@ -89,9 +64,12 @@ function fmtTime(sec) {
 
 self.onmessage = async (e) => {
   try {
-    const { left, right, hq, noGpu, threads } = e.data;
+    const { left, right, hq, threads } = e.data;
+    // ältere Seitenversionen senden noch "noGpu" statt gpu/variant
+    const gpu = e.data.gpu ?? !e.data.noGpu;
+    const variant = e.data.variant || "fp32";
     ort.env.wasm.numThreads = self.crossOriginIsolated ? threads : 1;
-    await loadSession(noGpu);
+    await loadSession(gpu, variant);
     const { CHUNK, TRIM, GEN, COMPENSATE } = DSP;
     const n = left.length;
     const pad = GEN - (n % GEN);
