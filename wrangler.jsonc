@@ -1,0 +1,8 @@
+// Cloudflare-Worker "escape-the-matrix": Zwischenserver für den Cloud-Modus des Stimmtrenners.
+// Geheimnisse (REPLICATE_API_TOKEN, APP_PASSWORD) werden im Cloudflare-Dashboard gesetzt.
+{
+  "name": "escape-the-matrix",
+  "main": "cloud/worker.js",
+  "compatibility_date": "2026-11-01",
+  "keep_vars": true
+}
