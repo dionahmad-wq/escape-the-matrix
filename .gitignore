@@ -1,0 +1,5 @@
+models/
+ausgabe/
+__pycache__/
+*.pyc
+.venv/

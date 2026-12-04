@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stimmtrenner – Gesang & Instrumental trennen</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --text:#e8eaf0; --muted:#9aa1b0; --accent:#7c5cff; --ok:#2ecc8f; --err:#ff5c7a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:680px; margin:0 auto; padding:48px 20px; }
+  h1 { font-size:1.9rem; margin:0 0 6px; }
+  p.sub { color:var(--muted); margin:0 0 28px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:18px; }
+  #drop { border:2px dashed var(--line); border-radius:12px; padding:38px 16px; text-align:center; cursor:pointer; transition:.15s; }
+  #drop.over, #drop:hover { border-color:var(--accent); background:#1d1a2e; }
+  #drop strong { display:block; font-size:1.1rem; margin-bottom:4px; }
+  #drop span { color:var(--muted); font-size:.9rem; }
+  .row { display:flex; gap:14px; margin-top:16px; flex-wrap:wrap; }
+  label { color:var(--muted); font-size:.85rem; display:flex; flex-direction:column; gap:6px; flex:1; min-width:150px; }
+  select { background:#11141a; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px; font-size:.95rem; }
+  button { margin-top:18px; width:100%; padding:13px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-size:1rem; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .bar { height:10px; background:#11141a; border-radius:99px; overflow:hidden; margin:12px 0 8px; }
+  .bar div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  #msg { color:var(--muted); font-size:.9rem; }
+  #msg.err { color:var(--err); }
+  .stem { display:flex; flex-direction:column; gap:8px; padding:14px 0; border-top:1px solid var(--line); }
+  .stem:first-child { border-top:0; padding-top:0; }
+  .stem h3 { margin:0; font-size:1rem; display:flex; justify-content:space-between; align-items:center; }
+  .stem a { color:var(--ok); font-size:.9rem; text-decoration:none; }
+  audio { width:100%; }
+  .hidden { display:none; }
+  footer { color:var(--muted); font-size:.8rem; text-align:center; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎤 Stimmtrenner</h1>
+  <p class="sub">Lade einen Song hoch – die KI trennt ihn in <b>Gesang</b> und <b>Instrumental</b> (Karaoke-Version).</p>
+
+  <div class="card">
+    <div id="drop">
+      <strong id="dropTitle">Song hierher ziehen oder klicken</strong>
+      <span>MP3, WAV, FLAC, M4A, OGG … (max. 200 MB)</span>
+      <input type="file" id="file" accept="audio/*,video/mp4,video/webm" hidden>
+    </div>
+    <div class="row">
+      <label>Qualität
+        <select id="quality">
+          <option value="hoch">Hoch (empfohlen)</option>
+          <option value="schnell">Schnell (doppelt so schnell)</option>
+        </select>
+      </label>
+      <label>Ausgabeformat
+        <select id="format">
+          <option value="wav">WAV (verlustfrei)</option>
+          <option value="mp3">MP3 (320 kbit/s)</option>
+          <option value="flac">FLAC</option>
+        </select>
+      </label>
+    </div>
+    <button id="go" disabled>Trennen</button>
+  </div>
+
+  <div class="card hidden" id="progressCard">
+    <div class="bar"><div id="bar"></div></div>
+    <div id="msg">Wird hochgeladen …</div>
+  </div>
+
+  <div class="card hidden" id="results">
+    <div class="stem">
+      <h3>🎸 Instrumental <a id="dlInst" href="#">⬇ Herunterladen</a></h3>
+      <audio id="aInst" controls preload="none"></audio>
+    </div>
+    <div class="stem">
+      <h3>🎤 Gesang <a id="dlVoc" href="#">⬇ Herunterladen</a></h3>
+      <audio id="aVoc" controls preload="none"></audio>
+    </div>
+  </div>
+
+  <footer>Läuft komplett lokal auf deinem Rechner · Modell: UVR MDX-Net Inst HQ 3</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let chosen = null;
+
+function pick(f) {
+  if (!f) return;
+  chosen = f;
+  $("dropTitle").textContent = "🎵 " + f.name;
+  $("go").disabled = false;
+}
+$("drop").onclick = () => $("file").click();
+$("file").onchange = e => pick(e.target.files[0]);
+["dragenter","dragover"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave","drop"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", e => pick(e.dataTransfer.files[0]));
+
+function setProgress(p, msg, err) {
+  $("bar").style.width = Math.round(p * 100) + "%";
+  $("msg").textContent = msg;
+  $("msg").className = err ? "err" : "";
+}
+
+$("go").onclick = () => {
+  if (!chosen) return;
+  $("go").disabled = true;
+  $("results").classList.add("hidden");
+  $("progressCard").classList.remove("hidden");
+  const fd = new FormData();
+  fd.append("datei", chosen);
+  fd.append("qualitaet", $("quality").value);
+  fd.append("format", $("format").value);
+
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "/api/trennen");
+  xhr.upload.onprogress = e => e.lengthComputable && setProgress(e.loaded / e.total * 0.05, "Wird hochgeladen … " + Math.round(e.loaded / e.total * 100) + "%");
+  xhr.onload = () => {
+    let data = {};
+    try { data = JSON.parse(xhr.responseText); } catch {}
+    if (xhr.status !== 200) { setProgress(0, data.error || "Upload fehlgeschlagen.", true); $("go").disabled = false; return; }
+    poll(data.id);
+  };
+  xhr.onerror = () => { setProgress(0, "Verbindung zum Server fehlgeschlagen.", true); $("go").disabled = false; };
+  xhr.send(fd);
+};
+
+async function poll(id) {
+  try {
+    const r = await fetch("/api/status/" + id);
+    const job = await r.json();
+    setProgress(job.progress, job.message, job.status === "fehler");
+    if (job.status === "fertig") return done(id);
+    if (job.status === "fehler") { $("go").disabled = false; return; }
+  } catch { setProgress(0, "Verbindung verloren …", true); }
+  setTimeout(() => poll(id), 800);
+}
+
+function done(id) {
+  const base = "/api/datei/" + id + "/";
+  $("aInst").src = base + "instrumental";
+  $("aVoc").src = base + "vocals";
+  $("dlInst").href = base + "instrumental?download=1";
+  $("dlVoc").href = base + "vocals?download=1";
+  $("results").classList.remove("hidden");
+  $("go").disabled = false;
+}
+</script>
+</body>
+</html>
