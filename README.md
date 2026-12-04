@@ -6,7 +6,17 @@ Läuft komplett lokal auf deinem Rechner – nichts wird ins Internet hochgelade
 Benutzt das KI-Modell **UVR MDX-Net Inst HQ 3** (aus dem Projekt Ultimate Vocal Remover).
 Das Modell (~65 MB) wird beim ersten Start automatisch heruntergeladen.
 
-## Installation
+## 📱 iPad / iPhone (ohne Installation)
+
+Einfach im Safari öffnen: **https://dionahmad-wq.github.io/escape-the-matrix/**
+
+- Song aus der Dateien-App auswählen → **Trennen** → Ergebnis anhören, speichern oder teilen.
+- Die KI läuft direkt im Browser (über den Grafikchip, wenn möglich). Der Song wird nirgendwo hochgeladen.
+- Beim ersten Mal werden ca. 95 MB geladen (KI-Modell + Bibliothek), danach kommen sie aus dem Speicher.
+- Tipp: **Teilen → Zum Home-Bildschirm** – dann hast du ein App-Symbol.
+- Die Seite liegt im Ordner `docs/`.
+
+## Installation (Computer)
 
 Voraussetzungen: **Python 3.9+** und **ffmpeg**
 (Windows: `winget install ffmpeg` · Mac: `brew install ffmpeg` · Linux: `sudo apt install ffmpeg`)

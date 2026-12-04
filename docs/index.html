@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stimmtrenner</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stimmtrenner">
+<meta name="theme-color" content="#0f1115">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --text:#e8eaf0; --muted:#9aa1b0; --accent:#7c5cff; --ok:#2ecc8f; --err:#ff5c7a; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text);
+         padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  main { max-width:680px; margin:0 auto; padding:40px 20px; }
+  h1 { font-size:2rem; margin:0 0 6px; }
+  p.sub { color:var(--muted); margin:0 0 26px; line-height:1.45; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:18px; }
+  #drop { display:block; border:2px dashed var(--line); border-radius:12px; padding:40px 16px; text-align:center; cursor:pointer; }
+  #drop.over { border-color:var(--accent); background:#1d1a2e; }
+  #drop strong { display:block; font-size:1.15rem; margin-bottom:6px; word-break:break-word; }
+  #drop span { color:var(--muted); font-size:.92rem; }
+  label.opt { color:var(--muted); font-size:.88rem; display:flex; flex-direction:column; gap:7px; margin-top:18px; }
+  select { appearance:none; -webkit-appearance:none; background:#11141a; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:1rem; }
+  button.main { margin-top:20px; width:100%; padding:15px; border:0; border-radius:12px; background:var(--accent); color:#fff; font-size:1.08rem; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.45; }
+  .bar { height:10px; background:#11141a; border-radius:99px; overflow:hidden; margin:4px 0 12px; }
+  .bar div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  #msg { color:var(--muted); font-size:.95rem; line-height:1.4; }
+  #msg.err { color:var(--err); }
+  .hint { color:var(--muted); font-size:.85rem; margin-top:10px; }
+  .stem { display:flex; flex-direction:column; gap:10px; padding:16px 0; border-top:1px solid var(--line); }
+  .stem:first-child { border-top:0; padding-top:0; }
+  .stem h3 { margin:0; font-size:1.05rem; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; }
+  .actions a, .actions button { flex:1; text-align:center; padding:11px; border-radius:10px; border:1px solid var(--line); background:#11141a;
+                                color:var(--ok); font-size:.95rem; text-decoration:none; cursor:pointer; font-family:inherit; }
+  audio { width:100%; }
+  .hidden { display:none !important; }
+  footer { color:var(--muted); font-size:.8rem; text-align:center; margin-top:26px; line-height:1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎤 Stimmtrenner</h1>
+  <p class="sub">Trennt einen Song mit KI in <b>Gesang</b> und <b>Instrumental</b>.
+    Alles passiert direkt auf deinem Gerät, dein Song wird nirgendwo hochgeladen.</p>
+
+  <div class="card">
+    <label id="drop" for="file">
+      <strong id="dropTitle">🎵 Song auswählen</strong>
+      <span>Aus der Dateien-App · MP3, M4A, WAV, AAC, FLAC …</span>
+    </label>
+    <input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg,.mp4" hidden>
+    <label class="opt">Qualität
+      <select id="quality">
+        <option value="schnell">Schnell (empfohlen fürs iPad)</option>
+        <option value="hoch">Hoch (dauert doppelt so lange, etwas sauberer)</option>
+      </select>
+    </label>
+    <button class="main" id="go" disabled>Trennen</button>
+  </div>
+
+  <div class="card hidden" id="progressCard">
+    <div class="bar"><div id="bar"></div></div>
+    <div id="msg">Bereite vor …</div>
+    <div class="hint" id="keepOpen">Bitte lass diese Seite geöffnet und den Bildschirm an, bis es fertig ist.</div>
+  </div>
+
+  <div class="card hidden" id="results">
+    <div class="stem">
+      <h3>🎸 Instrumental</h3>
+      <audio id="aInst" controls></audio>
+      <div class="actions"><a id="dlInst">⬇ Speichern</a><button id="shInst" class="hidden">Teilen …</button></div>
+    </div>
+    <div class="stem">
+      <h3>🎤 Gesang</h3>
+      <audio id="aVoc" controls></audio>
+      <div class="actions"><a id="dlVoc">⬇ Speichern</a><button id="shVoc" class="hidden">Teilen …</button></div>
+    </div>
+  </div>
+
+  <footer>Modell: UVR MDX-Net Inst HQ 3 · KI läuft im Browser (ONNX Runtime Web)<br>
+    Tipp: In Safari auf <b>Teilen → Zum Home-Bildschirm</b> tippen, dann hast du ein App-Symbol.</footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SR = 44100;
+let chosen = null, worker = null, wakeLock = null, urls = [];
+
+// Service Worker: mehrere Prozessorkerne + Modell im Speicher behalten
+(async () => {
+  if (!("serviceWorker" in navigator)) return;
+  try {
+    await navigator.serviceWorker.register("sw.js");
+    if (!window.crossOriginIsolated && !sessionStorage.getItem("coiReload")) {
+      await navigator.serviceWorker.ready;
+      sessionStorage.setItem("coiReload", "1");
+      location.reload();
+    }
+  } catch (e) { console.warn("Service Worker:", e); }
+})();
+
+function pick(f) {
+  if (!f) return;
+  chosen = f;
+  $("dropTitle").textContent = "🎵 " + f.name;
+  $("go").disabled = false;
+}
+$("file").onchange = (e) => pick(e.target.files[0]);
+["dragenter", "dragover"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", (e) => pick(e.dataTransfer.files[0]));
+
+function setProgress(p, msg, err) {
+  $("bar").style.width = Math.round(p * 100) + "%";
+  $("msg").textContent = msg;
+  $("msg").className = err ? "err" : "";
+}
+
+async function decode(file) {
+  const data = await file.arrayBuffer();
+  const ctx = new OfflineAudioContext(2, 1, SR);
+  let buf;
+  try { buf = await ctx.decodeAudioData(data); }
+  catch { throw new Error("Diese Datei kann nicht gelesen werden. Probier MP3, M4A oder WAV."); }
+  const left = buf.getChannelData(0).slice();
+  const right = buf.numberOfChannels > 1 ? buf.getChannelData(1).slice() : left.slice();
+  return { left, right };
+}
+
+function wav(L, R) {
+  const n = L.length, out = new DataView(new ArrayBuffer(44 + n * 4));
+  const str = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); out.setUint32(4, 36 + n * 4, true); str(8, "WAVE"); str(12, "fmt ");
+  out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 2, true);
+  out.setUint32(24, SR, true); out.setUint32(28, SR * 4, true); out.setUint16(32, 4, true); out.setUint16(34, 16, true);
+  str(36, "data"); out.setUint32(40, n * 4, true);
+  for (let i = 0, o = 44; i < n; i++, o += 4) {
+    out.setInt16(o, Math.max(-1, Math.min(1, L[i])) * 32767, true);
+    out.setInt16(o + 2, Math.max(-1, Math.min(1, R[i])) * 32767, true);
+  }
+  return new Blob([out], { type: "audio/wav" });
+}
+
+function showStem(blob, name, audioId, dlId, shareId) {
+  const url = URL.createObjectURL(blob);
+  urls.push(url);
+  $(audioId).src = url;
+  $(dlId).href = url;
+  $(dlId).download = name;
+  const file = new File([blob], name, { type: "audio/wav" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    $(shareId).classList.remove("hidden");
+    $(shareId).onclick = () => navigator.share({ files: [file], title: name }).catch(() => {});
+  }
+}
+
+async function keepAwake(on) {
+  try {
+    if (on && "wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
+    else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch {}
+}
+
+$("go").onclick = async () => {
+  if (!chosen) return;
+  $("go").disabled = true;
+  $("results").classList.add("hidden");
+  $("progressCard").classList.remove("hidden");
+  $("keepOpen").classList.remove("hidden");
+  urls.forEach((u) => URL.revokeObjectURL(u)); urls = [];
+  keepAwake(true);
+  try {
+    setProgress(0, "Lese Song …");
+    const { left, right } = await decode(chosen);
+    if (!worker) worker = new Worker("worker.js");
+    const base = chosen.name.replace(/\.[^.]+$/, "");
+    worker.onmessage = (e) => {
+      const m = e.data;
+      if (m.type === "progress") setProgress(m.p, m.msg);
+      else if (m.type === "error") { finish(); setProgress(0, "Fehler: " + m.msg, true); }
+      else if (m.type === "done") {
+        setProgress(0.99, "Speichere …");
+        showStem(wav(m.instL, m.instR), base + " (Instrumental).wav", "aInst", "dlInst", "shInst");
+        showStem(wav(m.vocL, m.vocR), base + " (Gesang).wav", "aVoc", "dlVoc", "shVoc");
+        const s = Math.round(m.seconds);
+        setProgress(1, `Fertig! (${s >= 60 ? Math.floor(s / 60) + " Min. " : ""}${s % 60} Sek. · ${m.backend})`);
+        $("results").classList.remove("hidden");
+        finish();
+      }
+    };
+    worker.onerror = (e) => { finish(); setProgress(0, "Fehler: " + (e.message || "Rechenfehler"), true); };
+    worker.postMessage({ left, right, hq: $("quality").value === "hoch" }, [left.buffer, right.buffer]);
+  } catch (err) {
+    finish();
+    setProgress(0, err.message, true);
+  }
+};
+
+function finish() {
+  $("go").disabled = false;
+  $("keepOpen").classList.add("hidden");
+  keepAwake(false);
+}
+</script>
+</body>
+</html>
