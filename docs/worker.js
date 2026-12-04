@@ -4,7 +4,6 @@ importScripts("ort/ort.webgpu.min.js", "dsp.js?v=2");
 const MODEL_URL = "model/UVR-MDX-NET-Inst_HQ_3.onnx";
 const MODEL_SIZE = 66759214;
 ort.env.wasm.wasmPaths = new URL("ort/", self.location.href).href;
-ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(navigator.hardwareConcurrency || 4, 8)) : 1;
 
 let session = null;
 let backend = "";
@@ -90,7 +89,8 @@ function fmtTime(sec) {
 
 self.onmessage = async (e) => {
   try {
-    const { left, right, hq, noGpu } = e.data;
+    const { left, right, hq, noGpu, threads } = e.data;
+    ort.env.wasm.numThreads = self.crossOriginIsolated ? threads : 1;
     await loadSession(noGpu);
     const { CHUNK, TRIM, GEN, COMPENSATE } = DSP;
     const n = left.length;
@@ -137,6 +137,6 @@ self.onmessage = async (e) => {
     for (let i = 0; i < n; i++) { vocL[i] = left[i] - instL[i]; vocR[i] = right[i] - instR[i]; }
     post("done", { instL, instR, vocL, vocR, seconds: (performance.now() - t0) / 1000, backend });
   } catch (err) {
-    post("error", { msg: (err && err.message) || String(err) });
+    post("error", { msg: (err && err.message) || String(err), stage: session ? "run" : "init" });
   }
 };
