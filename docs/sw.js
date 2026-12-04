@@ -1,6 +1,6 @@
 // Service Worker: macht die Seite "cross-origin isolated" (damit die KI mehrere
 // Prozessorkerne nutzen darf) und speichert Modell + KI-Bibliothek für später.
-const CACHE = "stimmtrenner-v1";
+const CACHE = "stimmtrenner-v2";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {

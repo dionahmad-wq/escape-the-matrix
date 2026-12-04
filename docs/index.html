@@ -98,7 +98,7 @@ let chosen = null, worker = null, wakeLock = null, urls = [];
 (async () => {
   if (!("serviceWorker" in navigator)) return;
   try {
-    await navigator.serviceWorker.register("sw.js");
+    await navigator.serviceWorker.register("sw.js?v=2");
     if (!window.crossOriginIsolated && !sessionStorage.getItem("coiReload")) {
       await navigator.serviceWorker.ready;
       sessionStorage.setItem("coiReload", "1");
@@ -180,7 +180,7 @@ $("go").onclick = async () => {
   try {
     setProgress(0, "Lese Song …");
     const { left, right } = await decode(chosen);
-    if (!worker) worker = new Worker("worker.js");
+    if (!worker) worker = new Worker("worker.js?v=2");
     const base = chosen.name.replace(/\.[^.]+$/, "");
     worker.onmessage = (e) => {
       const m = e.data;

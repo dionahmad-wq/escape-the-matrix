@@ -1,7 +1,8 @@
 // Rechen-Worker: lädt das KI-Modell und trennt Gesang / Instrumental.
-importScripts("ort/ort.webgpu.min.js", "dsp.js");
+importScripts("ort/ort.webgpu.min.js", "dsp.js?v=2");
 
 const MODEL_URL = "model/UVR-MDX-NET-Inst_HQ_3.onnx";
+const MODEL_SIZE = 66759214;
 ort.env.wasm.wasmPaths = new URL("ort/", self.location.href).href;
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(navigator.hardwareConcurrency || 4, 8)) : 1;
 
@@ -14,19 +15,25 @@ const progress = (p, msg) => post("progress", { p, msg });
 async function downloadModel() {
   const res = await fetch(MODEL_URL);
   if (!res.ok) throw new Error("KI-Modell konnte nicht geladen werden (" + res.status + ").");
-  const total = Number(res.headers.get("Content-Length")) || 66759214;
+  // Content-Length ist unzuverlässig (Server können komprimiert senden),
+  // daher die bekannte Modellgröße nur für die Fortschrittsanzeige nutzen.
+  const total = MODEL_SIZE;
   const reader = res.body.getReader();
-  const buf = new Uint8Array(total);
+  const parts = [];
   let done = 0;
   for (;;) {
     const { value, done: end } = await reader.read();
     if (end) break;
-    if (done + value.length > buf.length) throw new Error("Unerwartete Modellgröße.");
-    buf.set(value, done);
+    parts.push(value);
     done += value.length;
-    progress(0.08 * done / total, `Lade KI-Modell … ${Math.round(done / total * 100)} % (nur beim ersten Mal)`);
+    const pct = Math.min(100, Math.round(done / total * 100));
+    progress(0.08 * pct / 100, `Lade KI-Modell … ${pct} % (nur beim ersten Mal)`);
   }
-  return buf.subarray(0, done);
+  const buf = new Uint8Array(done);
+  let off = 0;
+  for (const p of parts) { buf.set(p, off); off += p.length; }
+  if (done !== MODEL_SIZE) throw new Error(`KI-Modell unvollständig geladen (${done} von ${MODEL_SIZE} Bytes). Bitte Seite neu laden.`);
+  return buf;
 }
 
 async function loadSession() {
