@@ -32,7 +32,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 - TikTok-Safe-Zone: Text oben (`.say` left 135, top 266, Breite 810), Grafik darunter (`.vis` 713×449 ab y 800). Nichts unter y≈1260 oder rechts von x≈960.
 
 **Stimme**
-- Standard: **ElevenLabs „Liam“** (`TX3LPaxmHKxFdv7VOQHJ`), Modell `eleven_multilingual_v2`, seed 42, mit `previous_text`/`next_text`. Der Nutzer hat tiefe Doku-/Trailer-Stimmen und dramatische Stimmen abgelehnt – er will eine klare, junge Erklärstimme.
+- Standard (Wunsch des Nutzers seit 2026-12-06): **ElevenLabs „Matt – Natural and Modest“** (`J2VlJLKGmn2IQamC7yIR`, deutsch, aus der Voice Library), Modell `eleven_multilingual_v2`, seed 42, mit `previous_text`/`next_text`. Bibliotheksstimmen gehen per API nur mit bezahltem Plan: bei HTTP 402 den Nutzer fragen, ob er upgradet oder ob diesmal **Liam** (`TX3LPaxmHKxFdv7VOQHJ`, Teil 1 und 2 von 9/11) genommen werden soll. Der Nutzer hat tiefe Doku-/Trailer-Stimmen und dramatische Stimmen abgelehnt.
 - Nachbearbeitung: Pausen > 0,3 s auf 0,25 s, Tempo 1,06×, fertiges Video auf −14 LUFS.
 - **API-Key nie im Chat annehmen.** Er liegt in den Environment-Einstellungen (Network secret, Host `api.elevenlabs.io`, Header `xi-api-key`, Präfix leer). Wenn HTTP 401: Nutzer bitten, den Key dort zu ersetzen. Bei Free-Plan auf Namensnennung („Stimme: ElevenLabs“) und keine kommerzielle Nutzung hinweisen.
 - Ohne ElevenLabs-Zugang: Piper (`piper-tts`, Modelle aus sherpa-onnx GitHub-Release `tts-models`) als Notlösung – vorher Nutzer fragen.
