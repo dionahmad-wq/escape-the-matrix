@@ -16,6 +16,7 @@ Arbeite die Schritte unten der Reihe nach ab und frag mich nur, wenn du wirklich
 - In den ersten ~12 Sekunden **kein Leerlauf**: keine Pausen, keine schwarzen Tafeln.
 - **CTA in der Mitte**, direkt vor der größten Enthüllung: „Warte! Folg kurz – jetzt wird's verrückt.“
 - **Kommentar-CTA** als eigene Szene direkt vor dem Schluss: eine Streitfrage ans Publikum, gesprochen „… Schreib's in die Kommentare!“, im Bild kurz „… *Kommentier's!*“.
+- **Spannend erzählen:** wenn möglich echte Hauptpersonen mit Namen und eine Handlung statt Faktenliste, alle ~10 s ein Mini-Cliffhanger, gern eine Wendung (Mythos ↔ Wahrheit) am Ende.
 - **Schluss-CTA** mit Cliffhanger: „Folg für Teil X: [nächstes Thema].“
 - **Jeden Fakt mit einer Websuche prüfen.** Nur übernehmen, was in seriösen Quellen steht (Behörden, Untersuchungsberichte, große Medien, Museen). Unsicheres oder Umstrittenes weglassen oder als umstritten kennzeichnen.
 - Lege `SKRIPT.md` an: Tabelle mit Nr. | Satz | Fakt/Anmerkung | Kurzquelle, darunter eine Liste der Quellen mit Links und „bewusst weggelassen“. Zeig mir das Skript kurz, bevor du baust.
@@ -32,6 +33,8 @@ Arbeite die Schritte unten der Reihe nach ab und frag mich nur, wenn du wirklich
   - Quelle: links 135 px, oben 244 px.
   - Satz: links 135 px, oben 290 px, Breite 810 px, Startgröße ~112 px, automatisch verkleinern, bis jedes Wort ≤ 780 px breit und der Block ≤ 496 px hoch ist. `text-wrap: balance`, Zeilenhöhe 1,04, Laufweite −0,035 em.
   - Grafik: SVG mit viewBox 0 0 1080 680, dargestellt als 713×449 px bei links 90 px, oben 800 px. Beschriftungen in der Grafik mindestens 46 px (im viewBox), wichtige Inhalte nicht rechts von x≈960 und nicht unter y≈1260 (Bildschirm).
+- **Echte Archivfotos** in 3–5 Szenen: nur frei lizenziert (Wikimedia Commons: Public Domain, CC BY, CC BY-SA), grau mit rötlicher Vignette und langsamem Zoom, eine SVG-Markierung darüber. **Bildnachweis klein im Bild** („Foto: IAEA Imagebank, CC BY-SA 2.0“) und mit Link in `SKRIPT.md`. Für verkleinerte Bilder die `thumburl` aus der Commons-API nehmen; die API drosselt, also langsam abfragen.
+- **Wörter erscheinen synchron zur Stimme**, dazu langsame Kamerafahrt (Skalierung 1 → 1,06) und kurze Effekte (Lichtblitz, Glitch, Wackeln) an Enthüllungen.
 - Wechselnde Einblendstile für die Sätze: `slam` (Wörter knallen rein), `pop` (federn hoch), `mask` (fahren aus einer Maske), `blur` (aus Unschärfe), `type` (Schreibmaschine). Kurzer Schlag (Skalierung 1,07) auf dem Schlüsselwort.
 
 ## 3. Technik
@@ -51,7 +54,7 @@ Arbeite die Schritte unten der Reihe nach ab und frag mich nur, wenn du wirklich
 
 ## 5. Sounddesign (deterministisch im Generator)
 
-- Leiser Drone (55 Hz + 82,4 Hz), dezentes Uhr-Ticken alle 0,5 s, Whoosh bei jedem Schnitt, tiefe „Booms“ bei Stempeln/Einschlägen/Enthüllungen, Klicks, Pieptöne bei Telefon/Funk, „Pling“ bei den CTAs.
+- **Keine Musikinstrumente** (keine Melodien, Akkorde, Beats). Leiser Drone (55 Hz + 82,4 Hz), eine zum Thema passende Atmo (z. B. Geigerzähler-Knistern bei Strahlung, Ticken nur bei Countdown-Themen), thematische Geräusche (Rotor, Wasser, Ventil …), Whoosh bei jedem Schnitt, tiefe „Booms“ bei Stempeln/Einschlägen/Enthüllungen, Klicks, Pieptöne bei Telefon/Funk, „Pling“ bei den CTAs.
 - Effekte unter der Stimme ducken (auf ~35 %), Stimme obendrauf, Gesamtmix auf Spitze 0,89 normalisieren.
 
 ## 6. Prüfen, bevor gerendert wird

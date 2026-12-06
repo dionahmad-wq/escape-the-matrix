@@ -5,7 +5,7 @@
 # Key kommt NUR aus den Environment-Einstellungen (Network secret, Host api.elevenlabs.io,
 # Header xi-api-key) – nie im Chat abfragen, nie in Dateien schreiben.
 set -euo pipefail
-LINES="$1"; OUT="$2"; VOICE="${3:-nRizl2WHqTxtSuBesijh}"   # Standard: KonradKlar – Conversational and Charismatic (Bibliothek, braucht Bezahl-Plan); Matt: J2VlJLKGmn2IQamC7yIR; Liam: TX3LPaxmHKxFdv7VOQHJ
+LINES="$1"; OUT="$2"; VOICE="${3:-aTTiK3YzK3dXETpuDE2h}"   # Standard: Ben (Bibliothek, braucht Bezahl-Plan); KonradKlar: nRizl2WHqTxtSuBesijh; Matt: J2VlJLKGmn2IQamC7yIR; Liam: TX3LPaxmHKxFdv7VOQHJ
 TMP="$(mktemp -d)"; mkdir -p "$OUT"
 N=$(python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))))" "$LINES")
 for ((i=0;i<N;i++)); do
