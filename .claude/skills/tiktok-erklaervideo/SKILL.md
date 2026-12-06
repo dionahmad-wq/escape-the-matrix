@@ -20,6 +20,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 - Länge **1:00–1:15**; ein paar Sekunden darüber sind laut Nutzer okay (nicht viel mehr, ca. bis 1:20). Skript mit ca. 18–24 Sätzen, jeder Fakt geprüft (Websuche), Quellen pro Szene in `SKRIPT.md`.
 - **Hook ≤ 5 Wörter** als erster Satz, sofort der spannendste Moment, keine ruhige Einleitung.
 - **Zweiter Haken bei Sekunde 5–11** (z. B. „Und die Spur führt nach Hamburg.“ / „Am Ende siehst du …“).
+- **Kommentar-CTA** (Wunsch des Nutzers): eigene Szene direkt vor dem Schluss-CTA mit einer Streitfrage ans Publikum, gesprochen z. B. „Wusste Pakistan Bescheid? Schreib's in die Kommentare!“, im Bild kurz „… *Kommentier's!*“ mit Sprechblase (Vorlage: Szene 21 in `tiktok/911-teil3`). Dazu einen passenden Kommentar zum Anpinnen vorschlagen.
 - **CTA in der Mitte** (gesprochen, direkt vor einer großen Enthüllung: „Warte mal … folg uns, wenn du …“) **und am Ende** (Folgen-Aufruf, Button-Animation).
 - In den ersten ~12 s kein Leerlauf, keine Pausen, keine schwarzen Tafeln.
 

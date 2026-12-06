@@ -366,25 +366,31 @@ const scenes = [
       tl.from(q(".ls"), {opacity:0, y:20, duration:0.3}, T+0.7);`,
   },
   {
-    text: "Die SEALs nehmen *Festplatten* mit.",
-    src: "CIA, 2017",
-    dur: 2.0,
-    style: "pop",
-    svg: `${drive(170, 220, "hd")}${drive(455, 180, "hd", RED)}${drive(740, 220, "hd")}`,
-    anim: `
-      tl.from(q(".hd"), {y:300, opacity:0, duration:0.4, ease:"back.out(1.6)", stagger:0.15}, T+0.1);
-      tl.to(q(".hd"), {y:-20, duration:0.3, yoyo:true, repeat:1, stagger:0.1}, T+1.0);`,
-  },
-  {
-    text: "Fast *{n:470000|470.000}* Dateien gibt die CIA später frei.",
+    text: "Fast *{n:470000|470.000}* Dateien von seinen Festplatten.",
     src: "CIA, 1.11.2017",
     dur: 2.0,
     style: "slam",
     svg: `
-      ${[...Array(40)].map((_, i) => fileIcon(150 + (i % 10) * 80, 70 + Math.floor(i / 10) * 125, "fi", i === 39 ? RED : INK)).join("")}`,
+      ${[...Array(30)].map((_, i) => fileIcon(150 + (i % 10) * 80, 260 + Math.floor(i / 10) * 125, "fi", i === 29 ? RED : INK)).join("")}`,
     anim: `
       tl.from(q(".fi"), {scale:0, opacity:0, transformOrigin:"50% 50%", duration:0.15, stagger:0.03}, T+0.1);
       tl.to(q(".fi"), {opacity:0.5, duration:0.2, yoyo:true, repeat:3, stagger:{each:0.02, from:"random"}}, T+1.4);`,
+  },
+  {
+    // Kommentar-CTA
+    text: "Wusste Pakistan Bescheid? *Kommentier's!*",
+    dur: 2.0,
+    style: "pop",
+    svg: `
+      <g class="bub"><rect x="170" y="120" width="740" height="320" rx="60" fill="${INK}"/><path d="M300 430 L280 560 L420 440 Z" fill="${INK}"/></g>
+      ${[0, 1, 2].map((i) => `<circle class="dot" cx="${420 + i * 120}" cy="280" r="38" fill="${i === 1 ? RED : BG}"/>`).join("")}
+      <g class="cnt" transform="translate(0 -40)"><path d="M640 520 h240 a30 30 0 0 1 30 30 v70 a30 30 0 0 1 -30 30 h-150 l-50 40 v-40 h-40 a30 30 0 0 1 -30 -30 v-70 a30 30 0 0 1 30 -30 Z" fill="${RED}"/>
+      ${label(760, 618, "JA / NEIN?", "", 46, INK, "middle", 900)}</g>`,
+    anim: `
+      tl.from(q(".bub"), {scale:0, transformOrigin:"300px 500px", duration:0.45, ease:"back.out(1.8)"}, T+0.1);
+      tl.from(q(".dot"), {scale:0, transformOrigin:"50% 50%", duration:0.2, stagger:0.1}, T+0.5);
+      tl.to(q(".dot"), {y:-30, duration:0.22, yoyo:true, repeat:9, stagger:0.11, ease:"sine.inOut"}, T+0.8);
+      tl.from(q(".cnt"), {x:"+=300", opacity:0, duration:0.4, ease:"back.out(1.8)"}, T+1.3);`,
   },
   {
     // CTA Ende + Cliffhanger
@@ -610,6 +616,7 @@ pling(S(9) + 1.45);             // CTA Mitte
 boom(S(12) + 1.3, 0.35);        // 1,5 km
 boom(S(15) + 1.1);              // Absturz
 for (let k = 0; k < 3; k++) beep(S(17) + 0.5 + k * 0.3); // Funk
+pling(S(20) + 1.3);             // Kommentar-CTA
 pling(S(21) + 1.5);             // CTA Ende
 // voice: SFX ducken, Stimme drüberlegen
 const V = new Float32Array(N);

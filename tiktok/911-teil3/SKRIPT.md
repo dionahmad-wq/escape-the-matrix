@@ -1,12 +1,12 @@
 # 9/11 Teil 3 – Wie die CIA Bin Laden fand
 
-Format: 1080×1920, 71,9 s, 30 fps · Stimme: ElevenLabs „Matt – Natural and Modest“ (J2VlJLKGmn2IQamC7yIR), eleven_multilingual_v2, seed 42, Pausen gekürzt, 1,06×, −14 LUFS · Kanal: @60sekundenwahrheit
+Format: 1080×1920, 82 s, 30 fps · Stimme: ElevenLabs „KonradKlar – Conversational and Charismatic“ (nRizl2WHqTxtSuBesijh; erste Version mit Matt liegt in der Git-Historie), eleven_multilingual_v2, seed 42, Pausen gekürzt, 1,06×, −14 LUFS · Kanal: @60sekundenwahrheit
 Neu: Quelle klein über jedem Satz. Gebaut mit dem Skill `tiktok-erklaervideo`.
 
 | # | Satz (Bildschirm) | Fakt / Anmerkung | Quelle im Bild |
 |---|---|---|---|
 | 1 | Ein einziger *Bote* verriet ihn. | Kurier Abu Ahmed al-Kuwaiti führte die CIA zum Versteck. | CIA · AP, 2011 |
-| 2 | Fast *10 Jahre* jagt die CIA Bin Laden. | 11.9.2001 → 2.5.2011 = 9 Jahre, 7½ Monate. | CIA |
+| 2 | Fast *10 Jahre* jagt ihn die CIA. | 11.9.2001 → 2.5.2011 = 9 Jahre, 7½ Monate. | CIA |
 | 3 | Und am Ende siehst du, wie nah er dem *Militär* war. | Zweiter Haken, aufgelöst in Szene 13. | – |
 | 4 | Dez. 2001: Bin Laden entkommt in *Tora Bora.* | Flucht Mitte Dezember 2001. | US-Senat, Bericht „Tora Bora Revisited“ 2009 |
 | 5 | Danach meidet er *Telefon und Internet.* | Anwesen ohne Telefon- und Internetanschluss. | CIA, Notizen zum Anwesen |
@@ -15,17 +15,17 @@ Neu: Quelle klein über jedem Satz. Gebaut mit dem Skill `tiktok-erklaervideo`.
 | 8 | August 2010: Ein *Anruf* verrät den Boten. | Telefonüberwachung führt zum Kurier. | AP, 2011 |
 | 9 | Die CIA folgt ihm nach *Abbottabad,* Pakistan. | Verfolgung bis zum Anwesen, August 2010. | AP, 2011 |
 | 10 | Warte! *Folg kurz* … | CTA Mitte. | – |
-| 11 | Dort steht ein Haus mit bis zu *5,5 Meter* hohen Mauern. | Mauern 12–18 Fuß (3,7–5,5 m), Stacheldraht. | CIA · History.com |
+| 11 | Dort: ein Haus mit bis zu *5,5 Meter* hohen Mauern. | Mauern 12–18 Fuß (3,7–5,5 m), Stacheldraht. | CIA · History.com |
 | 12 | Kein Telefon. Kein Internet. Der Müll wird *verbrannt.* | Laut CIA-Notizen. | CIA, Notizen zum Anwesen |
 | 13 | Nur *1,5 km* entfernt: Pakistans Militärakademie. | „Kaum eine Meile“ von der Militärakademie Kakul. | Medienberichte, 2011 |
-| 14 | 2. Mai 2011, nachts: zwei *Tarnkappen-Hubschrauber.* | Zwei Stealth-Black-Hawks aus Jalalabad. | 9/11 Memorial & Museum |
+| 14 | 2. Mai 2011: zwei *Tarnkappen-Hubschrauber.* | Zwei Stealth-Black-Hawks aus Jalalabad. | 9/11 Memorial & Museum |
 | 15 | An Bord: *23 SEALs,* ein Dolmetscher, ein Hund. | 23 SEALs, Dolmetscher, Kampfhund. | 9/11 Memorial & Museum |
 | 16 | Ein Hubschrauber *stürzt ab.* Die Mission läuft weiter. | Einer der Hubschrauber machte im Hof eine Bruchlandung und wurde zurückgelassen. In meinen Suchergebnissen nicht direkt bestätigt, aber vielfach berichtet. | Medienberichte, 2011 |
 | 17 | Nach *40 Minuten* ist alles vorbei. | Einsatz rund 40 Minuten. | 9/11 Memorial & Museum |
 | 18 | Das Codewort *„Geronimo“* meldet: Bin Laden ist tot. | „Geronimo“ = Codewort für Bin Laden. | 9/11 Memorial & Museum |
-| 19 | Binnen eines Tages: Bestattung auf *See.* | Seebestattung innerhalb von 24 h, Nordarabisches Meer. | 9/11 Memorial & Museum |
-| 20 | Die SEALs nehmen seine *Festplatten* mit. | Datenträger sichergestellt. | CIA, 2017 |
-| 21 | Fast *470.000* Dateien gibt die CIA später frei. | Freigabe am 1.11.2017. | CIA, 1.11.2017 |
+| 19 | Binnen eines Tages: *Seebestattung.* | Seebestattung innerhalb von 24 h, Nordarabisches Meer. | 9/11 Memorial & Museum |
+| 20 | Fast *470.000* Dateien von seinen Festplatten. | SEALs stellten Datenträger sicher; Freigabe am 1.11.2017. | CIA, 1.11.2017 |
+| 21 | Wusste Pakistan Bescheid? *Kommentier's!* | Kommentar-CTA (gesprochen: „Schreib's in die Kommentare!“). Ob Pakistan Bescheid wusste, ist bis heute umstritten. | – |
 | 22 | Folg für *Teil 4:* Was auf seinen Festplatten war. | CTA Ende, Handle eingeblendet. | – |
 
 Bewusst weggelassen (nicht sicher belegt): „The Pacer“, Obamas „50:50“, die gefälschte Impfkampagne.
