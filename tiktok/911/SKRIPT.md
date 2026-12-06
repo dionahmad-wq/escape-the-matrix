@@ -1,6 +1,6 @@
 # 9/11 in 60 Sekunden – TikTok-Skript (Faktencheck)
 
-Format: 1080×1920, 73 s, 30 fps, mit Sprecherstimme; alle Texte im TikTok-Sicherheitsbereich · Schrift: Inter · Farben: Schwarz #0B0B0C, Weiß #F2EEE6, Rot #E8341C
+Format: 1080×1920, 70 s, 30 fps, mit Sprecherstimme; alle Texte im TikTok-Sicherheitsbereich · Schrift: Inter · Farben: Schwarz #0B0B0C, Weiß #F2EEE6, Rot #E8341C
 Jeder Satz = eine Szene (rot = Schlüsselwort). Alle 2–3 s ein neuer Effekt (Einschlag, Zähler, Pins, Stempel …).
 
 | # | Zeit | Satz (rot = **fett**) | Fakt / Quelle |
