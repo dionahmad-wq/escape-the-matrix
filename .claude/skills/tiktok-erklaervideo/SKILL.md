@@ -33,7 +33,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 - TikTok-Safe-Zone: Text oben (`.say` left 135, top 266, Breite 810), Grafik darunter (`.vis` 713×449 ab y 800). Nichts unter y≈1260 oder rechts von x≈960.
 
 **Stimme**
-- Standard (Wunsch des Nutzers seit 2026-12-06): **ElevenLabs „Matt – Natural and Modest“** (`J2VlJLKGmn2IQamC7yIR`, deutsch, aus der Voice Library), Modell `eleven_multilingual_v2`, seed 42, mit `previous_text`/`next_text`. Bibliotheksstimmen gehen per API nur mit bezahltem Plan: bei HTTP 402 den Nutzer fragen, ob er upgradet oder ob diesmal **Liam** (`TX3LPaxmHKxFdv7VOQHJ`, Teil 1 und 2 von 9/11) genommen werden soll. Der Nutzer hat tiefe Doku-/Trailer-Stimmen und dramatische Stimmen abgelehnt.
+- Standard (Wunsch des Nutzers, 2026-12-06): **ElevenLabs „KonradKlar – Conversational and Charismatic“** (`nRizl2WHqTxtSuBesijh`, deutsch, Voice Library), Modell `eleven_multilingual_v2`, seed 42, mit `previous_text`/`next_text`. Konrad spricht langsamer (ca. 12–13 Zeichen/s nach 1,06×): für ≤ 75 s etwa 900–950 Zeichen bzw. 18–20 Sätze. Frühere Stimmen: Matt (`J2VlJLKGmn2IQamC7yIR`, Teil 3), Liam (`TX3LPaxmHKxFdv7VOQHJ`, Teil 1+2). Bibliotheksstimmen brauchen einen bezahlten Plan (Nutzer hat Starter); bei HTTP 402 den Nutzer fragen. Tiefe Doku-/Trailer- und dramatische Stimmen hat der Nutzer abgelehnt.
 - Nachbearbeitung: Pausen > 0,3 s auf 0,25 s, Tempo 1,06×, fertiges Video auf −14 LUFS.
 - **API-Key nie im Chat annehmen.** Er liegt in den Environment-Einstellungen (Network secret, Host `api.elevenlabs.io`, Header `xi-api-key`, Präfix leer). Wenn HTTP 401: Nutzer bitten, den Key dort zu ersetzen. Bei Free-Plan auf Namensnennung („Stimme: ElevenLabs“) und keine kommerzielle Nutzung hinweisen.
 - Ohne ElevenLabs-Zugang: Piper (`piper-tts`, Modelle aus sherpa-onnx GitHub-Release `tts-models`) als Notlösung – vorher Nutzer fragen.
@@ -42,7 +42,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 
 1. **Skript**: Sätze schreiben, Fakten prüfen, `SKRIPT.md` mit Tabelle (Nr., Satz, Fakt, Quelle) anlegen. Dem Nutzer kurz zeigen.
 2. **Projekt kopieren**: `cp -r tiktok/911-teil3/projekt tiktok/<slug>/projekt` (ohne `assets/vo/*`, `node_modules`), dann in `build.mjs` das `scenes`-Array (Text, `src`, Stil `slam|pop|mask|blur|type`, SVG, Animation), SVG-Bausteine und die Sound-Cues (Booms, Plings bei CTA-Szenen) ans Thema anpassen. Die Szenen-Länge passt sich automatisch an die Sprecherdauer an.
-3. **Stimme**: `stimme/lines_el.json` (ein String pro Szene, Zahlen ausgeschrieben, sonst normale Schreibweise). Matt spricht etwas langsamer als Liam (ca. 15–16 Zeichen/s): für ≤ 75 s etwa 1.050–1.150 Zeichen. Dann
+3. **Stimme**: `stimme/lines_el.json` (ein String pro Szene, Zahlen ausgeschrieben, sonst normale Schreibweise). Mit Konrad für ≤ 75 s etwa 900–950 Zeichen. Dann
    `bash .claude/skills/tiktok-erklaervideo/scripts/el_voice.sh tiktok/<slug>/projekt/stimme/lines_el.json tiktok/<slug>/projekt/assets/vo`
    Andere Stimme nur, wenn der Nutzer es will: dann erst Proben (eine Zeile, mehrere Stimmen) nach `tiktok/<slug>/stimm-vorlagen/` schicken und wählen lassen.
 4. **Bauen & prüfen** (im Projektordner): `node build.mjs` → `npx --yes hyperframes@0.10.15 lint` → `npx --yes hyperframes@0.10.15 check --safe-zone tiktok`. Gesamtlänge muss 60–75 s sein.
