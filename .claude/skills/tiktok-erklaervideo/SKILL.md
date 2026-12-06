@@ -46,6 +46,14 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 - **API-Key nie im Chat annehmen.** Er liegt in den Environment-Einstellungen (Network secret, Host `api.elevenlabs.io`, Header `xi-api-key`, Präfix leer). Wenn HTTP 401: Nutzer bitten, den Key dort zu ersetzen. Bei Free-Plan auf Namensnennung („Stimme: ElevenLabs“) und keine kommerzielle Nutzung hinweisen.
 - Ohne ElevenLabs-Zugang: Piper (`piper-tts`, Modelle aus sherpa-onnx GitHub-Release `tts-models`) als Notlösung – vorher Nutzer fragen.
 
+## Format „Länder auf der Karte“ (Wunsch des Nutzers)
+- Videos über Länder/Grenzen/Kuriositäten zeigen die Länder **auf echten Karten**. Vorlage: **`tiktok/diomedes/`** (Russland–USA, 4 km).
+- **Ohne Fotos** (Nutzer: „ohne fotos“) – nur Karten und Piktogramme.
+- Kartenmodul `projekt/karte.mjs`: Natural Earth (Public Domain) über npm `world-atlas@2`, `topojson-client`, `d3-geo` (im Projekt `npm i`, `node_modules` ist in `.gitignore`). Länder über ISO-Nummern (`ID.RU = "643"` …), gemeinsame `<defs>` per `<use href>`, Inseln/Kleinteile aus 10m und weich gezeichnet.
+- Bausteine: `mapG(view, inner, {over})` (Karte im breiten Kasten 900×567, Meer, Gradnetz, Länder eingefärbt: Hauptland rot, Gegenspieler hell, Rest grau), `cam(...)` (logarithmischer Zoom zwischen zwei Ansichten, `camA(a,b,t,d)`), `globe(...)` (drehender Globus zur Laufzeit mit d3-geo, Daten in `assets/globe.js`), `staticMap({rotate, scale, fills})` für andere Weltregionen, `tag()` für Kartenbeschriftungen mit Kasten.
+- Projektion anpassen: in `karte.mjs` `MID` (Mittelpunkt) und `scale` aufs Thema setzen; Ansichten mit `view(lon, lat, k)`.
+- Atmo passend zum Ort (bei Diomedes: arktischer Wind, Feld `wind`).
+
 ## Ablauf
 
 1. **Skript**: Sätze schreiben, Fakten prüfen, `SKRIPT.md` mit Tabelle (Nr., Satz, Fakt, Quelle) anlegen. Dem Nutzer kurz zeigen.
@@ -65,6 +73,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 
 ## Werkzeuge
 - **Archivfotos von Wikimedia Commons**: Hosts `commons.wikimedia.org`, `upload.wikimedia.org`, `thumb.wikimedia.org` müssen im Environment erlaubt sein. Suche per API (`action=query&generator=search&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1920`) mit eigenem User-Agent (z. B. `EduVideoBot/1.0 (educational explainer videos)`); Lizenz aus `extmetadata.LicenseShortName` übernehmen. Verkleinerte Bilder nur über die zurückgegebene `thumburl` (thumb.wikimedia.org) laden – selbst gebaute Thumb-Pfade auf upload.wikimedia.org geben 400. Die API drosselt (HTTP 429): langsam und im Hintergrund abfragen, mit Wartezeit zwischen den Anfragen.
+- FX-Tweens (`fromTo` für Blitz/Glitch/Wackeln) brauchen `immediateRender: false`, sonst liegt der Startzustand (weißer/roter Schleier, Versatz) schon ab Szenenbeginn über dem Bild. In Vorlagen ab Diomedes/Teil-2-Neurender behoben.
 - In GSAP für Drehpunkte in SVG `svgOrigin: "x y"` (viewBox-Koordinaten) verwenden, nicht `transformOrigin` in px.
 - HyperFrames 0.10.15 per `npx`; GSAP liegt lokal in `assets/gsap.min.js`, ein pausierter Timeline unter `window.__timelines["main"]`.
 - Chromium/Playwright sind vorinstalliert, ffmpeg wird für Ton gebraucht.
