@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ElevenLabs-Sprecher für alle Zeilen erzeugen und nachbearbeiten.
 # Aufruf: el_voice.sh <lines_el.json> <projekt/assets/vo> [voice_id]
+# Nur einzelne Zeilen neu: ONLY="13 21" el_voice.sh ...  (Nummern ab 1)
 # Key kommt NUR aus den Environment-Einstellungen (Network secret, Host api.elevenlabs.io,
 # Header xi-api-key) – nie im Chat abfragen, nie in Dateien schreiben.
 set -euo pipefail
@@ -9,6 +10,7 @@ TMP="$(mktemp -d)"; mkdir -p "$OUT"
 N=$(python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))))" "$LINES")
 for ((i=0;i<N;i++)); do
   nn=$(printf %02d $((i+1)))
+  if [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $((i+1)) "* ]]; then continue; fi
   python3 - "$LINES" $i > "$TMP/req.json" <<'PY'
 import json,sys
 L=json.load(open(sys.argv[1])); i=int(sys.argv[2])
