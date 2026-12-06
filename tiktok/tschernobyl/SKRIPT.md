@@ -1,6 +1,6 @@
 # Tschernobyl – die Nacht, die vertuscht wurde (Teil 1)
 
-Format: 1080×1920, 70 s, 30 fps · Stimme: ElevenLabs „KonradKlar – Conversational and Charismatic“ (nRizl2WHqTxtSuBesijh), eleven_multilingual_v2, seed 42, Pausen gekürzt, 1,06×, −14 LUFS · Kanal: @60sekundenwahrheit · Gebaut mit dem Skill `tiktok-erklaervideo`.
+Format: 1080×1920, 68 s, 30 fps · Stimme: ElevenLabs „Ben – Effortless and Casual“ (aTTiK3YzK3dXETpuDE2h; erste Version mit KonradKlar in der Git-Historie), eleven_multilingual_v2, seed 42, Pausen gekürzt, 1,06×, −14 LUFS · Kanal: @60sekundenwahrheit · Gebaut mit dem Skill `tiktok-erklaervideo`.
 
 | # | Satz (Bildschirm) | Fakt / Anmerkung | Quelle im Bild |
 |---|---|---|---|
@@ -24,8 +24,10 @@ Format: 1080×1920, 70 s, 30 fps · Stimme: ElevenLabs „KonradKlar – Convers
 | 18 | 1. Mai: In Kiew marschieren *Kinder* bei der Parade. | Parade trotz gestiegener Strahlung, Schulkinder dabei. | IAEA Bulletin · TIME |
 | 19 | Die Wolke zieht bis nach *Deutschland.* | Fallout vor allem in Süddeutschland. | BfS |
 | 20 | Bayerns *Wildschweine* sind bis heute belastet. | Cäsium-137; Grenzwert 600 Bq/kg, Wildbret wird gemessen. | LGL Bayern, 2025 |
-| 21 | Würdest du hinreisen? *Kommentier's!* | Kommentar-CTA (gesprochen: „Würdest du nach Tschernobyl reisen? Schreib's in die Kommentare!“). | – |
-| 22 | Folg für *Teil 2:* Drei Männer im radioaktiven Wasser. | CTA Ende, Teaser: Taucher/Ingenieure, die das Wasserbecken unter dem Reaktor leerten. | – |
+| 21 | Heute liegt eine Stahlhülle darüber: *1,5 Mrd. €.* | New Safe Confinement, 2016 über den Reaktor geschoben; 108 m hoch, 1,5 Mrd. €, 45 Geldgeber. | EBRD, 2016 |
+| 22 | Gorbatschow: vielleicht der *wahre Grund* für das Ende der UdSSR. | Gorbatschow 2006 (Le Figaro / Project Syndicate): Tschernobyl „vielleicht der wahre Grund“ für den Zusammenbruch der Sowjetunion. | Gorbatschow, 2006 |
+| 23 | Würdest du hinreisen? *Kommentier's!* | Kommentar-CTA (gesprochen: „Würdest du nach Tschernobyl reisen? Schreib's in die Kommentare!“). | – |
+| 24 | Folg für *Teil 2:* Drei Männer im radioaktiven Wasser. | CTA Ende, Teaser: Taucher/Ingenieure, die das Wasserbecken unter dem Reaktor leerten. | – |
 
 Bewusst weggelassen: Zahl der Prypjat-Bewohner (Quellen nennen 30.000–50.000), umstrittene Langzeit-Todeszahlen, „20.000 Röntgen“ auf dem Dach.
 
@@ -43,4 +45,6 @@ Bewusst weggelassen: Zahl der Prypjat-Bewohner (Quellen nennen 30.000–50.000),
 - IAEA Bulletin 47/2 (Kiew, 1. Mai): https://iaea.org/sites/default/files/publications/magazines/bulletin/bull47-2/47202790608.pdf
 - TIME: https://time.com/4313139/post-chernobyl-parade/
 - Firehouse: https://www.firehouse.com/historical-incidents/article/55365656/the-firefighters-of-chernobyl-courage-and-sacrifice
+- EBRD, New Safe Confinement: https://www.ebrd.com/news/2016/the-ebrd-and-chernobyl.html
+- Project Syndicate, Gorbatschow 2006: https://project-syndicate.org/commentary/turning-point-at-chernobyl
 - LGL Bayern 2025: https://www.lgl.bayern.de/lebensmittel/chemie/kontaminanten/radioaktivitaet/ue_2025_radioaktivitaet.htm

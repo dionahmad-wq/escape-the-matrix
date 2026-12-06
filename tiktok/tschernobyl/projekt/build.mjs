@@ -368,8 +368,8 @@ const scenes = [
     anim: `
       tl.from(q(".pth"), {scaleX:0, svgOrigin:"840 470", duration:0.6, ease:"power2.out"}, T+0.1);
       tl.from(q(".cl2"), {scale:0, svgOrigin:"0 0", duration:0.35, ease:"back.out(2)"}, T+0.1);
-      tl.to(q(".cl2"), {x:-620, duration:1.6, ease:"power1.inOut"}, T+0.5);
-      ${pop(".dep", 1.6)}`,
+      tl.to(q(".cl2"), {x:-620, duration:1.0, ease:"power1.inOut"}, T+0.35);
+      ${pop(".dep", 1.0)}`,
   },
   {
     text: "Bayerns *Wildschweine* sind bis heute belastet.",
@@ -395,6 +395,38 @@ const scenes = [
       tl.from(q(".tf2"), {scale:0, rotation:-180, svgOrigin:"880 170", duration:0.45, ease:"back.out(2)"}, T+0.7);
       tl.to(q(".tf2"), {scale:1.15, svgOrigin:"880 170", duration:0.25, yoyo:true, repeat:5}, T+1.15);
       tl.from(q(".cs"), {opacity:0, y:20, duration:0.3}, T+1.0);`,
+  },
+  {
+    text: "Heute liegt eine Stahlhülle darüber: *1,5 Mrd. €.*",
+    src: "EBRD, 2016",
+    dur: 2.0,
+    style: "pop",
+    svg: `${reactor("rb3", 330, 430)}
+      <g class="arch"><path d="M140 640 A400 400 0 0 1 940 640 Z" fill="${INK}" opacity="0.18"/><path d="M140 640 A400 400 0 0 1 940 640" fill="none" stroke="${INK}" stroke-width="14"/>
+      ${[0, 1, 2, 3, 4].map((i) => `<line x1="${240 + i * 150}" y1="640" x2="${240 + i * 150}" y2="${640 - Math.sqrt(400 * 400 - (240 + i * 150 - 540) ** 2)}" stroke="${INK}" stroke-width="6" opacity="0.5"/>`).join("")}</g>
+      ${label(540, 160, "108 M HOCH", "eur", 72, INK, "middle", 900)}`,
+    anim: `
+      ${pop(".rb3", 0.05)}
+      tl.from(q(".arch"), {x:-1100, duration:1.1, ease:"power2.out"}, T+0.2);
+      tl.from(q(".eur"), {scale:2.2, opacity:0, svgOrigin:"540 130", duration:0.25, ease:"power4.in"}, T+1.2);
+      tl.to(q(".eur"), {scale:1.1, svgOrigin:"540 130", duration:0.3, yoyo:true, repeat:5, ease:"sine.inOut"}, T+2.0);
+      tl.to(q(".arch"), {opacity:0.6, duration:0.4, yoyo:true, repeat:3}, T+2.4);`,
+  },
+  {
+    text: "Gorbatschow: vielleicht der *wahre Grund* für das Ende der UdSSR.",
+    src: "Gorbatschow, 2006",
+    dur: 2.0,
+    style: "mask",
+    svg: `
+      <line x1="300" y1="170" x2="300" y2="660" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>
+      <g class="flg"><rect x="307" y="180" width="380" height="230" fill="${RED}"/>${label(497, 320, "UdSSR", "", 80, INK, "middle", 900)}</g>
+      ${label(820, 620, "1991", "y91", 110, INK, "middle", 900)}`,
+    anim: `
+      tl.from(q(".flg"), {scaleX:0, svgOrigin:"307 295", duration:0.4, ease:"back.out(1.6)"}, T+0.1);
+      tl.to(q(".flg"), {skewY:6, duration:0.25, yoyo:true, repeat:2}, T+0.5);
+      tl.to(q(".flg"), {y:230, rotation:8, svgOrigin:"307 180", duration:0.9, ease:"bounce.out"}, T+1.3);
+      tl.from(q(".y91"), {scale:2.4, opacity:0, svgOrigin:"820 580", duration:0.25, ease:"power4.in"}, T+1.6);
+      tl.to(q(".y91"), {fill:"${RED}", scale:1.12, svgOrigin:"820 580", duration:0.3, yoyo:true, repeat:5}, T+2.6);`,
   },
   {
     // Kommentar-CTA
@@ -434,6 +466,7 @@ const scenes = [
       tl.fromTo(q(".ring2"), {opacity:1, scale:1, transformOrigin:"50% 50%"}, {opacity:0, scale:3, duration:0.8}, T+2.4);
       tl.to(q(".tap"), {opacity:0, y:120, duration:0.35}, T+1.8);`,
   },
+
 ];
 
 // ---------- voiceover (ElevenLabs KonradKlar) ----------
@@ -633,8 +666,8 @@ boom(S(8) + 0.3, 0.55); boom(S(8) + 1.0, 0.85); // zwei Explosionen
 pling(S(9) + 1.45);             // CTA Mitte
 for (let k = 0; k < 4; k++) beep(S(15) + 1.0 + k * 0.3); // Alarm Forsmark
 boom(S(16) + 1.0, 0.35);        // Stempel
-pling(S(20) + 1.3);             // Kommentar-CTA
-pling(S(21) + 1.5);             // CTA Ende
+pling(S(22) + 1.3);             // Kommentar-CTA
+pling(S(23) + 1.5);             // CTA Ende
 // voice: SFX ducken, Stimme drüberlegen
 const V = new Float32Array(N);
 for (const s of scenes) { const o = Math.floor((s.start + VO_LEAD) * SR); for (let i = 0; i < s.vo.length && o + i < N; i++) V[o + i] += s.vo[i]; }
