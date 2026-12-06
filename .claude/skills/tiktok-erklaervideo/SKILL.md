@@ -17,7 +17,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 ## Feste Regeln des Nutzers
 
 **Inhalt**
-- Länge **1:00–1:15**. Skript mit ca. 18–24 Sätzen, jeder Fakt geprüft (Websuche), Quellen pro Szene in `SKRIPT.md`.
+- Länge **1:00–1:15**; ein paar Sekunden darüber sind laut Nutzer okay (nicht viel mehr, ca. bis 1:20). Skript mit ca. 18–24 Sätzen, jeder Fakt geprüft (Websuche), Quellen pro Szene in `SKRIPT.md`.
 - **Hook ≤ 5 Wörter** als erster Satz, sofort der spannendste Moment, keine ruhige Einleitung.
 - **Zweiter Haken bei Sekunde 5–11** (z. B. „Und die Spur führt nach Hamburg.“ / „Am Ende siehst du …“).
 - **CTA in der Mitte** (gesprochen, direkt vor einer großen Enthüllung: „Warte mal … folg uns, wenn du …“) **und am Ende** (Folgen-Aufruf, Button-Animation).
@@ -42,10 +42,10 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 
 1. **Skript**: Sätze schreiben, Fakten prüfen, `SKRIPT.md` mit Tabelle (Nr., Satz, Fakt, Quelle) anlegen. Dem Nutzer kurz zeigen.
 2. **Projekt kopieren**: `cp -r tiktok/911-teil3/projekt tiktok/<slug>/projekt` (ohne `assets/vo/*`, `node_modules`), dann in `build.mjs` das `scenes`-Array (Text, `src`, Stil `slam|pop|mask|blur|type`, SVG, Animation), SVG-Bausteine und die Sound-Cues (Booms, Plings bei CTA-Szenen) ans Thema anpassen. Die Szenen-Länge passt sich automatisch an die Sprecherdauer an.
-3. **Stimme**: `stimme/lines_el.json` (ein String pro Szene, Zahlen ausgeschrieben, sonst normale Schreibweise). Mit Konrad für ≤ 75 s etwa 900–950 Zeichen. Dann
+3. **Stimme**: `stimme/lines_el.json` (ein String pro Szene, Zahlen ausgeschrieben, sonst normale Schreibweise). Mit Konrad für ~75–80 s etwa 950–1.000 Zeichen. Dann
    `bash .claude/skills/tiktok-erklaervideo/scripts/el_voice.sh tiktok/<slug>/projekt/stimme/lines_el.json tiktok/<slug>/projekt/assets/vo`
    Andere Stimme nur, wenn der Nutzer es will: dann erst Proben (eine Zeile, mehrere Stimmen) nach `tiktok/<slug>/stimm-vorlagen/` schicken und wählen lassen.
-4. **Bauen & prüfen** (im Projektordner): `node build.mjs` → `npx --yes hyperframes@0.10.15 lint` → `npx --yes hyperframes@0.10.15 check --safe-zone tiktok`. Gesamtlänge muss 60–75 s sein.
+4. **Bauen & prüfen** (im Projektordner): `node build.mjs` → `npx --yes hyperframes@0.10.15 lint` → `npx --yes hyperframes@0.10.15 check --safe-zone tiktok`. Gesamtlänge 60–75 s, ein paar Sekunden mehr sind okay (bis ca. 80 s).
 5. **Standbilder**: `bash .claude/skills/tiktok-erklaervideo/scripts/snapshots.sh ../snaps`, jedes Contact-Sheet mit Read ansehen: Lesbarkeit, Überlappungen, abgeschnittene Wörter, Safe-Zone. Fehler beheben, wiederholen. Contact-Sheets nach `tiktok/<slug>/standbilder/`.
 6. **Rendern**: `bash .claude/skills/tiktok-erklaervideo/scripts/finish.sh ../<slug>_tiktok.mp4` (prüft −14 LUFS und Dauer).
 7. **Abgeben**: Video mit SendUserFile schicken, committen und pushen. `.gitignore` im Projekt: `assets/sound.wav`, `node_modules/`, `.hyperframes/`, `renders/`.

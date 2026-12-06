@@ -2,133 +2,133 @@
  {
   "n": 1,
   "start": 0,
-  "dur": 2,
+  "dur": 2.05,
   "text": "Ein einziger *Bote* verriet ihn."
  },
  {
   "n": 2,
-  "start": 2,
-  "dur": 2.94,
-  "text": "Fast *{n:10|10} Jahre* jagt die CIA Bin Laden."
+  "start": 2.05,
+  "dur": 2.97,
+  "text": "Fast *{n:10|10} Jahre* jagt ihn die CIA."
  },
  {
   "n": 3,
-  "start": 4.94,
-  "dur": 3,
+  "start": 5.02,
+  "dur": 3.22,
   "text": "Und am Ende siehst du, wie nah er dem *Militär* war."
  },
  {
   "n": 4,
-  "start": 7.94,
-  "dur": 3.72,
+  "start": 8.24,
+  "dur": 4.66,
   "text": "Dez. 2001: Bin Laden entkommt in *Tora Bora.*"
  },
  {
   "n": 5,
-  "start": 11.66,
-  "dur": 2.17,
+  "start": 12.9,
+  "dur": 2.46,
   "text": "Danach meidet er *Telefon und Internet.*"
  },
  {
   "n": 6,
-  "start": 13.83,
-  "dur": 4.65,
+  "start": 15.36,
+  "dur": 4.51,
   "text": "Verhöre liefern einen Decknamen: *al-Kuwaiti.*"
  },
  {
   "n": 7,
-  "start": 18.48,
-  "dur": 3.03,
+  "start": 19.87,
+  "dur": 3.41,
   "text": "2007 kennt die CIA seinen *echten Namen.*"
  },
  {
   "n": 8,
-  "start": 21.51,
-  "dur": 3.74,
+  "start": 23.28,
+  "dur": 4.37,
   "text": "August 2010: Ein *Anruf* verrät den Boten."
  },
  {
   "n": 9,
-  "start": 25.25,
-  "dur": 2.83,
+  "start": 27.65,
+  "dur": 3.44,
   "text": "Die CIA folgt ihm nach *Abbottabad,* Pakistan."
  },
  {
   "n": 10,
-  "start": 28.08,
-  "dur": 2.6,
+  "start": 31.09,
+  "dur": 2.91,
   "text": "Warte! *Folg kurz* – jetzt wird's verrückt."
  },
  {
   "n": 11,
-  "start": 30.68,
-  "dur": 3.23,
-  "text": "Dort steht ein Haus mit bis zu *5,5 Meter* hohen Mauern."
+  "start": 34,
+  "dur": 3.83,
+  "text": "Dort: ein Haus mit bis zu *5,5 Meter* hohen Mauern."
  },
  {
   "n": 12,
-  "start": 33.91,
-  "dur": 4.23,
+  "start": 37.83,
+  "dur": 3.93,
   "text": "Kein Telefon. Kein Internet. Der Müll wird *verbrannt.*"
  },
  {
   "n": 13,
-  "start": 38.14,
-  "dur": 4.07,
+  "start": 41.76,
+  "dur": 4.75,
   "text": "Nur *1,5 km* entfernt: Pakistans Militärakademie."
  },
  {
   "n": 14,
-  "start": 42.21,
-  "dur": 4.27,
-  "text": "2. Mai 2011, nachts: zwei *Tarnkappen- Hubschrauber.*"
+  "start": 46.51,
+  "dur": 4.63,
+  "text": "2. Mai 2011: zwei *Tarnkappen- Hubschrauber.*"
  },
  {
   "n": 15,
-  "start": 46.48,
-  "dur": 4.09,
+  "start": 51.14,
+  "dur": 4.11,
   "text": "An Bord: *{n:23|23} SEALs,* ein Dolmetscher, ein Hund."
  },
  {
   "n": 16,
-  "start": 50.57,
-  "dur": 3.1,
+  "start": 55.25,
+  "dur": 3.85,
   "text": "Ein Hubschrauber *stürzt ab.* Die Mission läuft weiter."
  },
  {
   "n": 17,
-  "start": 53.67,
-  "dur": 2.1,
+  "start": 59.1,
+  "dur": 2.93,
   "text": "Nach *{n:40|40} Minuten* ist alles vorbei."
  },
  {
   "n": 18,
-  "start": 55.77,
-  "dur": 3.32,
+  "start": 62.03,
+  "dur": 4.44,
   "text": "Das Codewort *„Geronimo“* meldet: Bin Laden ist tot."
  },
  {
   "n": 19,
-  "start": 59.09,
-  "dur": 2.64,
-  "text": "Binnen eines Tages: Bestattung auf *See.*"
+  "start": 66.47,
+  "dur": 2.79,
+  "text": "Binnen eines Tages: *Seebestattung.*"
  },
  {
   "n": 20,
-  "start": 61.73,
-  "dur": 2,
-  "text": "Die SEALs nehmen seine *Festplatten* mit."
+  "start": 69.26,
+  "dur": 2.44,
+  "text": "Die SEALs nehmen *Festplatten* mit."
  },
  {
   "n": 21,
-  "start": 63.73,
-  "dur": 3.85,
+  "start": 71.7,
+  "dur": 5.16,
   "text": "Fast *{n:470000|470.000}* Dateien gibt die CIA später frei."
  },
  {
   "n": 22,
-  "start": 67.58,
-  "dur": 4.2,
+  "start": 76.86,
+  "dur": 3.6,
   "text": "Folg für *Teil 4:* Was auf seinen Festplatten war."
  }
 ]

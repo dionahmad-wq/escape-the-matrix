@@ -91,7 +91,7 @@ const scenes = [
       tl.from(q(".ch"), {scale:2.6, opacity:0, transformOrigin:"540px 380px", duration:0.4, ease:"power3.out"}, T+0.8);`,
   },
   {
-    text: "Fast *{n:10|10} Jahre* jagt die CIA Bin Laden.",
+    text: "Fast *{n:10|10} Jahre* jagt ihn die CIA.",
     src: "CIA",
     dur: 2.0,
     style: "pop",
@@ -232,7 +232,7 @@ const scenes = [
       tl.to(q(".tap"), {opacity:0, y:120, duration:0.4}, T+1.9);`,
   },
   {
-    text: "Dort steht ein Haus mit bis zu *5,5 Meter* hohen Mauern.",
+    text: "Dort: ein Haus mit bis zu *5,5 Meter* hohen Mauern.",
     src: "CIA · History.com",
     dur: 2.0,
     style: "pop",
@@ -279,10 +279,12 @@ const scenes = [
     anim: `
       ${pop(".h1", 0.1)}${pop(".acad", 0.4)}
       tl.from(q(".dl1"), {scaleX:0, transformOrigin:"0% 50%", duration:0.6, ease:"power2.inOut"}, T+0.8);
-      tl.from(q(".lkm"), {scale:2.2, opacity:0, transformOrigin:"500px 400px", duration:0.25, ease:"power4.in"}, T+1.3);`,
+      tl.from(q(".lkm"), {scale:2.2, opacity:0, transformOrigin:"500px 400px", duration:0.25, ease:"power4.in"}, T+1.3);
+      tl.to(q(".lkm"), {scale:1.12, transformOrigin:"500px 400px", duration:0.3, yoyo:true, repeat:7, ease:"sine.inOut"}, T+1.7);
+      tl.to(q(".dl1"), {attr:{"stroke-dashoffset":-68}, duration:3, ease:"none"}, T+1.4);`,
   },
   {
-    text: "2. Mai 2011, nachts: zwei *Tarnkappen- Hubschrauber.*",
+    text: "2. Mai 2011: zwei *Tarnkappen- Hubschrauber.*",
     src: "9/11 Memorial & Museum",
     dur: 2.0,
     style: "blur",
@@ -351,7 +353,7 @@ const scenes = [
       tl.from(q(".gw"), {scale:2, opacity:0, transformOrigin:"800px 580px", duration:0.25, ease:"power4.in"}, T+1.2);`,
   },
   {
-    text: "Binnen eines Tages: Bestattung auf *See.*",
+    text: "Binnen eines Tages: *Seebestattung.*",
     src: "9/11 Memorial & Museum",
     dur: 2.0,
     style: "blur",
@@ -364,7 +366,7 @@ const scenes = [
       tl.from(q(".ls"), {opacity:0, y:20, duration:0.3}, T+0.7);`,
   },
   {
-    text: "Die SEALs nehmen seine *Festplatten* mit.",
+    text: "Die SEALs nehmen *Festplatten* mit.",
     src: "CIA, 2017",
     dur: 2.0,
     style: "pop",
@@ -410,7 +412,7 @@ const scenes = [
 
 // ---------- voiceover (ElevenLabs Matt) ----------
 const readWav = (f) => { const b = fs.readFileSync(new URL(f, import.meta.url)); let o = 12; while (b.toString("ascii", o, o + 4) !== "data") o += 8 + b.readUInt32LE(o + 4); const n = b.readUInt32LE(o + 4) / 2; const a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = b.readInt16LE(o + 8 + i * 2) / 32768; return a; };
-const VO_LEAD = 0.06, VO_TAIL = 0.24;
+const VO_LEAD = 0.05, VO_TAIL = 0.18;
 scenes.forEach((s, i) => {
   s.vo = readWav(`./assets/vo/vo${String(i + 1).padStart(2, "0")}_44.wav`);
   const need = VO_LEAD + s.vo.length / 44100 + VO_TAIL;
