@@ -8,6 +8,12 @@ description: Baut ein virales deutsches TikTok-Erklärvideo (1080×1920) mit Hyp
 Referenzprojekt, das als Vorlage dient: `tiktok/911/` (Skript `SKRIPT.md`, Generator `projekt/build.mjs`).
 Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 
+## Kanal
+- TikTok-Kanal: **@60sekundenwahrheit** (Anzeigename „60 Sekunden Wahrheit“).
+- **Endkarte jedes Videos**: unter dem „+ FOLGEN“-Button den Handle `@60sekundenwahrheit` einblenden (Inter Bold, `#F2EEE6`, ca. 52 px im SVG, im Safe-Bereich). Im Generator als `const HANDLE = "@60sekundenwahrheit"` oben anlegen.
+- CTA-Texte gesprochen z. B. „Folg 60 Sekunden Wahrheit für Teil zwei!“ – der Kanalname darf, muss aber nicht gesprochen werden.
+- Profilbild und Kanal-Grafiken liegen in `tiktok/kanal/` (gleiche drei Farben, Inter).
+
 ## Feste Regeln des Nutzers
 
 **Inhalt**
