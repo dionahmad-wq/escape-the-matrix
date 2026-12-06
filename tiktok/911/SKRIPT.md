@@ -1,6 +1,6 @@
 # 9/11 in 60 Sekunden – TikTok-Skript (Faktencheck)
 
-Format: 1080×1920, 61,8 s, 30 fps · Schrift: Inter · Farben: Schwarz #0B0B0C, Weiß #F2EEE6, Rot #E8341C
+Format: 1080×1920, 67 s, 30 fps, mit Sprecherstimme · Schrift: Inter · Farben: Schwarz #0B0B0C, Weiß #F2EEE6, Rot #E8341C
 Jeder Satz = eine Szene (rot = Schlüsselwort). Alle 2–3 s ein neuer Effekt (Einschlag, Zähler, Pins, Stempel …).
 
 | # | Zeit | Satz (rot = **fett**) | Fakt / Quelle |
@@ -28,7 +28,9 @@ Jeder Satz = eine Szene (rot = Schlüsselwort). Alle 2–3 s ein neuer Effekt (E
 | 21 | 55,4 | Seitdem fliegst du hinter verriegelten **Cockpittüren.** | Verstärkte Cockpittüren in US-Jets Pflicht seit April 2003 |
 | 22 | 58,2 | Folg für **Teil 2:** Was wusste die CIA vorher? | Call to Action + Cliffhanger (CIA kannte al-Mihdhar/al-Hazmi seit Jan. 2000, Kommissionsbericht Kap. 8) |
 
-Ton: selbst erzeugt (Uhr-Ticken, Drone, Einschläge, Einsturz-Grollen, Plings), keine Fremdrechte.
+Stimme: deutsche Neural-Stimme „Thorsten (high)“ (Piper, lokal erzeugt, Tempo 1,15×). Gesprochene Fassung mit Aussprache-Hilfen in `projekt/stimme/lines.json`; neu erzeugen mit `python3 projekt/stimme/vo.py <ordner> 1.15 projekt/stimme/lines.json` (Modell: sherpa-onnx tts-models, vits-piper-de_DE-thorsten-high). Jede Szene ist mindestens so lang wie ihr gesprochener Satz; die Zeiten in der Tabelle sind die der stummen Fassung.
+
+Effekte: selbst erzeugt (Uhr-Ticken, Drone, Einschläge, Einsturz-Grollen, Plings), keine Fremdrechte.
 Während der Opfer-Szenen (11–12) setzt das Ticken bewusst aus.
 
 Neu bauen: `cd projekt && node build.mjs && npx hyperframes@0.10.15 render -o ../911_tiktok.mp4 --quality delivery`

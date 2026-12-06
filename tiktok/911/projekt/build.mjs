@@ -449,6 +449,15 @@ const scenes = [
   },
 ];
 
+// ---------- voiceover (Piper, Stimme "Thorsten high") ----------
+const readWav = (f) => { const b = fs.readFileSync(new URL(f, import.meta.url)); let o = 12; while (b.toString("ascii", o, o + 4) !== "data") o += 8 + b.readUInt32LE(o + 4); const n = b.readUInt32LE(o + 4) / 2; const a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = b.readInt16LE(o + 8 + i * 2) / 32768; return a; };
+const VO_LEAD = 0.1, VO_TAIL = 0.3;
+scenes.forEach((s, i) => {
+  s.vo = readWav(`./assets/vo/vo${String(i + 1).padStart(2, "0")}_44.wav`);
+  const need = VO_LEAD + s.vo.length / 44100 + VO_TAIL;
+  s.dur = +Math.max(s.dur, need).toFixed(2);
+});
+
 // ---------- timing ----------
 let t = 0;
 for (const s of scenes) {
@@ -644,6 +653,16 @@ pling(S(12) + 1.45);
 pling(S(21) + 1.5);
 // lock click
 add(S(20) + 1.3, 0.08, (x) => rnd() * Math.exp(-x * 60) * 0.5);
+// voice: SFX ducken, Stimme drüberlegen
+const V = new Float32Array(N);
+for (const s of scenes) { const o = Math.floor((s.start + VO_LEAD) * SR); for (let i = 0; i < s.vo.length && o + i < N; i++) V[o + i] += s.vo[i]; }
+let sfxPeak = 0; for (let i = 0; i < N; i++) sfxPeak = Math.max(sfxPeak, Math.abs(L[i]));
+let env = 0;
+for (let i = 0; i < N; i++) {
+  const lvl = Math.abs(V[i]); env = lvl > env ? env + 0.01 * (lvl - env) : env * 0.99995;
+  const duck = env > 0.02 ? 0.35 : 0.7;
+  L[i] = (L[i] / sfxPeak) * duck * 0.5 + V[i] * 1.0;
+}
 // normalize & write wav
 let peak = 0;
 for (let i = 0; i < N; i++) peak = Math.max(peak, Math.abs(L[i]));
