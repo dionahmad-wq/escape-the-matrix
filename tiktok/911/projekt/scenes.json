@@ -2,133 +2,133 @@
  {
   "n": 1,
   "start": 0,
-  "dur": 2.6,
+  "dur": 2.68,
   "text": "Vier Flugzeuge. *102 Minuten.*"
  },
  {
   "n": 2,
-  "start": 2.6,
+  "start": 2.68,
   "dur": 2.8,
   "text": "Und die Spur führt nach *Hamburg.*"
  },
  {
   "n": 3,
-  "start": 5.4,
-  "dur": 3.44,
+  "start": 5.48,
+  "dur": 3.86,
   "text": "11. September 2001, *8:46 Uhr.*"
  },
  {
   "n": 4,
-  "start": 8.84,
+  "start": 9.34,
   "dur": 2.8,
   "text": "Ein Passagierjet rast in den *Nordturm.*"
  },
  {
   "n": 5,
-  "start": 11.64,
+  "start": 12.14,
   "dur": 2.8,
   "text": "17 Minuten später: der *Südturm.*"
  },
  {
   "n": 6,
-  "start": 14.44,
-  "dur": 2.8,
+  "start": 14.94,
+  "dur": 2.95,
   "text": "Jetzt weiß die Welt: Das ist *kein Unfall.*"
  },
  {
   "n": 7,
-  "start": 17.24,
-  "dur": 3.46,
+  "start": 17.89,
+  "dur": 4.31,
   "text": "9:37 Uhr: Flugzeug drei trifft das *Pentagon.*"
  },
  {
   "n": 8,
-  "start": 20.7,
-  "dur": 2.89,
+  "start": 22.2,
+  "dur": 3.27,
   "text": "In Flug 93 *wehren sich* die Passagiere."
  },
  {
   "n": 9,
-  "start": 23.59,
-  "dur": 2.8,
+  "start": 25.47,
+  "dur": 3.34,
   "text": "Die Maschine stürzt in Pennsylvania auf ein *Feld.*"
  },
  {
   "n": 10,
-  "start": 26.39,
-  "dur": 3.18,
+  "start": 28.81,
+  "dur": 3.52,
   "text": "Um 10:28 Uhr steht *keiner* der Türme mehr."
  },
  {
   "n": 11,
-  "start": 29.57,
-  "dur": 3.23,
+  "start": 32.33,
+  "dur": 3.37,
   "text": "*{n:2977|2.977}* Menschen sterben."
  },
  {
   "n": 12,
-  "start": 32.8,
-  "dur": 2.9,
+  "start": 35.7,
+  "dur": 3.21,
   "text": "Darunter *{n:343|343}* Feuerwehrleute."
  },
  {
   "n": 13,
-  "start": 35.7,
-  "dur": 3.62,
+  "start": 38.91,
+  "dur": 4.07,
   "text": "Warte! *Folg kurz* – jetzt kommt der Teil, den kaum einer kennt."
  },
  {
   "n": 14,
-  "start": 39.32,
-  "dur": 2.8,
+  "start": 42.98,
+  "dur": 2.98,
   "text": "Drei der vier Todespiloten lebten in *Hamburg.*"
  },
  {
   "n": 15,
-  "start": 42.12,
-  "dur": 2.8,
+  "start": 45.96,
+  "dur": 2.85,
   "text": "Dort radikalisierten sie sich – als *Studenten.*"
  },
  {
   "n": 16,
-  "start": 44.92,
-  "dur": 2.76,
+  "start": 48.81,
+  "dur": 3.09,
   "text": "Dahinter: Osama *bin Laden* und al-Qaida."
  },
  {
   "n": 17,
-  "start": 47.68,
-  "dur": 3.37,
+  "start": 51.9,
+  "dur": 3.53,
   "text": "15 der 19 Entführer kamen aus *Saudi-Arabien.*"
  },
  {
   "n": 18,
-  "start": 51.05,
-  "dur": 3.16,
+  "start": 55.43,
+  "dur": 3.42,
   "text": "Der ganze Plan kostete höchstens *{n:500000|500.000} Dollar.*"
  },
  {
   "n": 19,
-  "start": 54.21,
-  "dur": 3.2,
+  "start": 58.85,
+  "dur": 3.71,
   "text": "Die Antwort: fast *20 Jahre* Krieg in Afghanistan."
  },
  {
   "n": 20,
-  "start": 57.41,
-  "dur": 3.21,
+  "start": 62.56,
+  "dur": 3.65,
   "text": "Bin Laden wird erst *2011* in Pakistan getötet."
  },
  {
   "n": 21,
-  "start": 60.62,
-  "dur": 2.8,
+  "start": 66.21,
+  "dur": 3.12,
   "text": "Seitdem fliegst du hinter verriegelten *Cockpittüren.*"
  },
  {
   "n": 22,
-  "start": 63.42,
-  "dur": 3.6,
+  "start": 69.33,
+  "dur": 3.86,
   "text": "Folg für *Teil 2:* Was wusste die CIA vorher?"
  }
 ]

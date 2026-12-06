@@ -32,7 +32,7 @@ const towers = (opts = {}) => {
 };
 
 const label = (x, y, txt, cls = "lbl", size = 34, color = INK, anchor = "middle", weight = 700) =>
-  `<text class="${cls}" x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}">${txt}</text>`;
+  `<text class="${cls}" x="${x}" y="${y}" font-size="${size < 46 ? Math.max(46, Math.round(size * 1.2)) : size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}">${txt}</text>`;
 
 const flash = (cx, cy, cls = "fl") =>
   `<circle class="${cls}" cx="${cx}" cy="${cy}" r="40" fill="${RED}" opacity="0"/><circle class="${cls}b" cx="${cx}" cy="${cy}" r="40" fill="none" stroke="${INK}" stroke-width="6" opacity="0"/>`;
@@ -81,9 +81,9 @@ const scenes = [
     dur: 2.8,
     style: "pop",
     svg: `
-      <path class="route" d="M180 500 Q 520 20 900 260" fill="none" stroke="${RED}" stroke-width="10" stroke-linecap="round"/>
-      <circle class="dotNY" cx="180" cy="500" r="22" fill="${INK}"/>
-      ${label(180, 580, "NEW YORK", "lNY", 44, INK, "middle", 900)}
+      <path class="route" d="M230 500 Q 540 20 900 260" fill="none" stroke="${RED}" stroke-width="10" stroke-linecap="round"/>
+      <circle class="dotNY" cx="230" cy="500" r="22" fill="${INK}"/>
+      ${label(230, 580, "NEW YORK", "lNY", 44, INK, "middle", 900)}
       <circle class="hhRing" cx="900" cy="260" r="30" fill="none" stroke="${RED}" stroke-width="6"/>
       <circle class="dotHH" cx="900" cy="260" r="26" fill="${RED}"/>
       ${label(860, 390, "HAMBURG", "lHH", 52, RED, "middle", 900)}
@@ -119,7 +119,7 @@ const scenes = [
     dur: 2.8,
     style: "pop",
     svg: `${towers()}
-      ${label(435, 675, "NORD", "tl", 30)}${label(645, 675, "SÜD", "tl", 30)}
+      ${label(435, 682, "NORD", "tl", 30)}${label(645, 682, "SÜD", "tl", 30)}
       ${planeAt("pl", -60, 120, 1.3)}
       <rect class="hole" x="360" y="160" width="150" height="40" fill="${RED}" opacity="0"/>
       ${[0, 1, 2, 3].map((i) => `<circle class="smk" cx="${440 + (i % 2 ? 30 : -20)}" cy="${140 - i * 45}" r="${34 + i * 10}" fill="${INK}" opacity="0"/>`).join("")}
@@ -138,7 +138,7 @@ const scenes = [
     dur: 2.8,
     style: "mask",
     svg: `${towers({ smokeN: true })}
-      ${label(435, 675, "NORD", "tl", 30)}${label(645, 675, "SÜD", "tl", 30)}
+      ${label(435, 682, "NORD", "tl", 30)}${label(645, 682, "SÜD", "tl", 30)}
       <text class="cnt17" x="960" y="70" font-size="72" font-weight="900" fill="${RED}" text-anchor="end">+0 MIN</text>
       ${planeAt("pl", 1000, 250, 1.3, true)}
       <rect class="hole" x="570" y="300" width="150" height="40" fill="${RED}" opacity="0"/>
@@ -298,7 +298,7 @@ const scenes = [
       ]
         .map(
           ([x, y, n, f], i) => `<g class="pin"><path d="M${x} ${y} c-34 -40 -40 -60 -40 -78 a40 40 0 0 1 80 0 c0 18 -6 38 -40 78 z" fill="${RED}"/><circle cx="${x}" cy="${y - 80}" r="14" fill="${BG}"/></g>
-          <g class="nm">${label(x + (i === 0 ? -50 : i === 2 ? 50 : 0), 560 + (i === 1 ? 0 : 0), n, "", 44, INK, "middle", 900)}${label(x + (i === 0 ? -50 : i === 2 ? 50 : 0), 612, f, "", 34, RED, "middle", 700)}</g>`
+          <g class="nm">${label(x + (i === 0 ? -110 : i === 2 ? 110 : 0), 560, n, "", 44, INK, "middle", 900)}${label(x + (i === 0 ? -110 : i === 2 ? 110 : 0), 615, f, "", 34, RED, "middle", 700)}</g>`
         )
         .join("")}`,
     anim: `
@@ -315,8 +315,8 @@ const scenes = [
       <path class="house" d="M300 560 L300 140 L540 40 L780 140 L780 560 Z" fill="none" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>
       ${[...Array(12)].map((_, i) => `<rect class="win" x="${350 + (i % 4) * 100}" y="${170 + Math.floor(i / 4) * 120}" width="70" height="80" fill="${INK}" opacity="0.2"/>`).join("")}
       <line x1="200" y1="560" x2="880" y2="560" stroke="${INK}" stroke-width="8"/>
-      ${label(540, 625, "Marienstraße 54, Hamburg-Harburg", "addr", 40, INK, "middle", 900)}
-      ${label(540, 672, "ihre WG ab 1998", "wg", 32, RED)}`,
+      ${label(540, 615, "Marienstraße 54, Hamburg-Harburg", "addr", 40, INK, "middle", 900)}
+      ${label(540, 676, "ihre WG ab 1998", "wg", 32, RED)}`,
     anim: `
       tl.fromTo(q(".house"), {strokeDasharray:2400, strokeDashoffset:2400}, {strokeDashoffset:0, duration:0.9, ease:"power2.out"}, T+0.05);
       tl.to(q(".win"), {opacity:1, fill:"${RED}", duration:0.12, stagger:0.06}, T+0.6);
@@ -328,16 +328,16 @@ const scenes = [
     dur: 2.6,
     style: "mask",
     svg: `
-      ${[[230, 130], [850, 130], [230, 500], [850, 500]].map(([x, y]) => `<line class="ln" x1="540" y1="315" x2="${x}" y2="${y}" stroke="${INK}" stroke-width="6" opacity="0.6"/>`).join("")}
-      <circle class="core" cx="540" cy="315" r="95" fill="${RED}"/>
+      ${[[230, 190], [850, 190], [230, 470], [850, 470]].map(([x, y]) => `<line class="ln" x1="540" y1="315" x2="${x}" y2="${y}" stroke="${INK}" stroke-width="6" opacity="0.6"/>`).join("")}
+      <circle class="core" cx="540" cy="315" r="135" fill="${RED}"/>
       ${label(540, 328, "BIN LADEN", "coreT", 34, INK, "middle", 900)}
       ${[
-        [230, 130, "AL-QAIDA", "Terrornetz"],
-        [850, 130, "K. S. MOHAMMED", "Chefplaner"],
-        [230, 500, "HAMBURGER", "ZELLE"],
-        [850, 500, "19", "Entführer"],
+        [230, 190, "AL-QAIDA", "Terrornetz"],
+        [850, 190, "K. S. MOHAMMED", "Chefplaner"],
+        [230, 470, "HAMBURGER", "ZELLE"],
+        [850, 470, "19", "Entführer"],
       ]
-        .map(([x, y, a, b]) => `<g class="node"><circle cx="${x}" cy="${y}" r="26" fill="${INK}"/>${label(x, y + 72, a, "", 34, INK, "middle", 900)}${label(x, y + 112, b, "", 30, INK, "middle", 700)}</g>`)
+        .map(([x, y, a, b]) => `<g class="node"><circle cx="${x}" cy="${y}" r="26" fill="${INK}"/>${y < 300 ? label(x, y - 95, a, "", 34, INK, "middle", 900) + label(x, y - 45, b, "", 30, INK, "middle", 700) : label(x, y + 80, a, "", 34, INK, "middle", 900) + label(x, y + 128, b, "", 30, INK, "middle", 700)}</g>`)
         .join("")}`,
     anim: `
       ${pop(".core, .coreT", 0.05, 0)}
@@ -358,7 +358,7 @@ const scenes = [
         return `<g class="fig${i < 15 ? " sa" : ""}"><circle cx="${x}" cy="${y}" r="30" fill="${INK}"/><path d="M${x - 38} ${y + 150} L${x - 38} ${y + 80} Q${x - 38} ${y + 42} ${x} ${y + 42} Q${x + 38} ${y + 42} ${x + 38} ${y + 80} L${x + 38} ${y + 150} Z" fill="${INK}"/></g>`;
       }).join("")}
       ${label(540, 590, "15 × Saudi-Arabien", "saL", 50, RED, "middle", 900)}
-      ${label(540, 650, "dazu: 2 × VAE · 1 × Ägypten · 1 × Libanon", "rest", 34)}`,
+      ${label(540, 650, "+ 2 VAE · Ägypten · Libanon", "rest", 34)}`,
     anim: `
       tl.from(q(".fig"), {opacity:0, y:40, duration:0.25, stagger:0.025}, T+0.05);
       tl.to(q(".sa circle, .sa path"), {fill:"${RED}", duration:0.1, stagger:0.04}, T+0.75);
@@ -493,7 +493,7 @@ const scenesHtml = scenes
     (s, i) => `
     <section id="s${i + 1}" class="scene clip" data-start="${s.start}" data-duration="${s.dur}" data-track-index="0">
       <h1 class="say" data-style="${s.style}">${sentence(s.text)}</h1>
-      <svg class="vis" viewBox="0 0 1080 680" width="1080" height="680">${typeof s.svg === "string" ? s.svg : s.svg}</svg>
+      <svg class="vis" viewBox="0 0 1080 680" width="713" height="449">${typeof s.svg === "string" ? s.svg : s.svg}</svg>
     </section>`
   )
   .join("");
@@ -524,13 +524,13 @@ const html = `<!doctype html>
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
   #root { position: relative; width: 1080px; height: 1920px; font-family: "Inter", sans-serif; color: var(--ink); background: var(--bg); }
   .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
-  .say { position: absolute; left: 80px; top: 230px; width: 920px; font-weight: 900; font-size: 104px; line-height: 1.04;
+  .say { position: absolute; left: 135px; top: 266px; width: 810px; font-weight: 900; font-size: 104px; line-height: 1.04;
          letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
   .say .w { display: inline-block; overflow: visible; vertical-align: top; }
   .say[data-style="mask"] .w { overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
   .say .wi { display: inline-block; }
   .say .k { color: var(--red); }
-  .vis { position: absolute; left: 0; top: 820px; width: 1080px; height: 680px; overflow: visible; font-family: "Inter", sans-serif; }
+  .vis { position: absolute; left: 90px; top: 800px; width: 713px; height: 449px; overflow: visible; font-family: "Inter", sans-serif; }
   .vis text { font-family: "Inter", sans-serif; letter-spacing: -0.01em; }
 </style>
 </head>
@@ -551,7 +551,7 @@ const html = `<!doctype html>
       let fs = 112;
       for (;;) {
         c.style.fontSize = fs + "px";
-        const tooWide = [...c.querySelectorAll(".w")].some((w) => w.offsetWidth > 920);
+        const tooWide = [...c.querySelectorAll(".w")].some((w) => w.offsetWidth > 780);
         if ((!tooWide && c.offsetHeight <= 4.3 * fs * 1.04 && c.offsetHeight <= 520) || fs <= 64) break;
         fs -= 4;
       }
@@ -566,7 +566,7 @@ const html = `<!doctype html>
     const words = root.querySelectorAll(".say .wi");
     const keys = root.querySelectorAll(".say .k .wi");
     // Zoom-Ruck bei jedem Schnitt
-    tl.fromTo(root, { scale: 1.07 }, { scale: 1, duration: 0.35, ease: "power3.out", transformOrigin: "50% 30%" }, T);
+    tl.fromTo(root, { scale: 1.035 }, { scale: 1, duration: 0.35, ease: "power3.out", transformOrigin: "50% 50%" }, T);
     if (style === "slam") {
       tl.fromTo(words, { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.in", stagger: 0.07, transformOrigin: "50% 60%" }, T);
     } else if (style === "pop") {
@@ -581,7 +581,7 @@ const html = `<!doctype html>
     const n = words.length;
     const tk = T + Math.min(1.0, 0.35 + n * 0.06);
     // Schlüsselwort-Schlag
-    tl.fromTo(keys, { scale: 1 }, { scale: 1.14, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "50% 60%" }, tk);
+    tl.fromTo(keys, { scale: 1 }, { scale: 1.07, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "50% 60%" }, tk);
     // Zähler im Satz
     root.querySelectorAll(".say .cnt").forEach((c) => {
       const to = +c.dataset.to; const o = { v: 0 };
