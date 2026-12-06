@@ -12,7 +12,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 - TikTok-Kanal: **@60sekundenwahrheit** (Anzeigename „60 Sekunden Wahrheit“).
 - **Endkarte jedes Videos**: unter dem „+ FOLGEN“-Button den Handle `@60sekundenwahrheit` einblenden (Inter Bold, `#F2EEE6`, ca. 52 px im SVG, im Safe-Bereich). Im Generator als `const HANDLE = "@60sekundenwahrheit"` oben anlegen.
 - CTA-Texte gesprochen z. B. „Folg 60 Sekunden Wahrheit für Teil zwei!“ – der Kanalname darf, muss aber nicht gesprochen werden.
-- Profilbild und Kanal-Grafiken liegen in `tiktok/kanal/` (gleiche drei Farben, Inter).
+- Profilbild: `tiktok/kanal/profilbild.png` (Variante A, Stoppuhr-Ring mit „SEKUNDEN · 60 · WAHRHEIT“) – vom Nutzer gewählt. Kanal-Grafiken im selben Stil (Stoppuhr-Ring als Wiedererkennungszeichen, drei Farben, Inter) in `tiktok/kanal/`.
 
 ## Feste Regeln des Nutzers
 
