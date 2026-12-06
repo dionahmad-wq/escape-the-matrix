@@ -5,7 +5,7 @@ description: Baut ein virales deutsches TikTok-Erklärvideo (1080×1920) mit Hyp
 
 # TikTok-Erklärvideo (Hochformat, deutsch)
 
-Referenzprojekt, das als Vorlage dient: `tiktok/911/` (Skript `SKRIPT.md`, Generator `projekt/build.mjs`).
+Referenzprojekt, das als Vorlage dient: **`tiktok/911-teil3/`** (neuester Stand: Quellenzeile, Matt, Handle; Skript `SKRIPT.md`, Generator `projekt/build.mjs`). Ältere Teile: `tiktok/911/`, `tiktok/911-teil2/`.
 Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 
 ## Kanal
@@ -28,6 +28,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 2. Alle 2–3 Sekunden passiert etwas Neues; **Zoom-Ruck bei jedem Schnitt**.
 3. Satz groß oben, das **wichtigste Wort farbig** (`*wort*`), Zahlen zählen hoch (`{n:2977|2.977}`).
 4. **Eine Schrift (Inter Black/Bold), drei Farben**: BG `#0B0B0C`, Text `#F2EEE6`, Akzent `#E8341C`.
+- **Quelle in jeder Szene** (Wunsch des Nutzers): klein über dem Satz „Quelle: …“ (Feld `src` pro Szene; `.src` = Inter Bold 28 px, 60 % Deckkraft, top 244 px; `.say` beginnt bei top 290 px). Kurz halten, z. B. „CIA, 2017“ oder „9/11-Kommission“. Nur bei reinen CTA-/Haken-Szenen ohne Fakt weglassen. Ausführliche Quellen mit Links in `SKRIPT.md`.
 5. Von **jeder Szene ein Standbild**, selbst ansehen, Fehler korrigieren, **erst dann rendern**.
 - TikTok-Safe-Zone: Text oben (`.say` left 135, top 266, Breite 810), Grafik darunter (`.vis` 713×449 ab y 800). Nichts unter y≈1260 oder rechts von x≈960.
 
@@ -40,15 +41,15 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 ## Ablauf
 
 1. **Skript**: Sätze schreiben, Fakten prüfen, `SKRIPT.md` mit Tabelle (Nr., Satz, Fakt, Quelle) anlegen. Dem Nutzer kurz zeigen.
-2. **Projekt kopieren**: `cp -r tiktok/911/projekt tiktok/<slug>/projekt` (ohne `assets/vo/*`, `node_modules`), dann in `build.mjs` das `scenes`-Array (Text, Stil `slam|pop|mask|blur|type`, SVG, Animation), SVG-Bausteine und die Sound-Cues (Booms, Plings bei CTA-Szenen) ans Thema anpassen. Die Szenen-Länge passt sich automatisch an die Sprecherdauer an.
-3. **Stimme**: `stimme/lines_el.json` (ein String pro Szene, Zahlen ausgeschrieben, sonst normale Schreibweise), dann
+2. **Projekt kopieren**: `cp -r tiktok/911-teil3/projekt tiktok/<slug>/projekt` (ohne `assets/vo/*`, `node_modules`), dann in `build.mjs` das `scenes`-Array (Text, `src`, Stil `slam|pop|mask|blur|type`, SVG, Animation), SVG-Bausteine und die Sound-Cues (Booms, Plings bei CTA-Szenen) ans Thema anpassen. Die Szenen-Länge passt sich automatisch an die Sprecherdauer an.
+3. **Stimme**: `stimme/lines_el.json` (ein String pro Szene, Zahlen ausgeschrieben, sonst normale Schreibweise). Matt spricht etwas langsamer als Liam (ca. 15–16 Zeichen/s): für ≤ 75 s etwa 1.050–1.150 Zeichen. Dann
    `bash .claude/skills/tiktok-erklaervideo/scripts/el_voice.sh tiktok/<slug>/projekt/stimme/lines_el.json tiktok/<slug>/projekt/assets/vo`
    Andere Stimme nur, wenn der Nutzer es will: dann erst Proben (eine Zeile, mehrere Stimmen) nach `tiktok/<slug>/stimm-vorlagen/` schicken und wählen lassen.
 4. **Bauen & prüfen** (im Projektordner): `node build.mjs` → `npx --yes hyperframes@0.10.15 lint` → `npx --yes hyperframes@0.10.15 check --safe-zone tiktok`. Gesamtlänge muss 60–75 s sein.
 5. **Standbilder**: `bash .claude/skills/tiktok-erklaervideo/scripts/snapshots.sh ../snaps`, jedes Contact-Sheet mit Read ansehen: Lesbarkeit, Überlappungen, abgeschnittene Wörter, Safe-Zone. Fehler beheben, wiederholen. Contact-Sheets nach `tiktok/<slug>/standbilder/`.
 6. **Rendern**: `bash .claude/skills/tiktok-erklaervideo/scripts/finish.sh ../<slug>_tiktok.mp4` (prüft −14 LUFS und Dauer).
 7. **Abgeben**: Video mit SendUserFile schicken, committen und pushen. `.gitignore` im Projekt: `assets/sound.wav`, `node_modules/`, `.hyperframes/`, `renders/`.
-8. Danach anbieten, einzelne Sätze neu einzusprechen (nur diese Zeile neu erzeugen, Schritte 4–7 wiederholen).
+8. Danach anbieten, einzelne Sätze neu einzusprechen: `ONLY="6 13" el_voice.sh …` erzeugt nur diese Zeilen neu, dann Schritte 4–7 wiederholen.
 
 ## Werkzeuge
 - HyperFrames 0.10.15 per `npx`; GSAP liegt lokal in `assets/gsap.min.js`, ein pausierter Timeline unter `window.__timelines["main"]`.
