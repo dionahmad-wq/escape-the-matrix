@@ -28,7 +28,7 @@ Jeder Satz = eine Szene (rot = Schlüsselwort). Alle 2–3 s ein neuer Effekt (E
 | 21 | 55,4 | Seitdem fliegst du hinter verriegelten **Cockpittüren.** | Verstärkte Cockpittüren in US-Jets Pflicht seit April 2003 |
 | 22 | 58,2 | Folg für **Teil 2:** Was wusste die CIA vorher? | Call to Action + Cliffhanger (CIA kannte al-Mihdhar/al-Hazmi seit Jan. 2000, Kommissionsbericht Kap. 8) |
 
-Stimme: Vorlage 4 – „Thorsten Emotional“, Stil dramatisch (Piper, Sprecher-ID 1, lokal erzeugt, Tempo 1,25×). Gesprochene Fassung mit Aussprache-Hilfen in `projekt/stimme/lines.json`; neu erzeugen mit `python3 projekt/stimme/vo.py <ordner> 1.25 projekt/stimme/lines.json` (Modell: sherpa-onnx tts-models, vits-piper-de_DE-thorsten_emotional-medium). Jede Szene ist mindestens so lang wie ihr gesprochener Satz; die Zeiten in der Tabelle sind die der stummen Fassung.
+Stimme: ElevenLabs „Liam“ (Voice-ID TX3LPaxmHKxFdv7VOQHJ), Modell eleven_multilingual_v2, seed 42; Texte in `projekt/stimme/lines_el.json`. Pausen über 0,3 s auf 0,25 s gekürzt, Tempo 1,06×, Endmix auf −14 LUFS. Free-Plan von ElevenLabs: nicht kommerziell, ElevenLabs als Quelle nennen. Jede Szene ist mindestens so lang wie ihr gesprochener Satz; die Zeiten in der Tabelle sind die der stummen Fassung.
 
 Effekte: selbst erzeugt (Uhr-Ticken, Drone, Einschläge, Einsturz-Grollen, Plings), keine Fremdrechte.
 Während der Opfer-Szenen (11–12) setzt das Ticken bewusst aus.
