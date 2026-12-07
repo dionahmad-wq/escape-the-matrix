@@ -373,6 +373,21 @@ const scenes = [
       tl.to(q(".b1, .b2"), {y:-14, duration:0.25, yoyo:true, repeat:5, stagger:0.12, ease:"sine.inOut"}, T+1.6);`,
   },
   {
+    // Teilen-CTA
+    text: "Und schick das Video *einem Kurden!*",
+    dur: 2.0, style: "slam", map: true,
+    svg: `<g class="sh"><circle cx="270" cy="330" r="150" fill="${RED}"/><path d="M200 400 C200 300 260 270 330 270 V220 L410 310 L330 400 V350 C280 350 240 360 200 400 Z" fill="${INK}"/></g>
+      <g class="pl"><path d="M0 0 L120 -45 L40 20 Z" fill="${INK}"/><path d="M40 20 L60 60 L120 -45 Z" fill="#CFCAC1"/></g>
+      ${person("pp", 820, 470, 1.0, INK)}${tag(820, 650, "AN EINEN KURDEN", "t1", INK, RED, 40)}`,
+    anim: `
+      tl.from(q(".sh"), {scale:0, rotation:-90, transformOrigin:"270px 330px", duration:0.4, ease:"back.out(2)"}, T+0.1);
+      tl.from(q(".pp"), {opacity:0, y:80, duration:0.35, ease:"back.out(1.6)"}, T+0.4);
+      tl.fromTo(q(".pl"), {x:420, y:330, opacity:0}, {keyframes:[{x:560, y:200, opacity:1, duration:0.35, ease:"power1.out"}, {x:700, y:280, duration:0.35, ease:"power1.in"}], immediateRender:false}, T+0.8);
+      tl.set(q(".pl"), {opacity:0}, T+1.5);
+      tl.from(q(".t1"), {opacity:0, scale:0.5, transformOrigin:"820px 630px", duration:0.3, ease:"back.out(2)"}, T+1.5);
+      tl.to(q(".pp"), {y:-20, duration:0.15, yoyo:true, repeat:3}, T+1.5);`,
+  },
+  {
     // CTA Ende + Cliffhanger (Teaser: Richard Löwenherz entführt, Österreich 1192)
     text: "Folg für mehr: *der entführte König.*",
     dur: 3.6, style: "slam",
@@ -688,7 +703,8 @@ boom(S(17) + 0.85, 0.6); pling(S(17) + 0.85);
 boom(S(18) + 1.55, 0.7);
 for (let k = 0; k < 6; k++) click(S(19) + 1.15 + k * 0.2, 0.55);
 pling(S(20) + 1.3);
-pling(S(21) + 1.5);
+swoosh(S(21) + 0.8, 0.7, 1.2); pling(S(21) + 1.5);
+pling(S(22) + 1.5);
 // voice: SFX ducken, Stimme drüberlegen
 const V = new Float32Array(N);
 for (const s of scenes) { const o = Math.floor((s.start + VO_LEAD) * SR); for (let i = 0; i < s.vo.length && o + i < N; i++) V[o + i] += s.vo[i]; }

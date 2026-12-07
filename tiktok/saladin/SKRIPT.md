@@ -1,6 +1,6 @@
 # Saladin – der Sultan, der seinem Feind Eis schickte
 
-Format: 1080×1920, 76,4 s, 30 fps · Stimme: ElevenLabs **„Christian Plasa – Dynamic and Vibrant“** (nsFsExJHz4xV1sOX6Kdn, neue Standardstimme), eleven_multilingual_v2, seed 42, Pausen gekürzt, 1,06×, −13,9 LUFS · Kanal: @60sekundenwahrheit · Gebaut mit dem Skill `tiktok-erklaervideo`, Kartenformat (keine Fotos).
+Format: 1080×1920, 78,4 s, 30 fps · Stimme: ElevenLabs **„Christian Plasa – Dynamic and Vibrant“** (nsFsExJHz4xV1sOX6Kdn, neue Standardstimme), eleven_multilingual_v2, seed 42, Pausen gekürzt, 1,06×, −13,9 LUFS · Kanal: @60sekundenwahrheit · Gebaut mit dem Skill `tiktok-erklaervideo`, Kartenformat (keine Fotos).
 
 Karten: Natural Earth (Public Domain) über `world-atlas`, `d3-geo`. Moderne Ländergrenzen als Orientierung: **rot = Saladins Reich (vereinfacht: Ägypten, Syrien), hell = Kreuzfahrerstaaten (vereinfacht: Israel/Palästina/Libanon)** – keine historischen Grenzen. Sound: Schwerterklirren, Booms, Klicks, Plings, Piepser – keine Instrumente.
 
@@ -29,7 +29,8 @@ Karten: Natural Earth (Public Domain) über `world-atlas`, `d3-geo`. Moderne Lä
 | 19 | Ein halbes Jahr später stirbt Saladin. | 4. März 1193, Damaskus. | Britannica |
 | 20 | Sein Geld hat er verschenkt. Für sein Begräbnis reicht es nicht. | Laut Biograf Baha ad-Din hinterließ er kaum Besitz; überliefert ~47 Dirham (und 1 Goldstück). | Baha ad-Din (Biograf) · Britannica |
 | 21 | Held oder Eroberer? Schreib's in die Kommentare! | Kommentar-CTA. | – |
-| 22 | Folg für mehr: der König, der auf dem Heimweg entführt wurde. | Teaser: Richard Löwenherz, 1192 in Österreich gefangen genommen. | – |
+| 22 | Und schick das Video einem Kurden! | Teilen-CTA (Wunsch des Nutzers), Saladin war Kurde. | – |
+| 23 | Folg für mehr: der König, der auf dem Heimweg entführt wurde. | Teaser: Richard Löwenherz, 1192 in Österreich gefangen genommen. | – |
 
 ## Quellen
 
