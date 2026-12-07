@@ -1,0 +1,17 @@
+{
+  "name": "lesotho",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.15 preview",
+    "check": "npx --yes hyperframes@0.10.15 check",
+    "render": "npx --yes hyperframes@0.10.15 render",
+    "share": "npx --yes hyperframes@0.10.15 share"
+  },
+  "dependencies": {
+    "d3-array": "^3.2.5",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
