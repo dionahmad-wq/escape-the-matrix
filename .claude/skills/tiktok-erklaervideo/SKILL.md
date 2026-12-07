@@ -16,6 +16,8 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 
 ## Feste Regeln des Nutzers
 
+- **Alte, fertige Videos nicht nachträglich ändern oder neu rendern** (Wunsch des Nutzers): Verbesserungen und Fehlerkorrekturen nur ins nächste Video übernehmen.
+
 **Inhalt**
 - Länge **1:00–1:15**; ein paar Sekunden darüber sind laut Nutzer okay (nicht viel mehr, ca. bis 1:20). Skript mit ca. 18–24 Sätzen, jeder Fakt geprüft (Websuche), Quellen pro Szene in `SKRIPT.md`.
 - **Hook ≤ 5 Wörter** als erster Satz, sofort der spannendste Moment, keine ruhige Einleitung.
@@ -47,7 +49,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 - Ohne ElevenLabs-Zugang: Piper (`piper-tts`, Modelle aus sherpa-onnx GitHub-Release `tts-models`) als Notlösung – vorher Nutzer fragen.
 
 ## Format „Länder auf der Karte“ (Wunsch des Nutzers)
-- Videos über Länder/Grenzen/Kuriositäten zeigen die Länder **auf echten Karten**. Vorlage: **`tiktok/diomedes/`** (Russland–USA, 4 km).
+- Videos über Länder/Grenzen/Kuriositäten zeigen die Länder **auf echten Karten**. Vorlage: **`tiktok/lesotho/`** (neuestes, allgemeines Kartenmodul `karte.mjs` mit `mapDefs(ids)`, `outline()` für Größenvergleiche, Mini-Karten im Kreis); davor `tiktok/diomedes/`.
 - **Ohne Fotos** (Nutzer: „ohne fotos“) – nur Karten und Piktogramme.
 - Kartenmodul `projekt/karte.mjs`: Natural Earth (Public Domain) über npm `world-atlas@2`, `topojson-client`, `d3-geo` (im Projekt `npm i`, `node_modules` ist in `.gitignore`). Länder über ISO-Nummern (`ID.RU = "643"` …), gemeinsame `<defs>` per `<use href>`, Inseln/Kleinteile aus 10m und weich gezeichnet.
 - Bausteine: `mapG(view, inner, {over})` (Karte im breiten Kasten 900×567, Meer, Gradnetz, Länder eingefärbt: Hauptland rot, Gegenspieler hell, Rest grau), `cam(...)` (logarithmischer Zoom zwischen zwei Ansichten, `camA(a,b,t,d)`), `globe(...)` (drehender Globus zur Laufzeit mit d3-geo, Daten in `assets/globe.js`), `staticMap({rotate, scale, fills})` für andere Weltregionen, `tag()` für Kartenbeschriftungen mit Kasten.
@@ -73,7 +75,7 @@ Neues Video immer in `tiktok/<thema-slug>/` anlegen, gleiche Struktur.
 
 ## Werkzeuge
 - **Archivfotos von Wikimedia Commons**: Hosts `commons.wikimedia.org`, `upload.wikimedia.org`, `thumb.wikimedia.org` müssen im Environment erlaubt sein. Suche per API (`action=query&generator=search&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1920`) mit eigenem User-Agent (z. B. `EduVideoBot/1.0 (educational explainer videos)`); Lizenz aus `extmetadata.LicenseShortName` übernehmen. Verkleinerte Bilder nur über die zurückgegebene `thumburl` (thumb.wikimedia.org) laden – selbst gebaute Thumb-Pfade auf upload.wikimedia.org geben 400. Die API drosselt (HTTP 429): langsam und im Hintergrund abfragen, mit Wartezeit zwischen den Anfragen.
-- FX-Tweens (`fromTo` für Blitz/Glitch/Wackeln) brauchen `immediateRender: false`, sonst liegt der Startzustand (weißer/roter Schleier, Versatz) schon ab Szenenbeginn über dem Bild. In Vorlagen ab Diomedes/Teil-2-Neurender behoben.
+- FX- und Einschlag-Tweens (`fromTo` für Blitz/Glitch/Wackeln und `impact()`) brauchen `immediateRender: false`, sonst liegt der Startzustand (weißer/roter Schleier, Versatz) schon ab Szenenbeginn über dem Bild. In Vorlagen ab Diomedes/Teil-2-Neurender behoben.
 - In GSAP für Drehpunkte in SVG `svgOrigin: "x y"` (viewBox-Koordinaten) verwenden, nicht `transformOrigin` in px.
 - HyperFrames 0.10.15 per `npx`; GSAP liegt lokal in `assets/gsap.min.js`, ein pausierter Timeline unter `window.__timelines["main"]`.
 - Chromium/Playwright sind vorinstalliert, ffmpeg wird für Ton gebraucht.
