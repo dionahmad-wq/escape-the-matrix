@@ -103,6 +103,11 @@ const coin = (cls, cx, cy, r = 40, col = INK) => `<g class="${cls}"><circle cx="
 const ttag = (v, ll, txt, cls, col, bg, size = 44, dy = -60) => { const [x, y] = scr(v, ...ll); return tag(x, y + dy, txt, cls, col, bg, size); };
 const dot = (v, ll, cls, col = RED, r = 16) => { const [x, y] = scr(v, ...ll); return `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="${BG}" stroke-width="6"/>`; };
 
+const church = (cls, cx, cy, s = 1, col = INK) => `<g transform="translate(${cx} ${cy}) scale(${s})"><g class="${cls}"><rect x="-200" y="-80" width="400" height="200" fill="${col}"/><rect x="-200" y="-140" width="110" height="60" fill="${col}"/><path d="M-120 -80 A120 120 0 0 1 120 -80 Z" fill="${col}"/><rect x="-8" y="-280" width="16" height="90" fill="${RED}"/><rect x="-36" y="-258" width="72" height="16" fill="${RED}"/><path d="M-45 120 V40 A45 45 0 0 1 45 40 V120 Z" fill="${BG}"/>${[-150, 150].map((x) => `<rect x="${x - 20}" y="-20" width="40" height="70" rx="20" fill="${BG}"/>`).join("")}</g></g>`;
+const star = (cls, cx, cy, r, col = INK) => { const tri = (o) => [0, 1, 2].map((i) => { const a = o + (i * 2 * Math.PI) / 3; return `${(cx + r * Math.sin(a)).toFixed(1)} ${(cy - r * Math.cos(a)).toFixed(1)}`; }).join(" L"); return `<g class="${cls}"><path d="M${tri(0)} Z" fill="none" stroke="${col}" stroke-width="${r / 6}" stroke-linejoin="round"/><path d="M${tri(Math.PI)} Z" fill="none" stroke="${col}" stroke-width="${r / 6}" stroke-linejoin="round"/></g>`; };
+const crescent = (cls, cx, cy, r, col = INK, cut = RED) => `<g class="${cls}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"/><circle cx="${cx + r * 0.38}" cy="${cy - r * 0.12}" r="${r * 0.82}" fill="${cut}"/></g>`;
+const cross = (cls, cx, cy, r, col = INK) => `<g class="${cls}"><rect x="${cx - r * 0.14}" y="${cy - r}" width="${r * 0.28}" height="${r * 2}" rx="4" fill="${col}"/><rect x="${cx - r * 0.65}" y="${cy - r * 0.45}" width="${r * 1.3}" height="${r * 0.28}" rx="4" fill="${col}"/></g>`;
+
 // Globus: Richtung Levante
 const GLOBE_R1 = [-30, -26];
 const PIN = d3.geoOrthographic().scale(300).translate([540, 340]).rotate(GLOBE_R1)(PL.jerusalem).map((x) => +x.toFixed(1));
@@ -127,7 +132,7 @@ const scenes = [
       fx.flash(1.05, 0.5); fx.shake(1.07, 14);`,
   },
   {
-    text: "*Saladin* – der Schrecken der Kreuzritter.",
+    text: "*Saladin:* muslimischer Sultan.",
     src: "Britannica",
     dur: 2.0, style: "pop", map: true,
     svg: mapG(VR(0.8), F(), { over: `${person("sl", 820, 440, 1.0, INK, turbanP(RED))}${knight("kn", 230, 470, 0.7, INK)}${tag(820, 640, "SALADIN", "t1", INK, RED, 48)}${tag(230, 640, "KREUZRITTER", "t2", BG, INK, 40)}` }),
@@ -161,70 +166,34 @@ const scenes = [
       tl.from(q(".t2"), {opacity:0, duration:0.3}, T+1.4);`,
   },
   {
-    text: "1171 übernimmt er *Ägypten.*",
+    text: "Er vereint *Ägypten und Syrien.*",
     src: "Britannica",
     dur: 2.0, style: "slam", map: true,
-    svg: mapG(VR(0.8), F({ [ID.EG]: LAND, [ID.SY]: LAND }), { over: `${dot(VR(0.8), PL.cairo, "ca", INK, 16)}${ttag(VR(0.8), PL.cairo, "KAIRO", "t1", BG, INK, 40)}${tag(150, 100, "1171", "yj", INK, RED, 56)}` }),
+    svg: mapG(VR(0.8), F({ [ID.EG]: LAND, [ID.SY]: LAND }), { over: `${ttag(VR(0.8), [33.4, 29.2], "ÄGYPTEN", "t1", INK, RED, 40, 40)}${ttag(VR(0.8), PL.damascus, "SYRIEN", "t2", INK, RED, 40, -50)}` }),
     anim: `
-      tl.from(q(".yj"), {opacity:0, scale:0.5, transformOrigin:"150px 80px", duration:0.3, ease:"back.out(2)"}, T+0.1);
-      tl.to(q(".c${ID.EG}"), {fill:"${RED}", duration:0.4}, T+1.3);
-      tl.from(q(".t1"), {opacity:0, y:20, duration:0.3}, T+0.5);
-      fx.flash(1.3, 0.4); fx.shake(1.32, 12);`,
+      tl.to(q(".c${ID.EG}"), {fill:"${RED}", duration:0.35}, T+0.6);
+      tl.from(q(".t1"), {opacity:0, y:20, duration:0.3}, T+0.6);
+      tl.to(q(".c${ID.SY}"), {fill:"${RED}", duration:0.35}, T+1.3);
+      tl.from(q(".t2"), {opacity:0, y:20, duration:0.3}, T+1.3);
+      fx.flash(0.6, 0.3); fx.flash(1.3, 0.4); fx.shake(1.32, 12);`,
   },
   {
-    text: "Dann Syrien. *Die Kreuzfahrer: eingekreist.*",
-    src: "Britannica",
-    dur: 2.0, style: "pop", map: true,
-    svg: mapG(VR(0.8), F({ [ID.SY]: LAND }), { over: `${ttag(VR(0.8), PL.damascus, "DAMASKUS", "t1", INK, BG, 38, -40)}<circle class="ring" cx="${scr(VR(0.8), 35.2, 32.4)[0]}" cy="${scr(VR(0.8), 35.2, 32.4)[1]}" r="110" fill="none" stroke="${INK}" stroke-width="10" stroke-dasharray="30 18"/>` }),
-    anim: `
-      tl.to(q(".c${ID.SY}"), {fill:"${RED}", duration:0.4}, T+0.2);
-      tl.from(q(".t1"), {opacity:0, y:20, duration:0.3}, T+0.4);
-      tl.from(q(".ring"), {scale:2.5, opacity:0, transformOrigin:"50% 50%", duration:0.6, ease:"power3.out"}, T+1.4);
-      tl.to(q(".ring"), {rotation:40, transformOrigin:"50% 50%", duration:1.6, ease:"none"}, T+2.0);
-      ${CRU.map((c) => `tl.to(q(".c${c}"), {fill:"#FFFFFF", duration:0.15, yoyo:true, repeat:3}, T+1.6);`).join(" ")}`,
-  },
-  {
-    text: "Juli 1187: *die Schlacht bei Hattin.*",
+    text: "Juli 1187, Hattin: *kein Wasser – Heer vernichtet.*",
     src: "World History Encyclopedia · Britannica",
     dur: 2.0, style: "slam", map: true,
-    svg: mapG(VL(3.2), F(), { over: `${dot(VH(7), PL.hattin, "ht", RED, 22)}${ttag(VH(7), PL.hattin, "HATTIN", "t1", INK, RED, 48, -70)}${tag(900, 600, "4.7.1187", "yj", BG, INK, 46)}${flash(540, 340, "hf")}` }),
+    svg: mapG(VL(3.2), F(), { over: `${dot(VH(7), PL.hattin, "ht", RED, 22)}${ttag(VH(7), PL.hattin, "HATTIN", "t1", INK, RED, 48, -70)}${tag(900, 600, "4.7.1187", "yj", BG, INK, 46)}${flash(540, 340, "hf")}${stamp("st", 540, 360, "VERNICHTET", -10, 400)}` }),
     anim: `
       ${camA(VR(0.8), VH(7), 0.0, 1.5)}
       tl.from(q(".ht"), {scale:0, transformOrigin:"50% 50%", duration:0.3, ease:"back.out(3)"}, T+1.4);
       tl.from(q(".t1"), {opacity:0, y:20, duration:0.3}, T+1.5);
       tl.from(q(".yj"), {opacity:0, x:60, duration:0.3}, T+1.9);
       ${impact(".hf", 1.45, 5)}
-      fx.flash(1.45, 0.5); fx.shake(1.47, 18);`,
+      fx.flash(1.45, 0.5); fx.shake(1.47, 18);
+      tl.from(q(".st"), {scale:2.5, opacity:0, transformOrigin:"540px 360px", duration:0.25, ease:"power4.in"}, T+4.4);
+      fx.shake(4.65, 18); fx.flash(4.65, 0.4);`,
   },
   {
-    text: "Die Ritter haben *kein Wasser.* Brutal heiß.",
-    src: "World History Encyclopedia",
-    dur: 2.0, style: "mask", map: true,
-    svg: `${sun("su", 800, 220, 90)}${drop("dr", 300, 380, 1.4, INK)}${bigX("xx", 300, 390, 120)}${knight("kn", 560, 620, 0.6, INK)}`,
-    anim: `
-      tl.from(q(".su"), {scale:0, rotation:-60, transformOrigin:"800px 220px", duration:0.5, ease:"back.out(1.8)"}, T+0.1);
-      tl.to(q(".su"), {rotation:30, transformOrigin:"800px 220px", duration:3, ease:"none"}, T+0.6);
-      tl.from(q(".dr"), {y:-300, opacity:0, duration:0.4, ease:"bounce.out"}, T+0.3);
-      tl.from(q(".xx"), {scale:0, transformOrigin:"300px 390px", duration:0.25, ease:"back.out(3)"}, T+1.0);
-      tl.from(q(".kn"), {y:200, duration:0.4}, T+1.6);
-      tl.to(q(".kn"), {rotation:-8, transformOrigin:"50% 100%", duration:0.4, yoyo:true, repeat:3, ease:"sine.inOut"}, T+2.0);
-      fx.shake(1.02, 10);`,
-  },
-  {
-    text: "Saladin vernichtet ihr Heer. *Der König: gefangen.*",
-    src: "Britannica · World History Encyclopedia",
-    dur: 2.0, style: "slam", map: true,
-    svg: `${swords("sw", 250, 330, 1.0)}${king("kg", 760, 470, 1.25, INK, RED)}${bars("br", 580, 160, 360, 420, RED)}${tag(760, 650, "KÖNIG VON JERUSALEM", "t1", BG, INK, 36)}`,
-    anim: `
-      tl.from(q(".sw"), {scale:2.5, opacity:0, transformOrigin:"250px 330px", duration:0.3, ease:"power4.in"}, T+0.3);
-      fx.flash(0.6, 0.5); fx.shake(0.62, 18);
-      tl.from(q(".kg"), {y:200, opacity:0, duration:0.4}, T+1.8);
-      tl.from(q(".t1"), {opacity:0, y:20, duration:0.3}, T+2.0);
-      tl.from(q(".br"), {scaleY:0, transformOrigin:"50% 0%", duration:0.35, ease:"power4.in"}, T+3.0);
-      fx.shake(3.35, 16);`,
-  },
-  {
-    text: "Warte! *Folg kurz* – jetzt fällt Jerusalem.",
+    text: "Warte! *Folg kurz* – jetzt geht's um Jerusalem.",
     dur: 2.6, style: "slam",
     svg: `${followBtn(170)}${label(540, 470, HANDLE, "hdl", 52, INK, "middle", 700)}`,
     anim: `
@@ -236,19 +205,6 @@ const scenes = [
       tl.set(q(".btnB"), {opacity:1}, T+1.45);
       tl.fromTo(q(".ring"), {opacity:1, scale:1, transformOrigin:"50% 50%"}, {opacity:0, scale:3, duration:0.8}, T+1.45);
       tl.to(q(".tap"), {opacity:0, y:120, duration:0.4}, T+1.9);`,
-  },
-  {
-    text: "Drei Monate später: *Jerusalem ergibt sich.*",
-    src: "World History Encyclopedia · Wikipedia",
-    dur: 2.0, style: "pop", map: true,
-    svg: mapG(VL(3.2), F(), { over: `${dot(VL(3.2), PL.jerusalem, "jd", INK, 22)}${ttag(VL(3.2), PL.jerusalem, "JERUSALEM", "t1", BG, INK, 46, -70)}${tag(880, 600, "2.10.1187", "yj", INK, RED, 46)}` }),
-    anim: `
-      tl.from(q(".t1"), {opacity:0, y:20, duration:0.3}, T+0.3);
-      tl.to(q(".jd"), {fill:"${RED}", duration:0.15, yoyo:true, repeat:3}, T+1.0);
-      tl.to(q(".jd"), {fill:"${RED}", attr:{r:30}, duration:0.3}, T+1.7);
-      ${[ID.IL, ID.PS].map((c) => `tl.to(q(".c${c}"), {fill:"${RED}", duration:0.5}, T+1.7);`).join(" ")}
-      tl.from(q(".yj"), {opacity:0, x:60, duration:0.3}, T+1.9);
-      fx.flash(1.7, 0.4);`,
   },
   {
     text: "88 Jahre vorher: *ein Massaker der Kreuzritter.*",
@@ -265,7 +221,22 @@ const scenes = [
       fx.glitch(2.4); fx.glitch(3.4);`,
   },
   {
-    text: "Saladin lässt die Menschen *gegen Lösegeld gehen.*",
+    text: "1187: Er holt *Jerusalem zurück.*",
+    src: "World History Encyclopedia · Wikipedia",
+    dur: 2.0, style: "pop", map: true,
+    svg: mapG(VL(3.2), F(), { over: `${dot(VL(3.2), PL.jerusalem, "jd", INK, 22)}${ttag(VL(3.2), PL.jerusalem, "JERUSALEM", "t1", BG, INK, 46, -70)}${tag(880, 600, "2.10.1187", "yj", INK, RED, 46)}${tag(540, 110, "FÜR MUSLIME: BEFREIUNG", "bf", BG, INK, 44)}` }),
+    anim: `
+      tl.from(q(".t1"), {opacity:0, y:20, duration:0.3}, T+0.3);
+      tl.to(q(".jd"), {fill:"${RED}", duration:0.15, yoyo:true, repeat:3}, T+1.0);
+      tl.to(q(".jd"), {fill:"${RED}", attr:{r:30}, duration:0.3}, T+1.7);
+      ${[ID.IL, ID.PS].map((c) => `tl.to(q(".c${c}"), {fill:"${RED}", duration:0.5}, T+1.7);`).join(" ")}
+      tl.from(q(".yj"), {opacity:0, x:60, duration:0.3}, T+1.9);
+      fx.flash(1.7, 0.4);
+      tl.from(q(".bf"), {opacity:0, scale:0.5, transformOrigin:"540px 90px", duration:0.35, ease:"back.out(2)"}, T+4.4);
+      fx.flash(4.4, 0.3);`,
+  },
+  {
+    text: "Keine Rache: *Abzug gegen Lösegeld.*",
     src: "World History Encyclopedia · Wikipedia",
     dur: 2.0, style: "pop", map: true,
     svg: `${city("ct", 300, 420, 1.0, INK)}${[0, 1, 2, 3, 4].map((i) => person("pp", 330, 600, 0.42, INK)).join("")}${[0, 1, 2].map((i) => coin("cn", 300, 470, 40, RED)).join("")}`,
@@ -275,18 +246,47 @@ const scenes = [
       ${[0, 1, 2].map((i) => `tl.fromTo(q(".cn")[${i}], {x:${500 - i * 100}, y:120, opacity:0}, {x:0, y:0, opacity:1, duration:0.6, ease:"power2.in"}, T+${(0.9 + i * 0.4).toFixed(1)});`).join("\n      ")}`,
   },
   {
-    text: "Europa schickt *Richard Löwenherz.*",
-    src: "Britannica",
-    dur: 2.0, style: "slam", map: true,
-    svg: mapG(VE(0.2), F(), { over: `${(() => { const a = scr(VE(0.2), ...PL.london), b = scr(VE(0.2), ...PL.acre); return `<path class="rt" d="M${a[0]} ${a[1]} Q${(a[0] + b[0]) / 2 - 60} ${b[1] + 160} ${b[0]} ${b[1]}" fill="none" stroke="${INK}" stroke-width="10" stroke-dasharray="1400" stroke-dashoffset="1400" stroke-linecap="round"/>${dot(VE(0.2), PL.london, "ld", INK, 14)}${dot(VE(0.2), PL.acre, "ad", RED, 18)}`; })()}${king("rc", 820, 470, 0.9, INK, RED)}${tag(800, 650, "RICHARD LÖWENHERZ", "t1", BG, INK, 38)}` }),
+    text: "Die *Grabeskirche* der Christen lässt er stehen.",
+    src: "History Hit · Wikipedia",
+    dur: 2.0, style: "pop", map: true,
+    svg: `${church("ch", 540, 470, 1.3, INK)}${tag(540, 650, "GRABESKIRCHE", "t1", BG, INK, 44)}${stamp("st", 820, 200, "BLEIBT", 10, 280)}`,
     anim: `
-      tl.to(q(".rt"), {strokeDashoffset:0, duration:2.0, ease:"power1.inOut"}, T+0.3);
-      tl.from(q(".rc"), {y:250, duration:0.45, ease:"back.out(1.4)"}, T+1.4);
-      tl.from(q(".t1"), {opacity:0, y:20, duration:0.3}, T+1.7);
-      fx.shake(1.5, 12);`,
+      tl.from(q(".ch"), {scaleY:0, transformOrigin:"540px 600px", duration:0.5, ease:"back.out(1.4)"}, T+0.2);
+      tl.from(q(".t1"), {opacity:0, y:20, duration:0.3}, T+0.6);
+      tl.from(q(".st"), {scale:2.5, opacity:0, transformOrigin:"820px 200px", duration:0.25, ease:"power4.in"}, T+1.6);
+      fx.shake(1.85, 14);`,
   },
   {
-    text: "Er gewinnt Schlachten. *Aber Jerusalem nie.*",
+    text: "*Juden dürfen zurück* – vorher verboten.",
+    src: "Wikipedia · Times of Israel",
+    dur: 2.0, style: "pop", map: true,
+    svg: `${city("ct", 760, 430, 0.85, INK)}${stamp("vb", 760, 260, "VERBOTEN", -8, 330)}${[0, 1, 2, 3].map((i) => person("pp", 120, 600, 0.4, INK)).join("")}${star("sd", 200, 200, 70, INK)}`,
+    anim: `
+      tl.from(q(".ct"), {opacity:0, y:60, duration:0.4}, T+0.1);
+      tl.from(q(".sd"), {scale:0, rotation:-60, transformOrigin:"200px 200px", duration:0.4, ease:"back.out(2)"}, T+0.3);
+      tl.from(q(".vb"), {scale:2.5, opacity:0, transformOrigin:"760px 260px", duration:0.25, ease:"power4.in"}, T+1.8);
+      tl.to(q(".vb"), {opacity:0, scale:0.6, transformOrigin:"760px 260px", duration:0.3}, T+2.8);
+      ${[0, 1, 2, 3].map((i) => `tl.fromTo(q(".pp")[${i}], {x:${-i * 90}, opacity:0}, {x:${560 - i * 90}, opacity:1, duration:1.3, ease:"power1.out"}, T+${(0.5 + i * 0.25).toFixed(2)});`).join("\n      ")}
+      fx.shake(2.05, 12);`,
+  },
+  {
+    text: "Muslime, Christen, Juden: *alle drei beten wieder.*",
+    src: "Wikipedia · History Hit · Times of Israel",
+    dur: 2.0, style: "pop", map: true,
+    svg: `${city("ct", 540, 520, 0.9, INK)}
+      <g class="r1"><circle cx="230" cy="190" r="110" fill="${RED}"/>${crescent("", 215, 190, 70, BG, RED)}</g>
+      <g class="r2"><circle cx="540" cy="160" r="110" fill="${INK}"/>${cross("", 540, 160, 70, BG)}</g>
+      <g class="r3"><circle cx="850" cy="190" r="110" fill="${INK}"/>${star("", 850, 190, 72, BG)}</g>`,
+    anim: `
+      tl.from(q(".ct"), {opacity:0, y:60, duration:0.4}, T+0.05);
+      tl.from(q(".r1"), {scale:0, transformOrigin:"230px 190px", duration:0.35, ease:"back.out(2.5)"}, T+0.15);
+      tl.from(q(".r2"), {scale:0, transformOrigin:"540px 160px", duration:0.35, ease:"back.out(2.5)"}, T+0.9);
+      tl.from(q(".r3"), {scale:0, transformOrigin:"850px 190px", duration:0.35, ease:"back.out(2.5)"}, T+1.7);
+      tl.to(q(".r1, .r2, .r3"), {y:-16, duration:0.3, yoyo:true, repeat:5, stagger:0.15, ease:"sine.inOut"}, T+2.6);
+      fx.flash(2.6, 0.35);`,
+  },
+  {
+    text: "Richard Löwenherz kommt. *Jerusalem bekommt er nie.*",
     src: "Britannica",
     dur: 2.0, style: "pop", map: true,
     svg: `${king("rc", 230, 500, 1.0, INK, RED)}${arrow("ar", 360, 380, 620, 380, INK, 16)}${city("ct", 820, 420, 0.75, RED)}${bigX("xx", 820, 400, 120, INK)}`,
@@ -298,19 +298,7 @@ const scenes = [
       fx.shake(2.25, 16);`,
   },
   {
-    text: "Dann wird Richard krank. *Hohes Fieber.*",
-    src: "Britannica · Wikipedia",
-    dur: 2.0, style: "mask", map: true,
-    svg: `${king("rc", 360, 500, 1.2, INK, RED)}${thermo("th", 780, 360)}`,
-    anim: `
-      tl.from(q(".rc"), {opacity:0, y:60, duration:0.4}, T+0.1);
-      tl.to(q(".rc"), {rotation:-10, transformOrigin:"50% 100%", duration:0.4, yoyo:true, repeat:3, ease:"sine.inOut"}, T+0.6);
-      tl.from(q(".th"), {opacity:0, x:200, duration:0.4}, T+0.4);
-      tl.fromTo(q(".thm"), {attr:{y:${360 - 60}, height:120}}, {attr:{y:${360 - 250}, height:310}, duration:1.4, ease:"power2.in"}, T+1.0);
-      fx.flash(2.4, 0.3);`,
-  },
-  {
-    text: "Saladin schickt Früchte – *gekühlt mit Schnee.*",
+    text: "Richard hat Fieber – Saladin schickt *Früchte mit Schnee.*",
     src: "World History Encyclopedia · Britannica",
     dur: 2.0, style: "pop", map: true,
     svg: `<path class="mtn" d="M40 640 L240 300 L340 400 L470 220 L620 450 L700 360 L900 640 Z" fill="${DARK}"/><path class="mtn" d="M430 280 L470 220 L510 280 Z" fill="${INK}"/>
@@ -336,35 +324,25 @@ const scenes = [
       fx.shake(0.85, 12);`,
   },
   {
-    text: "Ein halbes Jahr später *stirbt Saladin.*",
-    src: "Britannica",
-    dur: 2.0, style: "slam", map: true,
-    svg: `${calendar("c1", 140, 180, "4", "MÄRZ", INK, RED)}${sultan("sl", 760, 480, 1.1, INK)}${tag(270, 520, "1193 · DAMASKUS", "yj", BG, INK, 40)}`,
-    anim: `
-      tl.from(q(".sl"), {opacity:0, y:60, duration:0.4}, T+0.1);
-      tl.from(q(".c1"), {scale:1.8, opacity:0, transformOrigin:"270px 305px", duration:0.25, ease:"power4.in"}, T+1.3);
-      tl.from(q(".yj"), {opacity:0, duration:0.3}, T+1.6);
-      tl.to(q(".sl"), {opacity:0.2, duration:1.0}, T+1.6);
-      fx.shake(1.55, 14); fx.flash(1.55, 0.35);`,
-  },
-  {
-    text: "Sein Geld verschenkt. *Fürs Begräbnis reicht es nicht.*",
+    text: "Er stirbt 1193. *Fürs Begräbnis reicht es nicht.*",
     src: "Baha ad-Din (Biograf) · Britannica",
     dur: 2.0, style: "pop", map: true,
-    svg: `${sultan("sl", 260, 480, 1.0, INK)}${[0, 1, 2, 3, 4, 5].map((i) => coin("cn", 330, 360, 30, RED)).join("")}${[0, 1, 2].map((i) => person("pp", 720 + i * 120, 540, 0.4, INK)).join("")}${tag(780, 140, "≈ 47 DIRHAM", "dh", INK, RED, 44)}`,
+    svg: `${sultan("sl", 260, 480, 1.0, INK)}${[0, 1, 2, 3, 4, 5].map((i) => coin("cn", 330, 360, 30, RED)).join("")}${[0, 1, 2].map((i) => person("pp", 720 + i * 120, 540, 0.4, INK)).join("")}${tag(780, 140, "≈ 47 DIRHAM", "dh", INK, RED, 44)}${tag(240, 140, "1193 · DAMASKUS", "yj", BG, INK, 38)}`,
     anim: `
       tl.from(q(".sl"), {opacity:0, duration:0.3}, T+0.1);
+      tl.from(q(".yj"), {opacity:0, y:-20, duration:0.3}, T+0.4);
+      tl.to(q(".sl"), {opacity:0.25, duration:1.0}, T+3.6);
       tl.from(q(".pp"), {opacity:0, y:60, duration:0.3, stagger:0.1}, T+0.3);
-      ${[0, 1, 2, 3, 4, 5].map((i) => `tl.fromTo(q(".cn")[${i}], {x:0, y:0, opacity:1}, {keyframes:[{x:${200 + (i % 3) * 120}, y:-140, duration:0.3, ease:"power1.out"}, {x:${400 + (i % 3) * 120}, y:${120 + (i % 2) * 20}, duration:0.35, ease:"power1.in"}], immediateRender:false}, T+${(0.5 + i * 0.2).toFixed(1)});`).join("\n      ")}
-      tl.from(q(".dh"), {opacity:0, scale:0.5, transformOrigin:"780px 120px", duration:0.3, ease:"back.out(2)"}, T+2.2);`,
+      ${[0, 1, 2, 3, 4, 5].map((i) => `tl.fromTo(q(".cn")[${i}], {x:0, y:0, opacity:1}, {keyframes:[{x:${200 + (i % 3) * 120}, y:-140, duration:0.3, ease:"power1.out"}, {x:${400 + (i % 3) * 120}, y:${120 + (i % 2) * 20}, duration:0.35, ease:"power1.in"}], immediateRender:false}, T+${(2.0 + i * 0.2).toFixed(1)});`).join("\n      ")}
+      tl.from(q(".dh"), {opacity:0, scale:0.5, transformOrigin:"780px 120px", duration:0.3, ease:"back.out(2)"}, T+3.4);`,
   },
   {
     // Kommentar-CTA
-    text: "Held oder Eroberer? *Kommentier's!*",
+    text: "Held oder Befreier? *Kommentier's!*",
     dur: 2.0, style: "pop", map: true,
     svg: `
       <g class="b1"><rect x="60" y="120" width="440" height="260" rx="50" fill="${RED}"/><path d="M160 370 L140 470 L260 380 Z" fill="${RED}"/>${label(280, 270, "HELD", "", 64, INK, "middle", 900)}</g>
-      <g class="b2"><rect x="580" y="250" width="440" height="260" rx="50" fill="${INK}"/><path d="M920 500 L940 600 L820 510 Z" fill="${INK}"/>${label(800, 400, "EROBERER", "", 58, BG, "middle", 900)}</g>
+      <g class="b2"><rect x="580" y="250" width="440" height="260" rx="50" fill="${INK}"/><path d="M920 500 L940 600 L820 510 Z" fill="${INK}"/>${label(800, 400, "BEFREIER", "", 58, BG, "middle", 900)}</g>
       <text class="vs" x="540" y="250" font-size="70" font-weight="900" fill="${INK}" text-anchor="middle" opacity="0.8">?</text>`,
     anim: `
       tl.from(q(".b1"), {scale:0, transformOrigin:"200px 420px", duration:0.45, ease:"back.out(1.8)"}, T+0.2);
@@ -686,25 +664,22 @@ boom(S(0) + 1.05, 0.8); swoosh(S(0) + 0.05, 1.0); pling(S(0) + 1.1);
 boom(S(1) + 0.3, 0.4); for (let k = 0; k < 8; k++) click(S(1) + 2.4 + k * 0.1, 0.3);
 for (let k = 0; k < 4; k++) click(S(2) + 0.7 + k * 0.2, 0.5); boom(S(2) + 1.8, 0.5);
 swoosh(S(3) + 0.0, 1.2); pling(S(3) + 0.65);
-boom(S(4) + 1.3, 0.7);
-boom(S(5) + 0.2, 0.4); swoosh(S(5) + 1.4, 0.7);
-swoosh(S(6) + 0.0, 1.5); boom(S(6) + 1.45, 1.0); clang(S(6) + 1.5); clang(S(6) + 1.8);
-boom(S(7) + 1.0, 0.4);
-clang(S(8) + 0.6, 0.5); clang(S(8) + 0.75, 0.4); boom(S(8) + 0.6, 0.8); boom(S(8) + 3.35, 0.7);
-pling(S(9) + 1.45);
-boom(S(10) + 1.7, 0.8);
-boom(S(11) + 2.4, 0.6);
-for (let k = 0; k < 3; k++) click(S(12) + 1.5 + k * 0.4, 0.6);
-swoosh(S(13) + 0.3, 2.0, 1.0); boom(S(13) + 1.5, 0.6);
-boom(S(14) + 2.25, 0.7); clang(S(14) + 2.25, 0.3);
-for (let k = 0; k < 6; k++) beep(S(15) + 1.0 + k * 0.25);
-for (let k = 0; k < 4; k++) pling(S(16) + 1.8 + k * 0.15);
-boom(S(17) + 0.85, 0.6); pling(S(17) + 0.85);
-boom(S(18) + 1.55, 0.7);
-for (let k = 0; k < 6; k++) click(S(19) + 1.15 + k * 0.2, 0.55);
-pling(S(20) + 1.3);
-swoosh(S(21) + 0.8, 0.7, 1.2); pling(S(21) + 1.5);
-pling(S(22) + 1.5);
+boom(S(4) + 0.6, 0.5); boom(S(4) + 1.3, 0.7);
+swoosh(S(5) + 0.0, 1.5); boom(S(5) + 1.45, 1.0); clang(S(5) + 1.5); clang(S(5) + 1.8); boom(S(5) + 4.65, 0.9); clang(S(5) + 4.65, 0.4);
+pling(S(6) + 1.45);
+boom(S(7) + 2.4, 0.6);
+boom(S(8) + 1.7, 0.8); pling(S(8) + 4.4);
+for (let k = 0; k < 3; k++) click(S(9) + 1.5 + k * 0.4, 0.6);
+boom(S(10) + 1.85, 0.7);
+boom(S(11) + 2.05, 0.6); for (let k = 0; k < 6; k++) click(S(11) + 0.6 + k * 0.25, 0.35);
+pling(S(12) + 0.15); pling(S(12) + 0.9); pling(S(12) + 1.7); boom(S(12) + 2.6, 0.4);
+boom(S(13) + 2.25, 0.7); clang(S(13) + 2.25, 0.3);
+for (let k = 0; k < 4; k++) pling(S(14) + 1.8 + k * 0.15);
+boom(S(15) + 0.85, 0.6); pling(S(15) + 0.85);
+for (let k = 0; k < 6; k++) click(S(16) + 2.65 + k * 0.2, 0.55); boom(S(16) + 3.6, 0.5);
+pling(S(17) + 1.3);
+swoosh(S(18) + 0.8, 0.7, 1.2); pling(S(18) + 1.5);
+pling(S(19) + 1.5);
 // voice: SFX ducken, Stimme drüberlegen
 const V = new Float32Array(N);
 for (const s of scenes) { const o = Math.floor((s.start + VO_LEAD) * SR); for (let i = 0; i < s.vo.length && o + i < N; i++) V[o + i] += s.vo[i]; }
