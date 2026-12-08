@@ -1,35 +1,36 @@
 # Saladin – der Sultan, der seinem Feind Eis schickte
 
-Format: 1080×1920, 81,5 s, 30 fps · Stimme: ElevenLabs **„Christian Plasa – Dynamic and Vibrant“** (nsFsExJHz4xV1sOX6Kdn, neue Standardstimme), eleven_multilingual_v2, seed 42, Pausen gekürzt, 1,06×, −13,9 LUFS · Kanal: @60sekundenwahrheit · Gebaut mit dem Skill `tiktok-erklaervideo`, Kartenformat (keine Fotos).
+Format: 1080×1920, 82,9 s, 30 fps · Stimme: ElevenLabs **„Christian Plasa – Dynamic and Vibrant“** (nsFsExJHz4xV1sOX6Kdn, neue Standardstimme), eleven_multilingual_v2, seed 42, Pausen gekürzt, 1,06×, −13,9 LUFS · Kanal: @60sekundenwahrheit · Gebaut mit dem Skill `tiktok-erklaervideo`, Kartenformat (keine Fotos).
 
 Karten: Natural Earth (Public Domain) über `world-atlas`, `d3-geo`. Moderne Ländergrenzen als Orientierung: **rot = Saladins Reich (vereinfacht: Ägypten, Syrien), hell = Kreuzfahrerstaaten (vereinfacht: Israel/Palästina/Libanon)** – keine historischen Grenzen. Sound: Schwerterklirren, Booms, Klicks, Plings, Piepser – keine Instrumente.
 
-**Spannungsbogen:** Hook „Er schickte seinem Feind Eis“ → zweiter Haken „stirbt fast ohne Geld“ → Aufstieg (Kurde aus Tikrit, Ägypten + Syrien) → Hattin → Mitte-CTA → Jerusalem: Kontrast zum Massaker 1099, Befreiung, keine Rache → Grabeskirche bleibt, Juden dürfen zurück, alle drei Religionen beten wieder → Richard Löwenherz → Wendung: Fieber, Schnee-Früchte (Hook aufgelöst) → Frieden → Tod ohne Geld (zweiter Haken aufgelöst).
+**Spannungsbogen:** Einstieg „Wer war Saladin?“ (Wunsch des Nutzers) → Hook „Er schickte seinem Feind Eis“ → zweiter Haken „stirbt fast ohne Geld“ → Aufstieg (Kurde aus Tikrit, Ägypten + Syrien) → Hattin → Mitte-CTA → Jerusalem: Kontrast zum Massaker 1099, Befreiung, keine Rache → Grabeskirche bleibt, Juden dürfen zurück, alle drei Religionen beten wieder → Richard Löwenherz → Wendung: Fieber, Schnee-Früchte (Hook aufgelöst) → Frieden → Tod ohne Geld (zweiter Haken aufgelöst).
 
 Version 2 (auf Wunsch des Nutzers): Saladin als Muslim, Jerusalem als Befreiung aus muslimischer Sicht und die drei Religionen ergänzt; Skript vorher freigegeben.
 
 | # | Satz (gesprochen) | Fakt / Anmerkung | Quelle im Bild |
 |---|---|---|---|
-| 1 | Er schickte seinem Feind Eis. | Hook (5 Wörter); aufgelöst in 15. | Britannica · World History Encyclopedia |
-| 2 | Saladin. Muslimischer Sultan – und Schrecken der Kreuzritter. | | Britannica |
-| 3 | Und am Ende stirbt er – fast ohne Geld. | Zweiter Haken; aufgelöst in 17. | – |
-| 4 | Geboren in Tikrit, im heutigen Irak. Als Kurde. | 1137/38, kurdische Familie. | Britannica |
-| 5 | Er vereint Ägypten und Syrien. | 1171 Ägypten, ab 1174 Syrien. | Britannica |
-| 6 | Juli 1187, Hattin: Die Ritter haben kein Wasser – Saladin vernichtet ihr Heer. | 4. Juli 1187. | World History Encyclopedia · Britannica |
-| 7 | Warte! Folg kurz – jetzt geht's um Jerusalem. | Mitte-CTA. | – |
-| 8 | Achtundachtzig Jahre vorher: ein Massaker der Kreuzritter in der Stadt. | Eroberung Jerusalems 1099. | Britannica · World History Encyclopedia |
-| 9 | Oktober 1187: Saladin holt Jerusalem zurück. Für Muslime: die Befreiung. | 2. Oktober 1187; drittheiligste Stätte des Islam. | World History Encyclopedia · Wikipedia |
-| 10 | Doch er rächt sich nicht. Die Menschen dürfen gegen Lösegeld gehen. | Wer nicht zahlen konnte, wurde teils versklavt (Zahlen uneinig) – daher nur „gegen Lösegeld“. | World History Encyclopedia · Wikipedia |
-| 11 | Die Grabeskirche der Christen lässt er stehen. | Trotz Forderungen, sie zu zerstören; kurz geschlossen, dann wieder für Pilger geöffnet. | History Hit · Wikipedia |
-| 12 | Juden dürfen zurück in die Stadt – die Kreuzritter hatten es verboten. | Unter Kreuzfahrerherrschaft durften Juden nicht in Jerusalem wohnen; Saladin lud sie zur Rückkehr ein. | Wikipedia · Times of Israel |
-| 13 | Muslime, Christen, Juden: Alle drei dürfen wieder in Jerusalem beten. | Zusammenfassung von 9, 11, 12 (Hillenbrand). | Wikipedia · History Hit · Times of Israel |
-| 14 | Richard Löwenherz kommt. Doch Jerusalem bekommt er nie. | Dritter Kreuzzug. | Britannica |
-| 15 | Als Richard Fieber hat, schickt Saladin ihm Früchte – gekühlt mit Schnee. | Sommer 1192 (Chronik-Überlieferung). | World History Encyclopedia · Britannica |
-| 16 | Am Ende: Frieden. Christliche Pilger dürfen nach Jerusalem. | Vertrag von Jaffa, 2. Sept. 1192. | Jewish Virtual Library · Wikipedia |
-| 17 | Ein halbes Jahr später stirbt er. Sein Geld hat er verschenkt – fürs Begräbnis reicht es nicht. | 4. März 1193, Damaskus; ~47 Dirham laut Baha ad-Din. | Baha ad-Din (Biograf) · Britannica |
-| 18 | Held oder Befreier? Schreib's in die Kommentare! | Kommentar-CTA. | – |
-| 19 | Und schick das Video einem Kurden! | Teilen-CTA (Wunsch des Nutzers). | – |
-| 20 | Folg für mehr: der König, der auf dem Heimweg entführt wurde. | Teaser: Richard Löwenherz, 1192 in Österreich gefangen. | – |
+| 1 | Wer war Saladin? | Einstieg (3 Wörter). | Britannica |
+| 2 | Er schickte seinem Feind Eis. | Hook (5 Wörter); aufgelöst in 16. | Britannica · World History Encyclopedia |
+| 3 | Saladin. Muslimischer Sultan – und Schrecken der Kreuzritter. | | Britannica |
+| 4 | Und am Ende stirbt er – fast ohne Geld. | Zweiter Haken; aufgelöst in 18. | – |
+| 5 | Geboren in Tikrit, im heutigen Irak. Als Kurde. | 1137/38, kurdische Familie. | Britannica |
+| 6 | Er vereint Ägypten und Syrien. | 1171 Ägypten, ab 1174 Syrien. | Britannica |
+| 7 | Juli 1187, Hattin: Die Ritter haben kein Wasser – Saladin vernichtet ihr Heer. | 4. Juli 1187. | World History Encyclopedia · Britannica |
+| 8 | Warte! Folg kurz – jetzt geht's um Jerusalem. | Mitte-CTA. | – |
+| 9 | Achtundachtzig Jahre vorher: ein Massaker der Kreuzritter in der Stadt. | Eroberung Jerusalems 1099. | Britannica · World History Encyclopedia |
+| 10 | Oktober 1187: Saladin holt Jerusalem zurück. Für Muslime: die Befreiung. | 2. Oktober 1187; drittheiligste Stätte des Islam. | World History Encyclopedia · Wikipedia |
+| 11 | Doch er rächt sich nicht. Die Menschen dürfen gegen Lösegeld gehen. | Wer nicht zahlen konnte, wurde teils versklavt (Zahlen uneinig) – daher nur „gegen Lösegeld“. | World History Encyclopedia · Wikipedia |
+| 12 | Die Grabeskirche der Christen lässt er stehen. | Trotz Forderungen, sie zu zerstören; kurz geschlossen, dann wieder für Pilger geöffnet. | History Hit · Wikipedia |
+| 13 | Juden dürfen zurück in die Stadt – die Kreuzritter hatten es verboten. | Unter Kreuzfahrerherrschaft durften Juden nicht in Jerusalem wohnen; Saladin lud sie zur Rückkehr ein. | Wikipedia · Times of Israel |
+| 14 | Muslime, Christen, Juden: Alle drei dürfen wieder in Jerusalem beten. | Zusammenfassung von 9, 11, 12 (Hillenbrand). | Wikipedia · History Hit · Times of Israel |
+| 15 | Richard Löwenherz kommt. Doch Jerusalem bekommt er nie. | Dritter Kreuzzug. | Britannica |
+| 16 | Als Richard Fieber hat, schickt Saladin ihm Früchte – gekühlt mit Schnee. | Sommer 1192 (Chronik-Überlieferung). | World History Encyclopedia · Britannica |
+| 17 | Am Ende: Frieden. Christliche Pilger dürfen nach Jerusalem. | Vertrag von Jaffa, 2. Sept. 1192. | Jewish Virtual Library · Wikipedia |
+| 18 | Ein halbes Jahr später stirbt er. Sein Geld hat er verschenkt – fürs Begräbnis reicht es nicht. | 4. März 1193, Damaskus; ~47 Dirham laut Baha ad-Din. | Baha ad-Din (Biograf) · Britannica |
+| 19 | Held oder Befreier? Schreib's in die Kommentare! | Kommentar-CTA. | – |
+| 20 | Und schick das Video einem Kurden! | Teilen-CTA (Wunsch des Nutzers). | – |
+| 21 | Folg für mehr: der König, der auf dem Heimweg entführt wurde. | Teaser: Richard Löwenherz, 1192 in Österreich gefangen. | – |
 
 ## Quellen
 

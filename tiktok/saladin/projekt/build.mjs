@@ -116,6 +116,16 @@ const ATM = staticMap({ rotate: [-14.5, -47.5], scale: 3200, fills: { [ID.AT]: R
 // ---------- scenes: one sentence each ----------
 const scenes = [
   {
+    text: "Wer war *Saladin?*",
+    src: "Britannica",
+    dur: 1.5, style: "slam",
+    svg: `${sultan("sl", 540, 640, 1.6, INK)}<text class="qm" x="800" y="520" font-size="320" font-weight="900" fill="${RED}" text-anchor="middle" font-family="Inter, sans-serif">?</text>`,
+    anim: `
+      tl.from(q(".sl"), {opacity:0, y:80, duration:0.4, ease:"back.out(1.6)"}, T+0.05);
+      tl.from(q(".qm"), {scale:0, rotation:-30, transformOrigin:"800px 430px", duration:0.35, ease:"back.out(2.5)"}, T+0.35);
+      fx.shake(0.5, 10);`,
+  },
+  {
     text: "Er schickte seinem Feind *Eis.*",
     src: "Britannica · World History Encyclopedia",
     dur: 2.0, style: "slam", map: true, wind: 0.25,
@@ -660,26 +670,27 @@ const beep = (t0) => add(t0, 0.15, (x) => Math.sin(2 * Math.PI * 1000 * x) * Mat
 const water = (t0, len, amp = 0.5) => { let lp = 0; add(t0, len, (x) => { lp += 0.3 * (rnd() - lp); return lp * amp * Math.min(1, x * 3) * Math.min(1, (len - x) * 3); }); };
 const swoosh = (t0, len, amp = 1.4) => { let lp = 0; add(t0, len, (x) => { lp += 0.06 * (rnd() - lp); return lp * amp * Math.sin(Math.PI * x / len); }); };
 const clang = (t0, amp = 0.35) => add(t0, 0.5, (x) => (rnd() * 0.5 + Math.sin(2 * Math.PI * 2300 * x) * 0.6 + Math.sin(2 * Math.PI * 3170 * x) * 0.4) * Math.exp(-x * 14) * amp);
-boom(S(0) + 1.05, 0.8); swoosh(S(0) + 0.05, 1.0); pling(S(0) + 1.1);
-boom(S(1) + 0.3, 0.4); for (let k = 0; k < 8; k++) click(S(1) + 2.4 + k * 0.1, 0.3);
-for (let k = 0; k < 4; k++) click(S(2) + 0.7 + k * 0.2, 0.5); boom(S(2) + 1.8, 0.5);
-swoosh(S(3) + 0.0, 1.2); pling(S(3) + 0.65);
-boom(S(4) + 0.6, 0.5); boom(S(4) + 1.3, 0.7);
-swoosh(S(5) + 0.0, 1.5); boom(S(5) + 1.45, 1.0); clang(S(5) + 1.5); clang(S(5) + 1.8); boom(S(5) + 4.65, 0.9); clang(S(5) + 4.65, 0.4);
-pling(S(6) + 1.45);
-boom(S(7) + 2.4, 0.6);
-boom(S(8) + 1.7, 0.8); pling(S(8) + 4.4);
-for (let k = 0; k < 3; k++) click(S(9) + 1.5 + k * 0.4, 0.6);
-boom(S(10) + 1.85, 0.7);
-boom(S(11) + 2.05, 0.6); for (let k = 0; k < 6; k++) click(S(11) + 0.6 + k * 0.25, 0.35);
-pling(S(12) + 0.15); pling(S(12) + 0.9); pling(S(12) + 1.7); boom(S(12) + 2.6, 0.4);
-boom(S(13) + 2.25, 0.7); clang(S(13) + 2.25, 0.3);
-for (let k = 0; k < 4; k++) pling(S(14) + 1.8 + k * 0.15);
-boom(S(15) + 0.85, 0.6); pling(S(15) + 0.85);
-for (let k = 0; k < 6; k++) click(S(16) + 2.65 + k * 0.2, 0.55); boom(S(16) + 3.6, 0.5);
-pling(S(17) + 1.3);
-swoosh(S(18) + 0.8, 0.7, 1.2); pling(S(18) + 1.5);
-pling(S(19) + 1.5);
+boom(S(0) + 0.5, 0.6); pling(S(0) + 0.4);
+boom(S(1) + 1.05, 0.8); swoosh(S(1) + 0.05, 1.0); pling(S(1) + 1.1);
+boom(S(2) + 0.3, 0.4); for (let k = 0; k < 8; k++) click(S(2) + 2.4 + k * 0.1, 0.3);
+for (let k = 0; k < 4; k++) click(S(3) + 0.7 + k * 0.2, 0.5); boom(S(3) + 1.8, 0.5);
+swoosh(S(4) + 0.0, 1.2); pling(S(4) + 0.65);
+boom(S(5) + 0.6, 0.5); boom(S(5) + 1.3, 0.7);
+swoosh(S(6) + 0.0, 1.5); boom(S(6) + 1.45, 1.0); clang(S(6) + 1.5); clang(S(6) + 1.8); boom(S(6) + 4.65, 0.9); clang(S(6) + 4.65, 0.4);
+pling(S(7) + 1.45);
+boom(S(8) + 2.4, 0.6);
+boom(S(9) + 1.7, 0.8); pling(S(9) + 4.4);
+for (let k = 0; k < 3; k++) click(S(10) + 1.5 + k * 0.4, 0.6);
+boom(S(11) + 1.85, 0.7);
+boom(S(12) + 2.05, 0.6); for (let k = 0; k < 6; k++) click(S(12) + 0.6 + k * 0.25, 0.35);
+pling(S(13) + 0.15); pling(S(13) + 0.9); pling(S(13) + 1.7); boom(S(13) + 2.6, 0.4);
+boom(S(14) + 2.25, 0.7); clang(S(14) + 2.25, 0.3);
+for (let k = 0; k < 4; k++) pling(S(15) + 1.8 + k * 0.15);
+boom(S(16) + 0.85, 0.6); pling(S(16) + 0.85);
+for (let k = 0; k < 6; k++) click(S(17) + 2.65 + k * 0.2, 0.55); boom(S(17) + 3.6, 0.5);
+pling(S(18) + 1.3);
+swoosh(S(19) + 0.8, 0.7, 1.2); pling(S(19) + 1.5);
+pling(S(20) + 1.5);
 // voice: SFX ducken, Stimme drüberlegen
 const V = new Float32Array(N);
 for (const s of scenes) { const o = Math.floor((s.start + VO_LEAD) * SR); for (let i = 0; i < s.vo.length && o + i < N; i++) V[o + i] += s.vo[i]; }

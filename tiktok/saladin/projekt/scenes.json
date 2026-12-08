@@ -2,120 +2,126 @@
  {
   "n": 1,
   "start": 0,
+  "dur": 1.5,
+  "text": "Wer war *Saladin?*"
+ },
+ {
+  "n": 2,
+  "start": 1.5,
   "dur": 2,
   "text": "Er schickte seinem Feind *Eis.*"
  },
  {
-  "n": 2,
-  "start": 2,
+  "n": 3,
+  "start": 3.5,
   "dur": 4.68,
   "text": "*Saladin:* muslimischer Sultan."
  },
  {
-  "n": 3,
-  "start": 6.68,
+  "n": 4,
+  "start": 8.18,
   "dur": 3.02,
   "text": "Am Ende stirbt er – *fast ohne Geld.*"
  },
  {
-  "n": 4,
-  "start": 9.7,
+  "n": 5,
+  "start": 11.2,
   "dur": 3.83,
   "text": "Geboren in *Tikrit,* heute Irak. *Als Kurde.*"
  },
  {
-  "n": 5,
-  "start": 13.53,
+  "n": 6,
+  "start": 15.03,
   "dur": 2.58,
   "text": "Er vereint *Ägypten und Syrien.*"
  },
  {
-  "n": 6,
-  "start": 16.11,
+  "n": 7,
+  "start": 17.61,
   "dur": 6.43,
   "text": "Juli 1187, Hattin: *kein Wasser – Heer vernichtet.*"
  },
  {
-  "n": 7,
-  "start": 22.54,
+  "n": 8,
+  "start": 24.04,
   "dur": 3.58,
   "text": "Warte! *Folg kurz* – jetzt geht's um Jerusalem."
  },
  {
-  "n": 8,
-  "start": 26.12,
+  "n": 9,
+  "start": 27.62,
   "dur": 4.39,
   "text": "88 Jahre vorher: *ein Massaker der Kreuzritter.*"
  },
  {
-  "n": 9,
-  "start": 30.51,
+  "n": 10,
+  "start": 32.01,
   "dur": 7.16,
   "text": "1187: Er holt *Jerusalem zurück.*"
  },
  {
-  "n": 10,
-  "start": 37.67,
+  "n": 11,
+  "start": 39.17,
   "dur": 3.84,
   "text": "Keine Rache: *Abzug gegen Lösegeld.*"
  },
  {
-  "n": 11,
-  "start": 41.51,
+  "n": 12,
+  "start": 43.01,
   "dur": 2.46,
   "text": "Die *Grabeskirche* der Christen lässt er stehen."
  },
  {
-  "n": 12,
-  "start": 43.97,
+  "n": 13,
+  "start": 45.47,
   "dur": 3.82,
   "text": "*Juden dürfen zurück* – vorher verboten."
  },
  {
-  "n": 13,
-  "start": 47.79,
+  "n": 14,
+  "start": 49.29,
   "dur": 5.57,
   "text": "Muslime, Christen, Juden: *alle drei beten wieder.*"
  },
  {
-  "n": 14,
-  "start": 53.36,
+  "n": 15,
+  "start": 54.86,
   "dur": 3.76,
   "text": "Richard Löwenherz kommt. *Jerusalem bekommt er nie.*"
  },
  {
-  "n": 15,
-  "start": 57.12,
+  "n": 16,
+  "start": 58.62,
   "dur": 4.67,
   "text": "Richard hat Fieber – Saladin schickt *Früchte mit Schnee.*"
  },
  {
-  "n": 16,
-  "start": 61.79,
+  "n": 17,
+  "start": 63.29,
   "dur": 4.79,
   "text": "Am Ende: Frieden. *Pilger dürfen nach Jerusalem.*"
  },
  {
-  "n": 17,
-  "start": 66.58,
+  "n": 18,
+  "start": 68.08,
   "dur": 6.02,
   "text": "Er stirbt 1193. *Fürs Begräbnis reicht es nicht.*"
  },
  {
-  "n": 18,
-  "start": 72.6,
+  "n": 19,
+  "start": 74.1,
   "dur": 2.99,
   "text": "Held oder Befreier? *Kommentier's!*"
  },
  {
-  "n": 19,
-  "start": 75.59,
+  "n": 20,
+  "start": 77.09,
   "dur": 2,
   "text": "Und schick das Video *einem Kurden!*"
  },
  {
-  "n": 20,
-  "start": 77.59,
+  "n": 21,
+  "start": 79.09,
   "dur": 3.82,
   "text": "Folg für mehr: *der entführte König.*"
  }
