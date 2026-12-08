@@ -56,7 +56,7 @@ Wunsch des Nutzers: Erdkunde-Thema für die Jugend, Herkunftsländer. Skript fre
 ```
 30 Millionen Menschen – und kein eigenes Land 🏔️ Schuld ist ein Vertrag von 1923 📜
 Woher kommt deine Familie? Bakur, Başûr, Rojhilat oder Rojava? 👇
-#kurdistan #kurden #geschichte #erdkunde #wusstestdu #lernenmittiktok #türkei #irak #fakten #bijikurdistan
+#kurdistan #kurden #geschichte #erdkunde #wusstestdu #lernenmittiktok #türkei #irak #fakten #kurdish
 ```
 
 ## Angepinnter Kommentar
