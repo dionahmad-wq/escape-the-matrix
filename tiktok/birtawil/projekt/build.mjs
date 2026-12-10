@@ -378,16 +378,8 @@ const scenes = [
       fx.shake(1.82, 20); fx.flash(1.82, 0.4);`,
   },
   {
-    text: "Nicht der Einzige: *noch mehr Königreiche.*",
-    src: "Vice · Egyptian Streets",
-    dur: 2.0, style: "pop", map: true,
-    svg: mapG(VT(1.9), FT(), { over: `${polyP(VT(1.9), BT, "bt", RED)}${[[33.4, 21.88, RED], [33.7, 21.84, INK], [33.9, 21.9, GREY], [33.55, 21.95, INK]].map(([lo, la, c], i) => { const [x, y] = scr(VT(1.9), lo, la); return flagPole("f" + i + " ff", x, y, 0.32, c); }).join("")}` }),
-    anim: `
-      tl.from(q(".ff"), {y:-120, opacity:0, duration:0.25, stagger:0.45, ease:"power4.in"}, T+1.4);`,
-  },
-  {
     text: "Land gründen? *Kommentier's!*",
-    dur: 2.0, style: "pop", map: true,
+    dur: 2.9, style: "pop", map: true,
     svg: `
       <g class="b1"><rect x="80" y="120" width="400" height="260" rx="50" fill="${INK}"/><path d="M180 370 L160 470 L280 380 Z" fill="${INK}"/>${label(280, 280, "JA", "", 110, BG, "middle", 900)}</g>
       <g class="b2"><rect x="600" y="250" width="400" height="260" rx="50" fill="${RED}"/><path d="M920 500 L940 600 L820 510 Z" fill="${RED}"/>${label(800, 410, "NEIN", "", 110, INK, "middle", 900)}</g>
@@ -400,7 +392,7 @@ const scenes = [
   },
   {
     text: "Schick's jemandem, *der König sein will!*",
-    dur: 2.0, style: "slam", map: true,
+    dur: 2.9, style: "slam", map: true,
     svg: `<g class="sh"><circle cx="270" cy="330" r="150" fill="${RED}"/><path d="M200 400 C200 300 260 270 330 270 V220 L410 310 L330 400 V350 C280 350 240 360 200 400 Z" fill="${INK}"/></g>
       <g class="pl"><path d="M0 0 L120 -45 L40 20 Z" fill="${INK}"/><path d="M40 20 L60 60 L120 -45 Z" fill="#CFCAC1"/></g>
       ${king("pp", 820, 470, 1.0, INK)}${tag(800, 650, "ZUKÜNFTIGER KÖNIG", "t1", INK, RED, 34)}`,
@@ -722,10 +714,9 @@ pling(S(14) + 1.2);
 for (let k = 0; k < 6; k++) click(S(15) + 1.0 + k * 0.17, 0.3); boom(S(15) + 3.3, 0.9);
 for (let k = 0; k < 3; k++) pling(S(16) + 1.8 + k * 0.15);
 boom(S(17) + 1.82, 1.0); clang(S(17) + 1.82, 0.35);
-for (let k = 0; k < 4; k++) boom(S(18) + 1.65 + k * 0.45, 0.35);
-swoosh(S(19) + 0.4, 0.6); pling(S(19) + 1.3);
-swoosh(S(20) + 0.8, 0.7, 1.2); pling(S(20) + 1.5);
-pling(S(21) + 1.5);
+swoosh(S(18) + 0.3, 0.6); pling(S(18) + 0.5); pling(S(18) + 1.0); click(S(18) + 1.35, 0.4);
+swoosh(S(19) + 0.1, 0.5); swoosh(S(19) + 0.8, 0.7, 1.2); pling(S(19) + 1.5);
+click(S(20) + 1.4, 0.6); pling(S(20) + 1.5);
 // voice: SFX ducken, Stimme drüberlegen
 const V = new Float32Array(N);
 for (const s of scenes) { const o = Math.floor((s.start + VO_LEAD) * SR); for (let i = 0; i < s.vo.length && o + i < N; i++) V[o + i] += s.vo[i]; }
